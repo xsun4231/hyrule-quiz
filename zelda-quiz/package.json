@@ -38,6 +38,7 @@
     "pack:douyin": "node --no-warnings scripts/catalog.mjs --check && uni build -p h5-douyin --outDir dist/build/h5-douyin && node scripts/pack-douyin.mjs",
     "pack:minitool": "node --no-warnings scripts/catalog.mjs --check && uni build && node scripts/pack-minitool.mjs",
     "catalog": "node --no-warnings scripts/catalog.mjs",
+    "sync:card": "node --no-warnings scripts/sync-card-bank.mjs",
     "admin": "node --no-warnings admin/cli.mjs",
     "admin:web": "node --no-warnings admin/cli.mjs serve --open"
   },
