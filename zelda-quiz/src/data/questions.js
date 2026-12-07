@@ -69,6 +69,10 @@ export const QUESTIONS = [
   { id: 's06', game: 'series', set: 'anniv40', q: '在海拉鲁一直欺负咕咕鸡，会发生什么？', options: ['一大群咕咕鸡飞来复仇', '咕咕鸡下金蛋', '获得一颗心之容器', '咕咕鸡宣誓效忠加农'], answer: 0, vibe: { 3: 'evil' }, explain: '系列传统，惹谁都别惹咕咕鸡。' },
   { id: 's07', game: 'series', set: 'anniv40', scope: 'out', q: '据说公主“塞尔达”这个名字的灵感来自谁？', options: ['作家菲茨杰拉德的妻子泽尔达', '宫本茂的女儿', '一种意大利面', '加农的初恋'], answer: 0, vibe: { 2: 'silly', 3: 'evil' } },
   { id: 's08', game: 'series', set: 'anniv40', scope: 'out', q: '官方设定集里，《时之笛》之后的时间线分成了几条？', options: ['3 条', '2 条', '1 条', '加农说了算'], answer: 0, vibe: { 3: 'evil' }, explain: '勇者败北、成年、少年三条线。' },
+  { id: 's09', game: 'series', set: 'anniv40', q: '大师之剑还有一个流传很广的别名，叫什么？', options: ['退魔之剑', '女神之笛', '勇者之盾', '加农的牙签'], answer: 0, vibe: { 3: 'evil' } },
+  { id: 's10', game: 'series', set: 'anniv40', q: '在大多数作品里，林克惯用哪只手拿剑？', options: ['左手', '右手', '两只手轮流', '用嘴叼着'], answer: 0, vibe: { 3: 'silly' }, explain: '后来也有几部作品改成了右手。' },
+  { id: 's11', game: 'series', set: 'anniv40', q: '把妖精装进瓶子里随身带着，有什么用？', options: ['林克倒下时会自动复活', '可以当手电筒', '可以卖给加农', '妖精会帮忙写作业'], answer: 0, vibe: { 2: 'evil', 3: 'silly' } },
+  { id: 's12', game: 'series', set: 'anniv40', q: '三角力量由哪三块组成？', options: ['力量、智慧、勇气', '勇气、友情、胜利', '金、银、铜', '加农、加农、加农'], answer: 0, vibe: { 3: 'evil' } },
 
   // ---- 塞尔达传说 ----
   { id: 'loz01', game: 'loz', set: 'works', q: '初代开场，林克在山洞里从老爷爷手上得到了什么？', options: ['木剑', '大师之剑', '弓箭', '一包薯片'], answer: 0, vibe: { 3: 'silly' }, explain: '“一个人去太危险了，带上这个！”成了游戏史上的名台词。' },
@@ -84,6 +88,8 @@ export const QUESTIONS = [
   { id: 'loz11', game: 'loz', set: 'works', scope: 'out', q: '初代开发时原本用作标题音乐的是哪首曲子，后来因为版权问题临时换掉？', options: ['拉威尔的《波莱罗》', '贝多芬的《欢乐颂》', '《生日快乐歌》', '加农的主题曲'], answer: 0, vibe: { 2: 'silly', 3: 'evil' }, explain: '近藤浩治一个晚上就写出了新的标题曲。' },
   { id: 'loz12', game: 'loz', set: 'works', q: '初代自由度极高，甚至可以不拿什么就一路走到最终头目面前？', options: ['剑', '地图', '任何一颗心', '加农的同意'], answer: 0, vibe: { 3: 'evil' }, explain: '能走到，但不拿剑是打不倒他的。' },
   { id: 'loz13', game: 'loz', set: 'works', q: '初代的地上世界里一共藏着几座地下迷宫？', options: ['9 座', '8 座', '12 座', '1 座超大的'], answer: 0, vibe: { 3: 'silly' }, explain: '8 座各藏一块智慧的三角力量碎片，第 9 座是加农的老巢。' },
+  { id: 'loz14', game: 'loz', set: 'works', q: '初代里，生命值全满时挥剑会怎样？', options: ['剑会射出一道光束', '剑会变长', '会自动回复一颗心', '加农会吓得发抖'], answer: 0, vibe: { 3: 'evil' }, explain: '这个设定后来在系列里沿用了很多次。' },
+  { id: 'loz15', game: 'loz', set: 'works', q: '初代里的蓝色蜡烛，除了照亮洞窟还能拿来做什么？', options: ['烧掉灌木，找出藏起来的入口', '烤肉', '点生日蛋糕', '给加农的城堡放鞭炮'], answer: 0, vibe: { 3: 'evil' } },
 
   // ---- 林克的冒险 ----
   { id: 'aol01', game: 'aol', set: 'works', q: '《林克的冒险》和系列其他作品最不一样的玩法是？', options: ['横版动作加经验值升级', '第一人称射击', '赛车竞速', '回合制卡牌'], answer: 0, vibe: { 3: 'silly' } },
@@ -230,9 +236,10 @@ export const QUESTIONS = [
   { id: 'oos06', game: 'oos', set: 'works', q: '要攻进欧尼克斯的要塞，林克需要集齐什么？', options: ['8 个大自然的精华', '3 颗精灵石', '7 位贤者', '一张门票'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'oos07', game: 'oos', set: 'works', q: '刚拿到四季之杖时，林克只能切换到哪个季节？', options: ['冬天', '春天', '夏天', '加农季'], answer: 0, vibe: { 3: 'evil' }, explain: '比如冬天树叶掉光，被大树挡住的路就能通过了。' },
   { id: 'oos08', game: 'oos', set: 'works', q: '将军欧尼克斯被打倒后，露出的真身是什么？', options: ['一条邪龙', '一只巨大的章鱼', '一块石头', '一只咕咕鸡'], answer: 0, vibe: { 3: 'silly' } },
-  { id: 'oos09', game: 'oos', set: 'works', q: '《不可思议的果实》两作里，可以陪林克冒险的动物伙伴不包括哪一种？', options: ['大象', '会拳击的袋鼠', '会游泳的恐龙', '一只路过的咕咕鸡'], answer: 0, vibe: { 3: 'silly' }, explain: '三位伙伴分别是袋鼠、恐龙和飞熊，选择会影响连动的密码。' },
+  { id: 'oos09', game: 'oos', set: 'works', q: '《不可思议的果实》两作里，可以陪林克冒险的动物伙伴不包括哪一种？', options: ['大象', '会拳击的袋鼠', '会游泳的恐龙', '一只路过的咕咕鸡'], answer: 0, vibe: { 3: 'silly' }, explain: '选哪位伙伴，会改变某个地区的地形和玩法。' },
   { id: 'oos10', game: 'oos', set: 'works', q: '《大地之章》和《时空之章》各自的侧重点是？', options: ['大地之章偏动作，时空之章偏解谜', '大地之章偏解谜，时空之章偏动作', '两作完全一样', '一个是赛车一个是钓鱼'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'oos11', game: 'oos', set: 'works', q: '两作连动通关后，暗中点燃“破坏之火”“悲伤之火”的幕后黑手想复活谁？', options: ['加农', '瓦提', '姆吉拉', '加农说了算'], answer: 0, vibe: { 3: 'evil' } },
+  { id: 'oos12', game: 'oos', set: 'works', q: '《大地之章》地底世界苏布罗西亚的居民，平时总把脸藏在哪里？', options: ['兜帽底下', '面具后面', '头盔里', '加农的披风里'], answer: 0, vibe: { 3: 'evil' } },
 
   // ---- 不可思议的果实 时空之章 ----
   { id: 'ooa01', game: 'ooa', set: 'works', q: '《时空之章》中被女巫维兰附身的歌姬是？', options: ['奈尔', '丁', '塞尔达', '一只八哥'], answer: 0, vibe: { 3: 'silly' } },
@@ -244,6 +251,8 @@ export const QUESTIONS = [
   { id: 'ooa07', game: 'ooa', set: 'works', q: '奈尔的护卫拉尔夫冲去要刺杀被附身的安比女王时，明知道什么后果？', options: ['安比是他的祖先，她死了自己也会消失', '会被关进监狱', '会被奈尔开除', '什么也不会发生'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'ooa08', game: 'ooa', set: 'works', q: '在《不可思议的果实》两作里，为林克指路的守护者是？', options: ['马库树', '德库树', '猫头鹰', '加农'], answer: 0, vibe: { 3: 'evil' } },
   { id: 'ooa09', game: 'ooa', set: 'works', q: '要打倒维兰，林克需要收集散落在不同时代的什么？', options: ['时之精华', '大自然的精华', '心之碎片', '加农的日记'], answer: 0, vibe: { 3: 'evil' } },
+  { id: 'ooa10', game: 'ooa', set: 'works', q: '《时空之章》里，林克往返的“过去”和“现在”相隔多少年？', options: ['400 年', '7 年', '100 年', '一个午觉的时间'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'ooa11', game: 'ooa', set: 'works', q: '附身安比女王后，维兰逼百姓日夜赶工建造的是什么？', options: ['黑之塔', '海拉鲁城', '一座大桥', '一座加农的雕像'], answer: 0, vibe: { 3: 'evil' } },
 
   // ---- 四支剑 ----
   { id: 'fs01', game: 'fs', set: 'works', q: '拔出四支剑后，林克会怎么样？', options: ['分裂成四个林克', '变成四倍大', '长出四只手', '被加农没收'], answer: 0, vibe: { 3: 'evil' } },
@@ -254,6 +263,8 @@ export const QUESTIONS = [
   { id: 'fs06', game: 'fs', set: 'works', q: '《四支剑》里的塞尔达公主天生有什么能力？', options: ['能感知邪恶势力的接近', '能变成妖精', '能和动物说话', '能预测天气'], answer: 0, vibe: { 3: 'silly' }, explain: '所以由她负责守护四支剑的神殿。' },
   { id: 'fs07', game: 'fs', set: 'works', q: '《四支剑》的迷宫有什么特别之处？', options: ['每次都是随机生成的', '全程在水下', '没有任何敌人', '只能一个人玩'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'fs08', game: 'fs', set: 'works', q: '《四支剑》里林克倒下后要怎样复活？', options: ['交卢比，每倒一次价钱涨 50', '吃一颗苹果', '等其他人通关', '喊三声“我还能打”'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'fs09', game: 'fs', set: 'works', q: '《四支剑》里四个林克分别穿什么颜色的衣服？', options: ['绿、红、蓝、紫', '绿、红、蓝、黄', '绿、白、黑、金', '全都是绿色，靠发型区分'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'fs10', game: 'fs', set: 'works', q: '《四支剑》每一关结束时，会按什么给四个林克排名？', options: ['各自收集到的卢比', '打倒的敌人数', '谁先跑到终点', '谁被加农骂得最少'], answer: 0, vibe: { 3: 'evil' }, explain: '大家一起闯关，抢卢比时却是对手。' },
 
   // ---- 四支剑+ ----
   { id: 'fsa01', game: 'fsa', set: 'works', q: '在《四支剑+》里，用什么当手柄可以多人一起玩？', options: ['Game Boy Advance', 'Wii 遥控器', '触控笔', '跳舞毯'], answer: 0, vibe: { 3: 'silly' } },
@@ -265,6 +276,8 @@ export const QUESTIONS = [
   { id: 'fsa07', game: 'fsa', set: 'works', q: '获救的塞尔达用力量变出了什么，让四个林克进入风之宫殿？', options: ['一座彩虹桥', '一艘飞船', '一只大鸟', '一部电梯'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'fsa08', game: 'fsa', set: 'works', q: '《四支剑+》在道具上和传统塞尔达最不一样的是？', options: ['道具不能保留，副道具同时只能拿一件', '没有剑', '所有道具都要花钱租', '道具会说话'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'fsa09', game: 'fsa', set: 'works', q: '《四支剑+》里，把被瓦提打飞的四个林克叫醒的是谁？', options: ['猫头鹰凯波拉·格博拉', '纳维', '埃泽罗', '一只咕咕鸡'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'fsa10', game: 'fsa', set: 'works', q: '《四支剑+》里，林克可以让另外三个林克怎样行动？', options: ['按指令摆出各种阵形一起走', '各自去不同的世界', '变成一把大剑', '全都回家睡觉'], answer: 0, vibe: { 3: 'silly' }, explain: '一字排开、围成方阵，不同阵形适合不同的机关和战斗。' },
+  { id: 'fsa11', game: 'fsa', set: 'works', q: '《四支剑+》的结局，加农被封印到了哪里？', options: ['四支剑里', '时之神殿的地下', '月亮上', '一个上锁的衣柜里'], answer: 0, vibe: { 3: 'silly' }, explain: '和当年封印风之魔人瓦提的是同一把剑。' },
 
   // ---- 风之杖 ----
   { id: 'ww01', game: 'ww', set: 'works', q: '陪林克出海、会说话的船叫什么？', options: ['赤狮子之王', '海盗船', '幽灵船', '一个大木盆'], answer: 0, vibe: { 3: 'silly' } },
@@ -298,6 +311,7 @@ export const QUESTIONS = [
   { id: 'mc09', game: 'mc', set: 'works', q: '要重铸破碎的皮克利之剑，林克需要集齐哪四种元素？', options: ['大地、火、水、风', '光、影、雷、冰', '春、夏、秋、冬', '甜、酸、苦、辣'], answer: 0, vibe: { 3: 'silly' }, explain: '重铸后就成了能把人一分为四的四支剑。' },
   { id: 'mc10', game: 'mc', set: 'works', q: '打倒瓦提后，是谁戴上魔法帽许愿，让海拉鲁恢复原状？', options: ['塞尔达公主', '林克', '埃泽罗', '去问克洛格'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'mc11', game: 'mc', set: 'works', scope: 'out', q: '《缩小帽》开发初期，原本打算让林克戴什么？', options: ['各种各样的面具和帽子', '一顶皇冠', '头盔', '一只鸡'], answer: 0, vibe: { 3: 'silly' }, explain: '后来藤林秀麿想到了“会说话的帽子”这个点子，就改成了埃泽罗。' },
+  { id: 'mc12', game: 'mc', set: 'works', q: '《缩小帽》里，林克和村民把各自手里的什么拼在一起，就会发生好事？', options: ['半块的徽章碎片', '两张藏宝图', '一对耳环', '加农的拼图'], answer: 0, vibe: { 3: 'evil' }, explain: '拼对了，地图上就会冒出新的宝箱、道路或心之碎片。' },
 
   // ---- 黄昏公主 ----
   { id: 'tp01', game: 'tp', set: 'works', q: '在黄昏领域里，林克会变成什么？', options: ['狼', '兔子', '德库族', '一只猫'], answer: 0, vibe: { 3: 'silly' } },
@@ -392,6 +406,8 @@ export const QUESTIONS = [
   { id: 'tfh07', game: 'tfh', set: 'works', q: '海托皮亚的预言里，三剑客勇者的外貌特征是什么？', options: ['尖耳朵、鬓角、侧分头', '金发碧眼', '高个子大胡子', '加农说了算'], answer: 0, vibe: { 3: 'evil' } },
   { id: 'tfh08', game: 'tfh', set: 'works', q: '《三角力量三剑客》有个独一无二的地方是？', options: ['塞尔达公主完全没有登场，也从未被提起', '没有林克', '可以开车', '全程在水下'], answer: 0, vibe: { 3: 'silly' }, explain: '它也是唯一一部林克不能用盾、只能有一个存档的作品。' },
   { id: 'tfh09', game: 'tfh', set: 'works', q: '《三角力量三剑客》里林克的叫声是怎么来的？', options: ['开新档时随机套用以往四部作品之一的配音', '专门请了新声优', '没有声音', '是加农配的'], answer: 0, vibe: { 3: 'evil' } },
+  { id: 'tfh10', game: 'tfh', set: 'works', q: '《三角力量三剑客》里，三个林克的生命值是怎么算的？', options: ['三人共用一条生命槽', '每人各自三颗心', '谁先倒下谁出局', '生命值归加农管'], answer: 0, vibe: { 3: 'evil' }, explain: '所以一个人冒冒失失，全队都要跟着遭殃。' },
+  { id: 'tfh11', game: 'tfh', set: 'works', q: '《三角力量三剑客》里，帮林克们缝制各种魔法服装的是谁？', options: ['开服装店的库图尔夫人', '斯黛拉公主', '荒地女巫', '一只会缝纫的咕咕鸡'], answer: 0, vibe: { 3: 'silly' }, explain: '做衣服要用各地收集来的素材。' },
 
   // ---- 旷野之息 ----
   { id: 'botw01', game: 'botw', set: 'works', q: '林克在复苏神庙醒来时，已经沉睡了多少年？', options: ['100 年', '7 年', '1000 年', '睡过头了五分钟'], answer: 0, vibe: { 3: 'silly' } },
@@ -414,6 +430,12 @@ export const QUESTIONS = [
   { id: 'botw18', game: 'botw', set: 'works', q: '《旷野之息》的林克一改传统，穿的标志性衣服是？', options: ['蓝色的英杰服', '绿色的勇者服', '红色的鼓隆服', '一件睡衣'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'botw19', game: 'botw', set: 'works', q: '离开初始台地后，最快什么时候可以去挑战灾厄加农？', options: ['马上就可以，不强制先打神兽', '必须先解完 120 座神庙', '必须集齐 900 颗克洛格种子', '必须先通关两遍'], answer: 0, vibe: { 2: 'silly' } },
   { id: 'botw20', game: 'botw', set: 'works', scope: 'out', q: '《旷野之息》早期的概念设计里出现过下面哪种林克？', options: ['穿运动服骑自行车的林克', '开坦克的林克', '当厨师的林克', '加农说了算'], answer: 0, vibe: { 3: 'evil' }, explain: '还有拿吉他的音乐家林克，甚至有外星人入侵海拉鲁的方案。' },
+  { id: 'botw26', game: 'botw', set: 'works', q: '100 年前驾驶神兽瓦·露塔的英杰是谁？', options: ['佐拉族公主米法', '鼓隆族的达尔克尔', '利特族的力巴尔', '加农'], answer: 0, vibe: { 3: 'evil' }, explain: '瓦·露塔是一头象形的神兽，能操纵水。' },
+  { id: 'botw21', game: 'botw', set: 'works', q: '《旷野之息》里，吃了用辣椒做的料理有什么效果？', options: ['身体暖和，不怕冷', '跑得更快', '身体发凉，不怕热', '打嗝能喷火'], answer: 0, vibe: { 3: 'silly' }, explain: '不怕热要吃清凉类的食材。' },
+  { id: 'botw22', game: 'botw', set: 'works', q: '守护者发射光线之前，有什么征兆？', options: ['一道红色的瞄准光会锁定林克', '会先唱一首歌', '会先鞠一躬', '会大喊“加农万岁”'], answer: 0, vibe: { 3: 'evil' }, explain: '瞄准声越来越急时，就是快开火了。' },
+  { id: 'botw23', game: 'botw', set: 'works', q: '下雨天在《旷野之息》里爬墙会怎样？', options: ['容易打滑往下掉', '爬得更快', '完全不受影响', '墙会长出蘑菇'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'botw24', game: 'botw', set: 'works', q: '雷雨天身上带着金属武器或盾会怎样？', options: ['容易引来雷劈', '防御力提高', '武器会生锈', '加农会打电话来'], answer: 0, vibe: { 3: 'evil' }, explain: '可以先把金属装备换成木头的。' },
+  { id: 'botw25', game: 'botw', set: 'works', q: '《旷野之息》里驯服的野马，要到哪里登记成自己的马？', options: ['马宿', '海拉鲁城', '希卡塔', '咕咕鸡的窝'], answer: 0, vibe: { 3: 'silly' } },
 
   // ---- 王国之泪 ----
   { id: 'totk01', game: 'totk', set: 'works', q: '能把物体粘在一起造车、造飞机的能力是？', options: ['究极手', '余料建造', '通天术', '磁力抓取'], answer: 0, explain: '磁力抓取是《旷野之息》的能力。' },
@@ -429,9 +451,13 @@ export const QUESTIONS = [
   { id: 'totk11', game: 'totk', set: 'works', q: '复苏的魔王释放瘴气后，海拉鲁城变成了什么样？', options: ['被整座推上了天空', '沉进了湖底', '变成了一座火山', '问就是三角力量'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'totk12', game: 'totk', set: 'works', q: '跌进深坑的塞尔达后来去了哪里？', options: ['被一道光送到了遥远的过去', '天空群岛', '地底世界', '去问克洛格'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'totk13', game: 'totk', set: 'works', q: '在天空岛上把“普尔亚平板”交给林克的是谁？', options: ['一台左纳乌族的机械人偶', '普尔亚本人', '劳鲁的灵魂', '一只鸟'], answer: 0, vibe: { 3: 'silly' }, explain: '它说平板是塞尔达托付给它的。' },
-  { id: 'totk14', game: 'totk', set: 'works', q: '在始之空岛，林克从塞尔达的幻影那里得到的是哪种能力？', options: ['倒转乾坤（让物体倒带）', '究极手', '余料建造', '一只路过的咕咕鸡'], answer: 0, vibe: { 3: 'silly' }, explain: '另外三种是劳鲁在三座光之神庙里恢复的。' },
+  { id: 'totk14', game: 'totk', set: 'works', q: '在始之空岛，林克在第一座神庙里最先获得的是哪种能力？', options: ['究极手', '倒转乾坤', '通天术', '一只路过的咕咕鸡'], answer: 0, vibe: { 3: 'silly' }, explain: '余料建造、通天术和倒转乾坤，要在空岛的其他神庙里取得。' },
   { id: 'totk15', game: 'totk', set: 'works', q: '“地壳异变”后，林克要去平息异变的四个地区是？', options: ['赫布拉、奥尔丁、拉聂尔、格鲁德', '北东南西四座塔', '四个村庄的厨房', '四座天空岛'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'totk16', game: 'totk', set: 'works', scope: 'out', q: '《王国之泪》发售前，哪个社交软件推出过带倒计时的联名滤镜？', options: ['Snapchat', 'Facebook', 'Twitter', '加农说了算'], answer: 0, vibe: { 3: 'evil' } },
+  { id: 'totk17', game: 'totk', set: 'works', q: '“余料建造”这项能力可以做什么？', options: ['把素材或物品接到武器、盾和箭上', '把两块地连在一起', '复制魔物', '把加农变成余料'], answer: 0, vibe: { 3: 'evil' }, explain: '比如把魔物的角接在剑上，攻击力就高了。' },
+  { id: 'totk18', game: 'totk', set: 'works', q: '被瘴气伤到后，林克的心会怎样？', options: ['心之容器暂时残缺，普通回复补不满', '变成蓝色', '翻倍', '送给加农'], answer: 0, vibe: { 3: 'evil' }, explain: '离开瘴气后会慢慢恢复，吃特定的料理能马上治好。' },
+  { id: 'totk19', game: 'totk', set: 'works', q: '漆黑一片的地底世界，点亮什么能照亮周围一大片区域？', options: ['巨大的树根', '地上的蘑菇', '林克的头发', '加农的眼睛'], answer: 0, vibe: { 3: 'evil' }, explain: '树根正好对应地表的神庙位置。' },
+  { id: 'totk20', game: 'totk', set: 'works', q: '在地底探索时，林克可以扔出什么临时照明？', options: ['会发光的花种子', '萤火虫罐头', '烤苹果', '一盏加农灯'], answer: 0, vibe: { 3: 'evil' } },
 
   // ---- 智慧的再现 ----
   { id: 'eow01', game: 'eow', set: 'works', q: '《智慧的再现》的可操作主角是谁？', options: ['塞尔达公主', '林克', '加农多夫', '一只克洛格'], answer: 0, vibe: { 2: 'evil', 3: 'silly' }, explain: '这是正作中第一次让塞尔达担任主角。' },
