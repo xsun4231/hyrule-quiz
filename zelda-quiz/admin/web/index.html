@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据管理 · 海拉鲁知识检定</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="side">
+    <div class="brand">
+      <span class="tri">▲</span>
+      <div>
+        <strong>数据管理</strong>
+        <small>海拉鲁知识检定</small>
+      </div>
+    </div>
+    <nav id="nav">
+      <a data-view="overview">概览</a>
+      <a data-view="questions">题目</a>
+      <a data-view="sets">题组</a>
+      <a data-view="cast">作品角色</a>
+      <a data-view="personas">评价角色</a>
+      <a data-view="icons">图标</a>
+      <a data-view="registry">素材登记</a>
+      <a data-view="backups">修改记录</a>
+      <a data-view="pack">检查与打包</a>
+    </nav>
+    <div class="side-foot">
+      <div id="checkBadge" class="badge"></div>
+      <small id="revInfo"></small>
+    </div>
+  </aside>
+  <main id="main"><p class="muted">正在加载…</p></main>
+  <div id="toast" class="toast" hidden></div>
+  <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

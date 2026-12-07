@@ -1,0 +1,32 @@
+{
+	"pages": [
+		{ "path": "pages/index/index", "style": { 
+			// #ifdef H5-DOUYIN
+			"navigationBarTitleText": "海拉鲁每日测验"
+			// #endif
+			// #ifndef H5-DOUYIN
+			"navigationBarTitleText": "海拉鲁知识检定"
+			// #endif
+		} },
+		{ "path": "pages/quiz/quiz", "style": { "navigationBarTitleText": "答题中" } },
+		{ "path": "pages/result/result", "style": { "navigationBarTitleText": "今日成绩单" } },
+		{ "path": "pages/history/history", "style": { "navigationBarTitleText": "答题记录" } }
+		// #ifndef H5-DOUYIN
+		, { "path": "pages/rank/rank", "style": { "navigationBarTitleText": "卢比排行榜", "enablePullDownRefresh": true } }
+		// #endif
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		// #ifdef H5-DOUYIN
+		"navigationBarTitleText": "海拉鲁每日测验",
+		"rpxCalcMaxDeviceWidth": 500,
+		"rpxCalcBaseDeviceWidth": 375,
+		// #endif
+		// #ifndef H5-DOUYIN
+		"navigationBarTitleText": "海拉鲁知识检定",
+		// #endif
+		"navigationBarBackgroundColor": "#10261f",
+		"backgroundColor": "#10261f",
+		"h5": { "titleNView": false }
+	}
+}

@@ -1,0 +1,73 @@
+// 素材按作品归类（题目的归类直接写在 questions.js 每道题的 game 字段里）
+//
+// game  主要出自哪部作品，取 games.js 里的 id；横跨系列的写 'series'
+// also  也出现在哪些作品里（可选，只作参考，不影响逻辑）
+// note  归类理由
+//
+// 新增图片 / 主题时在这里登记；运行 `npm run catalog` 会检查有没有漏登、写错作品编号，
+// 并生成 docs/素材归类.md 总览。
+
+// Q 版角色形象：src/static/chars/<id>.png（id 与 utils/persona.js 一致）
+// @admin-data CHARACTERS —— 由数据管理子系统（npm run admin）读写，手改请保持一项一行
+export const CHARACTERS = {
+  hero: { game: 'oot', note: '成年林克 + 时之笛造型（绿帽、海利亚盾）' },
+  zelda: { game: 'series', also: ['oot', 'alttp', 'albw'], note: '粉色礼服公主，不特定于某一部' },
+  ganon: { game: 'oot', also: ['ww', 'tp', 'totk'], note: '加农多夫以人形登场始于时之笛' },
+  korok: { game: 'botw', also: ['ww', 'totk'], note: '形象为旷野之息版（首登风之杖）' },
+  revali: { game: 'botw', note: '四英杰之一' },
+  purah: { game: 'totk', also: ['botw'], note: '生成时用的是王国之泪造型' },
+  awake: { game: 'botw', note: '复苏神庙醒来的林克' },
+  daruk: { game: 'botw', note: '四英杰之一' },
+  mipha: { game: 'botw', note: '四英杰之一' },
+  bokoblin: { game: 'botw', also: ['ww', 'tp', 'ss', 'totk'], note: '形象为旷野之息版（首登风之杖）' },
+  paya: { game: 'botw', also: ['totk'], note: '卡卡利科村' },
+  beedle: { game: 'series', also: ['ww', 'mc', 'ph', 'ss', 'botw', 'totk'], note: '旅行商人，多作登场（首登风之杖）' },
+}
+// @admin-data-end CHARACTERS
+
+// 成绩单主题：utils/card.js 的 THEMES
+// @admin-data CARD_THEMES —— 由数据管理子系统（npm run admin）读写，手改请保持一项一行
+export const CARD_THEMES = {
+  parchment: { game: 'series', note: '冒险手札：通用的羊皮纸冒险日志' },
+  sheikah: { game: 'botw', also: ['totk'], note: '希卡之石：希卡石板 / 希卡科技的蓝色光纹' },
+  forest: { game: 'oot', note: '森之金：迷失森林与森林神殿的绿金配色' },
+}
+// @admin-data-end CARD_THEMES
+
+// 界面图标：src/static/icons/<name>.svg
+// @admin-data ICONS —— 由数据管理子系统（npm run admin）读写，手改请保持一项一行
+export const ICONS = {
+  heart: { game: 'series', note: '心之容器' },
+  'heart-empty': { game: 'series', note: '心之容器（空）' },
+  'heart-broken': { game: 'series', note: '心之容器（答错）' },
+  'heart-cur': { game: 'series', note: '心之容器（当前题）' },
+  rupee: { game: 'series', note: '绿卢比' },
+  leaf: { game: 'botw', also: ['ww', 'totk'], note: '克洛格的叶子' },
+  fairy: { game: 'oot', also: ['series'], note: '妖精，致敬纳维' },
+  sparkle: { game: 'series', note: '通用闪光' },
+  triforce: { game: 'series', note: '三角力量纹章（首页开始按钮）' },
+}
+// @admin-data-end ICONS
+
+// 题组：questions.js 的 SETS（一个题组可以跨多部作品）
+// @admin-data QUESTION_SETS —— 由数据管理子系统（npm run admin）读写，手改请保持一项一行
+export const QUESTION_SETS = {
+  anniv40: { game: 'series', note: '40 周年卡包：跨整个系列' },
+  oot: { game: 'oot', note: '时之笛检定' },
+  works: { game: 'series', note: '各部正作的题；「正作巡礼」模式每部抽一道' },
+}
+// @admin-data-end QUESTION_SETS
+
+// 各作品的角色小头像（答题反馈里“出自《X》”旁边）在 src/data/cast.js 登记，
+// 那里的每一项本身就带 game，图片在 src/static/chars/cast/<id>.png。
+
+// 封面动态背景：src/static/covers/<id>.jpg（720×1280 竖图，由 9:16 裁切官方宣传图得到）
+// 按这里的顺序轮播；新增图片时在这里登记，`npm run catalog` 会检查文件和登记是否一致。
+export const COVERS = {
+  botw: { game: 'botw', note: '林克站在岩石上远眺海拉鲁' },
+  oot_tree: { game: 'oot', note: '少年林克仰望德库树' },
+  links: { game: 'series', note: '历代林克拼贴' },
+  totk: { game: 'totk', note: '林克在空岛边缘' },
+  oot: { game: 'oot', note: '少年林克与纳维走在森林小径' },
+  ss: { game: 'ss', note: '林克骑着洛夫特飞鸟' },
+}

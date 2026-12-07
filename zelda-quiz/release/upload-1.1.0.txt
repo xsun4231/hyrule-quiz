@@ -1,0 +1,1 @@
+RESULT_JSON:{"status":"ok","command":"upload","data":{"fileId":"red_app/0p_-YiDXhfRcQ__DQzJanFPNFIR0Hpcf6NYapcc0y-_GNBs.zip","md5":"ede16ed3e4e8a165532c333e60dff4c8","sha256":"193664a46faac3e64b81e9d3aad38d0406749537d00bef999ae8d66d1b8c74c0","size":1916707,"type":"pkg"}}

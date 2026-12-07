@@ -1,0 +1,506 @@
+{
+ "ckpt": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "oneObsession\\oneObsession_v18.safetensors"
+  }
+ },
+ "neg": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "ckpt",
+    1
+   ],
+   "text": "lowres, worst quality, low quality, bad anatomy, bad hands, extra digits, jpeg artifacts, signature, watermark, text, logo, realistic, 3d, photo, multiple views, cropped, out of frame, nsfw, scenery, detailed background"
+  }
+ },
+ "lat": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1024,
+   "height": 1024,
+   "batch_size": 1
+  }
+ },
+ "pos_four_links": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "ckpt",
+    1
+   ],
+   "text": "masterpiece, best quality, amazing quality, chibi, super deformed, full body, standing, centered, cute, big head, small body, big shiny eyes, blush stickers, flat color, thick outlines, soft shading, white background, simple background, 4boys, link, four swords, quadruplets, same face, blonde hair, pointy ears, green tunic and green hat, red tunic and red hat, blue tunic and blue hat, purple tunic and purple hat, standing in a row, holding swords, cheering"
+  }
+ },
+ "ks_four_links_33": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_four_links",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 33,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_four_links_33": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_four_links_33",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_four_links_33": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_four_links_33",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/four_links_33"
+  }
+ },
+ "ks_four_links_44": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_four_links",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 44,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_four_links_44": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_four_links_44",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_four_links_44": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_four_links_44",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/four_links_44"
+  }
+ },
+ "ks_four_links_55": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_four_links",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 55,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_four_links_55": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_four_links_55",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_four_links_55": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_four_links_55",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/four_links_55"
+  }
+ },
+ "pos_totem_links": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "ckpt",
+    1
+   ],
+   "text": "masterpiece, best quality, amazing quality, chibi, super deformed, full body, standing, centered, cute, big head, small body, big shiny eyes, blush stickers, flat color, thick outlines, soft shading, white background, simple background, 3boys, link, tri force heroes, blonde hair, pointy ears, standing on shoulders, human tower, bottom boy green tunic, middle boy red tunic, top boy blue tunic, arms up, wobbling, sweatdrop"
+  }
+ },
+ "ks_totem_links_33": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_totem_links",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 33,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_totem_links_33": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_totem_links_33",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_totem_links_33": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_totem_links_33",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/totem_links_33"
+  }
+ },
+ "ks_totem_links_44": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_totem_links",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 44,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_totem_links_44": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_totem_links_44",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_totem_links_44": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_totem_links_44",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/totem_links_44"
+  }
+ },
+ "ks_totem_links_55": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_totem_links",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 55,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_totem_links_55": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_totem_links_55",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_totem_links_55": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_totem_links_55",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/totem_links_55"
+  }
+ },
+ "pos_mask_salesman": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "ckpt",
+    1
+   ],
+   "text": "masterpiece, best quality, amazing quality, chibi, super deformed, full body, standing, centered, cute, big head, small body, big shiny eyes, blush stickers, flat color, thick outlines, soft shading, white background, simple background, happy mask salesman, 1boy, solo, red hair, squinting, closed eyes, wide toothy smile, face visible, purple shirt, hands clasped, big backpack, many masks hanging on backpack"
+  }
+ },
+ "ks_mask_salesman_33": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_mask_salesman",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 33,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_mask_salesman_33": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_mask_salesman_33",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_mask_salesman_33": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_mask_salesman_33",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/mask_salesman_33"
+  }
+ },
+ "ks_mask_salesman_44": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_mask_salesman",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 44,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_mask_salesman_44": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_mask_salesman_44",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_mask_salesman_44": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_mask_salesman_44",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/mask_salesman_44"
+  }
+ },
+ "ks_mask_salesman_55": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "ckpt",
+    0
+   ],
+   "positive": [
+    "pos_mask_salesman",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ],
+   "seed": 55,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "vae_mask_salesman_55": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks_mask_salesman_55",
+    0
+   ],
+   "vae": [
+    "ckpt",
+    2
+   ]
+  }
+ },
+ "save_mask_salesman_55": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "vae_mask_salesman_55",
+    0
+   ],
+   "filename_prefix": "zelda_chibi/mask_salesman_55"
+  }
+ }
+}

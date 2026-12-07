@@ -1,0 +1,25 @@
+{
+  "AppID": "tt4f0439b9d1748e0101",
+  "CardAppID": "ttaf0ed9b3317e6e0d22",
+  "PlanName": "信息流推荐 - 海拉鲁每日三问",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7716097763502869288_ext/imagex-q75/d8012813a510.png",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7716097763502869288_ext/dcbfb289783a.mp3",
+  "Button": "前往落地页",
+  "RecommendReasonPrefix": "海拉鲁",
+  "RecommendReasonSuffix": "每日三问",
+  "PrimaryColor": "#072e26",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://m.zjbyte.net/share/douyin/?token=ODVBNEVCOUE1QUM2NzZqdmIxNnV1&share_channel=copy"
+    }
+  ],
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}
