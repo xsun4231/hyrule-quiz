@@ -147,7 +147,7 @@ export const QUESTIONS = [
   // ---- 时之笛 ----
   { id: 'oot01', game: 'oot', set: 'oot', q: '林克的青梅竹马、教他吹萨莉亚之歌的是谁？', options: ['萨莉亚', '玛隆', '露托', '一只会唱歌的猫头鹰'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'oot02', game: 'oot', set: 'oot', q: '林克拔出大师之剑后沉睡了多少年？', options: ['7 年', '100 年', '3 年', '睡到加农统治结束'], answer: 0, vibe: { 3: 'evil' } },
-  { id: 'oot03', game: 'oot', set: 'oot', q: '神秘的希卡族青年“希克”，真实身份是谁？', options: ['塞尔达公主', '因帕', '纳维', '加农多夫的卧底'], answer: 0, vibe: { 3: 'evil' } },
+  { id: 'oot03', game: 'oot', set: 'oot', q: '神秘的希卡族青年“希克”，真实身份是谁？', options: ['塞尔达公主', '英帕', '纳维', '加农多夫的卧底'], answer: 0, vibe: { 3: 'evil' } },
   { id: 'oot04', game: 'oot', set: 'oot', q: '打开时之门，除了三块精灵石还需要什么？', options: ['时之笛', '大师之剑', '月之珍珠', '一句“芝麻开门”'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'oot05', game: 'oot', set: 'oot', q: '德库树大人临终前交给林克的精灵石是？', options: ['森林的翡翠', '火之红宝石', '水之蓝宝石', '一颗德库果'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'oot06', game: 'oot', set: 'oot', q: '鼓隆族的首领是谁？', options: ['达尔尼亚', '达尔克尔', '尤诺伯', '最胖的那块石头'], answer: 0, vibe: { 3: 'silly' } },
@@ -182,7 +182,7 @@ export const QUESTIONS = [
   { id: 'oot16', game: 'oot', set: 'oot', q: '小林克是从哪里溜进海拉鲁城堡庭院的？', options: ['护城河边一个没人看守的排水口', '正门，跟守卫打了招呼', '从城墙上滑翔进去', '躲在送牛奶的木箱里'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'oot17', game: 'oot', set: 'oot', q: '在塞尔达的预知梦里，象征加农多夫的是什么？', options: ['笼罩海拉鲁的乌云', '一头黑色的野猪', '燃烧的月亮', '一只咕咕鸡'], answer: 0, vibe: { 3: 'silly' }, explain: '她还梦见一道光从森林里来，那就是林克。' },
   { id: 'oot18', game: 'oot', set: 'oot', q: '鼓隆族交给林克的精灵石是哪一颗？', options: ['鼓隆的红宝石', '佐拉的蓝宝石', '科奇里的翡翠', '加农的黑曜石'], answer: 0, vibe: { 3: 'evil' } },
-  { id: 'oot19', game: 'oot', set: 'oot', q: '加农多夫攻打城堡时，塞尔达和谁一起骑马逃了出去？', options: ['她的侍从英帕', '马隆', '萨莉亚', '林克的妖精纳维'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'oot19', game: 'oot', set: 'oot', q: '加农多夫攻打城堡时，塞尔达和谁一起骑马逃了出去？', options: ['她的侍从英帕', '玛隆', '萨莉亚', '林克的妖精纳维'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'oot20', game: 'oot', set: 'oot', q: '七年后，在贤者之间唤醒林克的老人是谁？', options: ['光之贤者劳鲁', '德库树', '卡卡利科的风车大叔', '加农多夫'], answer: 0, vibe: { 3: 'evil' }, explain: '他把光之徽章交给林克。《王国之泪》里也有一位叫劳鲁的初代国王。' },
   { id: 'oot21', game: 'oot', set: 'oot', q: '林克拔出大师之剑后，为什么会被封印七年？', options: ['他还太小，当不了时之勇者', '大师之剑想睡午觉', '他被加农多夫打晕了', '时之神殿的门卡住了'], answer: 0, vibe: { 1: 'silly' } },
   { id: 'oot22', game: 'oot', set: 'oot', q: '加农多夫触碰三角力量后，为什么只拿到了“力量”那一块？', options: ['他的内心不平衡，三角力量分裂了', '另外两块被他弄丢了', '他只想要力量，主动扔掉了另外两块', '三角力量本来就只有一块'], answer: 0, vibe: { 3: 'silly' }, explain: '智慧落在塞尔达身上，勇气落在林克身上。' },
