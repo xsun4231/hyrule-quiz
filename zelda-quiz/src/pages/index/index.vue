@@ -22,12 +22,16 @@
     <!-- #endif -->
 
     <view class="hero">
-      <!-- 排行榜 / 答题记录入口：左上角的小标签，不占版面 -->
+      <!-- 排行榜 / 兑换 / 答题记录入口：左上角的小标签，不占版面 -->
       <view class="top-links">
         <!-- #ifndef H5-DOUYIN -->
         <view class="rank-link" @tap="openRank">
           <image class="rank-link-icon" src="/static/icons/rupee.svg" />
           <text>排行榜 ›</text>
+        </view>
+        <view class="rank-link" @tap="openShop">
+          <image class="rank-link-icon" src="/static/icons/sparkle.svg" />
+          <text>兑换 ›</text>
         </view>
         <!-- #endif -->
         <view class="rank-link" @tap="openHistory">
@@ -44,7 +48,7 @@
       <!-- 卢比钱包（只是展示，不是按钮） -->
       <view class="wallet">
         <image class="wallet-rupee" :src="BRAND.coinIcon" />
-        <text class="wallet-total">{{ wallet.total }}</text>
+        <text class="wallet-total">{{ wallet.balance }}</text>
         <text class="wallet-note">{{ wallet.today === null ? `今日首答可得${BRAND.coin}` : `今日已得 ${wallet.today} ${BRAND.coin}` }}{{ wallet.todayMs ? ` · 用时 ${formatMs(wallet.todayMs)}` : '' }}</text>
       </view>
     </view>
@@ -163,6 +167,7 @@ function go(url) {
 }
 // #ifndef H5-DOUYIN
 const openRank = () => go('/pages/rank/rank')
+const openShop = () => go('/pages/shop/shop')
 // #endif
 const openHistory = () => go('/pages/history/history')
 

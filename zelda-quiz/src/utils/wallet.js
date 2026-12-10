@@ -10,6 +10,10 @@
 //   times = { 'YYYY-MM-DD': 当天第一次完成答题所用毫秒 }
 // 本地存一份（store.js），在小红书 9.51+ 且已授权时再同步到云存储（xhs.js，§3.15），换手机能恢复。
 // 本地和云端合并：卢比每天取较大值（不会算两次，也不会丢）；用时每天保留先记下的那份（已有的不被覆盖，两份都有时取较短的）。
+//
+// 兑换（pages/shop）：卢比可以花掉换奖品，记在 owned = { 奖品 id: 兑换时花的卢比 }。
+//   可用余额 = 累计得到的卢比 − 兑换花掉的卢比。排行榜仍按「累计得到」算，花掉不影响名次。
+//   owned 和 days 一起同步到云端，合并时取并集（兑换过的奖品不会丢，也不会扣两次）。
 
 import { reactive } from 'vue'
 import { getItem, setItem, storeReady } from './store.js'
@@ -24,10 +28,15 @@ const COLLECTION = 'wallet'
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const MAX_PER_DAY = 10
 const MAX_MS = 24 * 3600 * 1000
+const PRIZE_RE = /^[a-z]+:[a-z0-9_]+$/ // 奖品 id，如 'cover:botw'
+const MAX_PRICE = 1000
 
 // 页面直接读这个对象显示
 export const wallet = reactive({
-  total: 0,
+  total: 0, // 累计得到的卢比（排行榜用）
+  spent: 0, // 兑换花掉的卢比
+  balance: 0, // 可用余额 = total - spent（显示在钱包里的数字）
+  owned: {}, // 已兑换的奖品 { id: 花费 }
   today: null, // 今天已得的卢比；null = 今天还没开始第一次答题
   todayMs: null, // 今天第一次完成答题的用时（毫秒）；null = 今天还没完成
   cloud: 'off', // 'off' 不可用 | 'syncing' | 'ok' | 'error'
@@ -69,6 +78,25 @@ function mergeDays(a, b) {
   return out
 }
 
+function cleanOwned(owned) {
+  const out = {}
+  if (!owned || typeof owned !== 'object') return out
+  Object.keys(owned).forEach((id) => {
+    const n = Math.floor(Number(owned[id]))
+    if (PRIZE_RE.test(id) && n >= 0 && n <= MAX_PRICE) out[id] = n
+  })
+  return out
+}
+
+// 并集；同一件奖品两边记的价格不同时取较大的（结果确定，两台手机合并出来一样）
+function mergeOwned(a, b) {
+  const out = Object.assign({}, a)
+  Object.keys(b).forEach((id) => {
+    out[id] = id in out ? Math.max(out[id], b[id]) : b[id]
+  })
+  return out
+}
+
 function sameDays(a, b) {
   const ka = Object.keys(a)
   return ka.length === Object.keys(b).length && ka.every((d) => a[d] === b[d])
@@ -79,6 +107,7 @@ function load() {
   return {
     days: cleanDays(w && w.days),
     times: cleanTimes(w && w.times),
+    owned: cleanOwned(w && w.owned),
     cloudId: (w && w.cloudId) || '',
     dirty: !!(w && w.dirty),
   }
@@ -91,6 +120,9 @@ function save(w) {
 
 function refresh(w) {
   wallet.total = Object.keys(w.days).reduce((s, d) => s + w.days[d], 0)
+  wallet.spent = Object.keys(w.owned).reduce((s, id) => s + w.owned[id], 0)
+  wallet.balance = Math.max(0, wallet.total - wallet.spent) // 两台手机离线各自兑换过时可能透支，显示为 0
+  wallet.owned = Object.assign({}, w.owned)
   const t = todayKey()
   wallet.today = t in w.days ? w.days[t] : null
   wallet.todayMs = t in w.times ? w.times[t] : null
@@ -142,6 +174,21 @@ export function recordFinish(date, ms) {
   return true
 }
 
+// 兑换一件奖品。返回 'ok' | 'owned'（已经换过）| 'poor'（卢比不够）
+export function redeem(id, price) {
+  const p = Math.floor(Number(price))
+  if (!PRIZE_RE.test(id) || !(p >= 0 && p <= MAX_PRICE)) throw new Error(`bad prize ${id} ${price}`)
+  const w = load()
+  if (id in w.owned) return 'owned'
+  refresh(w)
+  if (wallet.balance < p) return 'poor'
+  w.owned[id] = p
+  w.dirty = true
+  save(w)
+  syncWallet()
+  return 'ok'
+}
+
 // 显示用：61234 → '1:01'
 export function formatMs(ms) {
   const s = Math.round(ms / 1000)
@@ -186,17 +233,20 @@ async function doSync() {
   wallet.cloud = 'syncing'
   const records = res.items.filter((it) => it && it.id && it.content && it.content.days)
 
-  // 云端所有记录（正常只有一条）合进本地；旧记录（v1）没有 times，按空处理
+  // 云端所有记录（正常只有一条）合进本地；旧记录（v1）没有 times、v2 没有 owned，按空处理
   let w = load()
   let merged = w.days
   let mergedTimes = w.times
+  let mergedOwned = w.owned
   records.forEach((it) => {
     merged = mergeDays(merged, cleanDays(it.content.days))
     mergedTimes = mergeTimes(mergedTimes, cleanTimes(it.content.times))
+    mergedOwned = mergeOwned(mergedOwned, cleanOwned(it.content.owned))
   })
-  if (!sameDays(merged, w.days) || !sameDays(mergedTimes, w.times)) {
+  if (!sameDays(merged, w.days) || !sameDays(mergedTimes, w.times) || !sameDays(mergedOwned, w.owned)) {
     w.days = merged
     w.times = mergedTimes
+    w.owned = mergedOwned
     save(w)
   }
 
@@ -205,7 +255,8 @@ async function doSync() {
   if (
     primary && !extras.length &&
     sameDays(cleanDays(primary.content.days), merged) &&
-    sameDays(cleanTimes(primary.content.times), mergedTimes)
+    sameDays(cleanTimes(primary.content.times), mergedTimes) &&
+    sameDays(cleanOwned(primary.content.owned), mergedOwned)
   ) {
     w.cloudId = primary.id
     w.dirty = false
@@ -220,7 +271,7 @@ async function doSync() {
     return
   }
 
-  const content = { v: 2, days: merged, times: mergedTimes }
+  const content = { v: 3, days: merged, times: mergedTimes, owned: mergedOwned }
   let status
   let id = primary ? primary.id : ''
   if (primary) {
@@ -236,7 +287,7 @@ async function doSync() {
   if (status === 'SUCCESS') {
     if (extras.length) await cloudRemove(COLLECTION, extras.map((it) => it.id)) // 多余记录已合进主记录
     w.cloudId = id
-    w.dirty = !sameDays(w.days, merged) || !sameDays(w.times, mergedTimes)
+    w.dirty = !sameDays(w.days, merged) || !sameDays(w.times, mergedTimes) || !sameDays(w.owned, mergedOwned)
     wallet.cloud = 'ok'
   } else {
     // FAILED 下次重放；UNKNOWN 下次启动先查云端对账，不会重复新增
