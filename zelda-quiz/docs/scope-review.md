@@ -40,7 +40,7 @@
 | ww18 | 风之杖 | 发售前的预订量纪录 | marketing |
 | mc11 | 缩小帽 | 开发初期打算戴面具和帽子 | production |
 | tp18 | 黄昏公主 | 开发时删掉的魔力槽 | production |
-| ss16 | 天空之剑 | 开发时间最长 | production |
+| ss16 | 天空之剑 | 开发了约 5 年 | production |
 | botw20 | 旷野之息 | 早期概念设计里的林克 | production |
 | totk16 | 王国之泪 | Snapchat 联名滤镜 | marketing |
 | eow13 | 智慧的再现 | 同日发售的 Switch Lite 限定版 | marketing |
