@@ -61,13 +61,36 @@ export const QUESTION_SETS = {
 // 各作品的角色小头像（答题反馈里“出自《X》”旁边）在 src/data/cast.js 登记，
 // 那里的每一项本身就带 game，图片在 src/static/chars/cast/<id>.png。
 
-// 封面动态背景：src/static/covers/<id>.jpg（720×1280 竖图，由 9:16 裁切官方宣传图得到）
-// 按这里的顺序轮播；新增图片时在这里登记，`npm run catalog` 会检查文件和登记是否一致。
+// 封面动态背景：src/static/covers/<id>.webp（竖图，WebP 压缩；铺满屏幕时按 aspectFill 居中裁切）
+// 每次打开小程序都会把这里的全部封面打乱顺序轮播（见 pages/index/index.vue），这里的顺序不影响播放。
+// 新增图片时在这里登记，`npm run catalog` 会检查文件和登记是否一致。
+// label 可选：轮播时显示的说明文字，不写就用作品名。
 export const COVERS = {
   botw: { game: 'botw', note: '林克站在岩石上远眺海拉鲁' },
   oot_tree: { game: 'oot', note: '少年林克仰望德库树' },
-  links: { game: 'series', note: '历代林克拼贴' },
+  links: { game: 'series', label: '历代林克', note: '历代林克拼贴' },
   totk: { game: 'totk', note: '林克在空岛边缘' },
   oot: { game: 'oot', note: '少年林克与纳维走在森林小径' },
   ss: { game: 'ss', note: '林克骑着洛夫特飞鸟' },
+  // 以下 20 张取自任天堂日本官网「塞尔达传说 历代作品」图库，每部作品一张
+  loz: { game: 'loz', note: '林克手持盾牌站在海拉鲁地图前' },
+  aol: { game: 'aol', note: '林克持剑盾，背后是夕阳下的宫殿' },
+  alttp: { game: 'alttp', note: '迷失森林里插在台座上的大师之剑' },
+  la: { game: 'la', note: '林克与科霍林特岛的居民' },
+  oot_poster: { game: 'oot', note: '少年与成年林克、塞尔达、加农多夫群像' },
+  mm: { game: 'mm', note: '月亮下骑着艾波娜的林克与面具们' },
+  oracle: { game: 'oos', also: ['ooa'], label: '《不可思议的果实》', note: '林克手持季节之杖，背后是奈尔' },
+  ww: { game: 'ww', note: '卡通林克与海贼船上的伙伴' },
+  fs: { game: 'fs', note: '森林中的四支剑台座' },
+  fsa: { game: 'fsa', note: '四位林克被敌军包围' },
+  mc: { game: 'mc', note: '林克、帽子先生与米尼休族' },
+  tp: { game: 'tp', note: '被黄昏侵蚀的林克' },
+  ph: { game: 'ph', note: '林克与船长乘船出海' },
+  st: { game: 'st', note: '林克驾驶灵魂列车，塞尔达坐在车顶' },
+  ss_poster: { game: 'ss', note: '林克高举天空之剑，身旁是法伊与吉拉希姆' },
+  albw: { game: 'albw', note: '森林光柱中的大师之剑与壁画林克' },
+  tfh: { game: 'tfh', note: '三位林克在图腾雕像前' },
+  botw_poster: { game: 'botw', note: '林克在山崖上眺望朝阳' },
+  totk_poster: { game: 'totk', note: '林克站在空岛上' },
+  eow: { game: 'eow', note: '塞尔达挥动三角杖，林克在后方' },
 }
