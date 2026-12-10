@@ -5,7 +5,8 @@
     <view class="bg"><view ref="sceneHost" class="scene" /><view class="shade soft" /></view>
     <!-- #endif -->
     <!-- #ifndef H5-DOUYIN -->
-    <!-- 动态背景：历代作品宣传图轮播（交叉淡入 + 缓慢推拉），只是背景，不接收点击 -->
+    <!-- 动态背景：历代作品宣传图轮播（每次打开都重新洗牌；交叉淡入 + 缓慢推拉），只是背景，不接收点击 -->
+    <!-- 只挂载上一张 / 当前 / 下一张三张图：封面有二十多张，全部挂载会一次解码所有图片 -->
     <view class="bg">
       <view
         v-for="(c, i) in covers"
@@ -13,7 +14,7 @@
         class="slide"
         :class="[i % 2 ? 'pan-b' : 'pan-a', { active: i === cur, prev: i === prevIdx }]"
       >
-        <image class="slide-img" :src="c.src" mode="aspectFill" />
+        <image v-if="isMounted(i)" class="slide-img" :src="c.src" mode="aspectFill" />
         <text class="slide-cap">{{ c.label }}</text>
       </view>
       <view class="shade" />
@@ -79,7 +80,7 @@ import { todayKey } from '../../utils/quiz.js'
 import { wallet, formatMs, refreshWallet } from '../../utils/wallet.js'
 // #ifndef H5-DOUYIN
 import { COVERS } from '../../data/assets.js'
-import { gameLabel, SERIES } from '../../data/games.js'
+import { gameLabel } from '../../data/games.js'
 // #endif
 
 const today = ref(todayKey())
@@ -110,19 +111,33 @@ onUnload(() => { if (scene) scene.stop(); scene = null })
 const SLIDE_MS = 6000 // 每张停留时间；淡入淡出 1.5s 写在样式里
 function coverSrc(id) {
   // #ifdef H5
-  return `./static/covers/${id}.jpg`
+  return `./static/covers/${id}.webp`
   // #endif
   // #ifndef H5
-  return `/static/covers/${id}.jpg`
+  return `/static/covers/${id}.webp`
   // #endif
 }
-const covers = Object.entries(COVERS).map(([id, c]) => ({
+// Fisher–Yates 洗牌：每次打开小程序（页面创建时）顺序都不一样，第一张也是随机的
+function shuffle(list) {
+  const a = list.slice()
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+const covers = shuffle(Object.entries(COVERS)).map(([id, c]) => ({
   id,
   src: coverSrc(id),
-  label: c.game === SERIES ? '历代林克' : gameLabel(c.game),
+  label: c.label || gameLabel(c.game),
 }))
 const cur = ref(0)
 const prevIdx = ref(-1)
+// 上一张（还在淡出）、当前、下一张（提前加载，切换时不闪黑）
+function isMounted(i) {
+  const n = covers.length
+  return i === cur.value || i === prevIdx.value || i === (cur.value + 1) % n
+}
 let timer = null
 function nextSlide() {
   prevIdx.value = cur.value

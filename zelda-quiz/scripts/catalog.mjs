@@ -40,7 +40,7 @@ const files = (dir, ext) =>
 const charFiles = files(path.join(SRC, 'static/chars'), '.png')
 const iconFiles = files(path.join(SRC, 'static/icons'), '.svg')
 const castFiles = files(path.join(SRC, 'static/chars/cast'), '.png')
-const coverFiles = files(path.join(SRC, 'static/covers'), '.jpg')
+const coverFiles = files(path.join(SRC, 'static/covers'), '.webp')
 
 // ---- 题目 ----
 const seenIds = new Set()
