@@ -91,7 +91,7 @@ const mineText = computed(() => {
 const mineExtra = computed(() => {
   const m = mine.value
   if (kind.value === 'rupee') {
-    if (period.value === 'all') return `钱包共 ${wallet.total} 卢比`
+    if (period.value === 'all') return `累计获得 ${wallet.total} 卢比`
     if (period.value === 'week') return `本周共 ${weekRupees()} 卢比`
     if (m && m.status === 'EXACT') return `今日 ${m.score} 卢比 · ${formatMs(m.sec * 1000)}`
     return wallet.today === null ? '今天还没答题' : `今日 ${wallet.today} 卢比`

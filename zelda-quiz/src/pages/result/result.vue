@@ -18,8 +18,8 @@
       <!-- 卢比结算：每天第一次答题才计入钱包 -->
       <view class="earn">
         <image class="earn-rupee" :src="BRAND.coinIcon" />
-        <text v-if="result.counted">今日获得 <text class="earn-num">+{{ result.earned }}</text> {{ BRAND.coin }} · 用时 {{ formatMs(result.ms) }} · 钱包共 {{ wallet.total }}</text>
-        <text v-else>练习不计{{ BRAND.coin }} · 钱包共 {{ wallet.total }}，明天再来领</text>
+        <text v-if="result.counted">今日获得 <text class="earn-num">+{{ result.earned }}</text> {{ BRAND.coin }} · 用时 {{ formatMs(result.ms) }} · 钱包共 {{ wallet.balance }}</text>
+        <text v-else>练习不计{{ BRAND.coin }} · 钱包共 {{ wallet.balance }}，明天再来领</text>
       </view>
       <!-- 速度榜：当天第一次答题的平均每题用时 -->
       <text v-if="speedLine" class="speed-line">{{ speedLine }}</text>

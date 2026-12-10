@@ -12,10 +12,10 @@
     </view>
     <view class="topline">
       <text class="count">第 {{ idx + 1 }} / {{ list.length }} 题<text v-if="ready && !counting" class="practice"> · 练习（今日{{ BRAND.coin }}已领）</text></text>
-      <!-- 钱包总数；只有每天第一次答题答对才 +1 -->
+      <!-- 钱包余额；只有每天第一次答题答对才 +1 -->
       <view class="rupees">
         <image class="rupee" :src="BRAND.coinIcon" />
-        <text>{{ wallet.total }}</text>
+        <text>{{ wallet.balance }}</text>
         <text v-if="gain" class="gain">+1</text>
       </view>
     </view>

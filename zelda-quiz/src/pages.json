@@ -13,6 +13,7 @@
 		{ "path": "pages/history/history", "style": { "navigationBarTitleText": "答题记录" } }
 		// #ifndef H5-DOUYIN
 		, { "path": "pages/rank/rank", "style": { "navigationBarTitleText": "卢比排行榜", "enablePullDownRefresh": true } }
+		, { "path": "pages/shop/shop", "style": { "navigationBarTitleText": "卢比兑换所" } }
 		// #endif
 	],
 	"globalStyle": {
