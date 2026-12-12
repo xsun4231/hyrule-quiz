@@ -68,7 +68,7 @@ import { storeReady } from '../../utils/store.js'
 import { wallet, canEarn, beginDailyRun, addRupee, recordFinish, syncWallet } from '../../utils/wallet.js'
 import { speedOf, submitSpeed } from '../../utils/leaderboard.js'
 import { recordAnswer, recordFinish as recordHistoryFinish } from '../../utils/history.js'
-import { personaIdOf } from '../../utils/persona.js'
+import { personaOf } from '../../utils/persona.js'
 import { gameOf, gameLabel, SERIES } from '../../data/games.js'
 import { castFor } from '../../data/cast.js'
 // #ifdef H5
@@ -135,7 +135,7 @@ function choose(i) {
   const ok = i === cur.value.answer
   const vibe = cur.value.vibes[i] || ''
   marks.value.push(ok)
-  answers.push({ ok, ms: Date.now() - qStartAt, vibe })
+  answers.push({ ok, ms: Date.now() - qStartAt, vibe, game: cur.value.game })
   // 今天的第一次答题从答第一题开始算；另一处刚领过就转为练习
   if (counting.value && answers.length === 1 && !beginDailyRun(runDate)) counting.value = false
   // 答题记录：只记当天第一次答题，每答一题存一次（中途退出也留得住）
@@ -191,7 +191,7 @@ function next() {
     speed, // { ok, sec } | { ok: false, reason } | null（练习轮）
   }
   saveResult(result)
-  if (counting.value) recordHistoryFinish(runDate, ms, personaIdOf(result))
+  if (counting.value) recordHistoryFinish(runDate, ms, personaOf(result).id)
   if (counting.value) syncWallet()
   uni.redirectTo({ url: '/pages/result/result' })
 }

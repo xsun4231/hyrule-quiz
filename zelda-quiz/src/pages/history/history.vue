@@ -70,7 +70,7 @@ import { storeReady } from '../../utils/store.js'
 import { todayKey } from '../../utils/quiz.js'
 import { walletLedger, formatMs } from '../../utils/wallet.js'
 import { listHistory } from '../../utils/history.js'
-import { PERSONAS } from '../../utils/persona.js'
+import { personaById } from '../../utils/persona.js'
 import { gameOf, gameLabel, SERIES } from '../../data/games.js'
 
 const days = ref([])
@@ -109,7 +109,7 @@ function dateLabel(date) {
 
 function metaOf(d) {
   const parts = []
-  const p = d.persona && PERSONAS[d.persona]
+  const p = personaById(d.persona)
   if (p) parts.push(`「${p.title}」`)
   if (d.ms != null) parts.push(`用时 ${formatMs(d.ms)}`)
   else if (d.detail && !d.done) parts.push('中途离开')

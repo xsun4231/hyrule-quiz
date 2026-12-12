@@ -33,8 +33,6 @@ export const CAST = [
 
   // ---- 姆吉拉的假面 ----
   { id: 'skull_kid', game: 'mm', name: '骷髅小子' },
-  { id: 'deku_link', game: 'mm', name: '德库林克' },
-  { id: 'mask_salesman', game: 'mm', name: '幸福面具店老板' },
 
   // ---- 不可思议的果实 大地之章 ----
   { id: 'din', game: 'oos', name: '丁' },
@@ -52,9 +50,6 @@ export const CAST = [
   { id: 'toon_link', game: 'ww', name: '林克' },
   { id: 'tetra', game: 'ww', name: '泰特拉' },
   { id: 'aryll', game: 'ww', name: '亚莉尔' },
-
-  // ---- 缩小帽 ----
-  { id: 'ezlo', game: 'mc', name: '埃泽罗' },
 
   // ---- 黄昏公主 ----
   { id: 'midna', game: 'tp', name: '米多娜' },

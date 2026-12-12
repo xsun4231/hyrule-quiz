@@ -9,6 +9,7 @@
 //   - src/static/chars、src/static/icons、src/static/covers 里的每个文件都在 assets.js 登记过，登记的也都有文件
 //   - 角色 id 与 persona.js 一致，成绩单主题与 card.js 一致
 //   - assets.js 里所有 game / also 都是合法编号
+//   - 成绩单角色池（roster.js）：档位存在、有头像、题号存在、id 不重复
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -21,6 +22,7 @@ const { GAMES, SERIES, SERIES_INFO, isGameId } = await load('data/games.js')
 const { QUESTIONS, SETS } = await load('data/questions.js')
 const { CHARACTERS, CARD_THEMES, ICONS, QUESTION_SETS, COVERS } = await load('data/assets.js')
 const { CAST } = await load('data/cast.js')
+const { ROSTER } = await load('data/roster.js')
 
 const errors = []
 const warns = []
@@ -80,6 +82,22 @@ for (const c of CAST) {
 for (const id of castFiles) if (!castIds.has(id)) errors.push(`作品角色图 cast/${id}.png：没有在 cast.js 登记`)
 for (const g of GAMES) if (!CAST.some((c) => c.game === g.id)) warns.push(`《${g.zh}》还没有角色头像`)
 
+// ---- 成绩单角色池 ----
+const rosterIds = new Set(personaIds)
+for (const r of ROSTER) {
+  const p = `成绩单角色 ${r.id}`
+  if (rosterIds.has(r.id)) errors.push(`${p}：id 和评价角色或其他成绩单角色重复`)
+  rosterIds.add(r.id)
+  if (!personaIds.includes(r.tier)) errors.push(`${p}：tier '${r.tier}' 不是 persona.js 里的档位`)
+  if (!isGameId(r.game) || r.game === SERIES) errors.push(`${p}：game '${r.game}' 不是具体作品编号`)
+  if (!castFiles.includes(r.id)) errors.push(`${p}：static/chars/cast 里没有 ${r.id}.png`)
+  for (const f of ['who', 'title', 'line']) if (!r[f]) errors.push(`${p}：${f} 不能为空`)
+  if (!r.glyph || [...r.glyph].length !== 1) errors.push(`${p}：glyph 必须是 1 个字`)
+  if (!/^#[0-9a-f]{6}$/i.test(r.color || '')) errors.push(`${p}：color 必须是 #RRGGBB`)
+  for (const q of r.from || []) if (q !== 'wiki' && !seenIds.has(q)) errors.push(`${p}：from 里的题号 ${q} 不存在`)
+}
+for (const t of personaIds) if (!ROSTER.some((r) => r.tier === t)) warns.push(`档位 ${t} 只有基础角色，没有扩展角色`)
+
 const placeholders = QUESTIONS.filter((q) => q.placeholder).length
 if (placeholders) warns.push(`还有 ${placeholders} 道占位题（placeholder: true）`)
 
@@ -90,7 +108,7 @@ if (errors.length) {
   console.log(`\n✘ 素材归类检查失败：${errors.length} 个错误`)
   process.exit(1)
 }
-console.log(`✔ 素材归类检查通过：${QUESTIONS.length} 道题、${Object.keys(CHARACTERS).length} 个评价角色、${CAST.length} 个作品角色、${Object.keys(CARD_THEMES).length} 个主题、${Object.keys(ICONS).length} 个图标`)
+console.log(`✔ 素材归类检查通过：${QUESTIONS.length} 道题、${Object.keys(CHARACTERS).length} 个评价角色、${CAST.length} 个作品角色、${ROSTER.length} 个成绩单扩展角色、${Object.keys(CARD_THEMES).length} 个主题、${Object.keys(ICONS).length} 个图标`)
 if (process.argv.includes('--check')) process.exit(0)
 
 // ---- 生成 docs/素材归类.md ----
