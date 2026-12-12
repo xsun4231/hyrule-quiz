@@ -26,18 +26,27 @@ function numbered(items) {
   })
 }
 
+// 答题页的默认背景（纯色，不是图片）：排在奖品最前面，不用兑换，随时可以换回来
+export const DEFAULT_BG = {
+  id: 'bg:default',
+  name: '默认背景',
+  src: '',
+  price: 0,
+  free: true,
+}
+
 export const BATCHES = [
   {
     id: 'covers',
     name: '第一弹 · 历代封面',
-    note: '收集塞尔达历代作品的封面图，兑换后可全屏欣赏',
+    note: '收集塞尔达历代作品的封面图，兑换后可全屏欣赏、保存到相册，或设为答题页背景',
     // 封面库（assets.js 的 COVERS）里的每一张都上架，以后封面库新增的图片也会自动上架
-    items: numbered(Object.keys(COVERS).map((key) => ({
+    items: [DEFAULT_BG].concat(numbered(Object.keys(COVERS).map((key) => ({
       id: `cover:${key}`,
       name: COVERS[key].label || gameLabel(COVERS[key].game),
       src: coverSrc(key),
       price: 5,
-    }))),
+    })))),
   },
 ]
 

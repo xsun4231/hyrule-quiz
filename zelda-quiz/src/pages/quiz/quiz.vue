@@ -1,6 +1,11 @@
 <template>
   <!-- 答完后点屏幕任意空白处也能进下一题（选项和按钮自己拦住冒泡） -->
   <view class="wrap" v-if="cur" @tap="tapBlank">
+    <!-- 背景图：在卢比兑换所把兑换到的图设为答题背景；没设就是默认纯色。压暗一层保证文字看得清，不接收点击 -->
+    <view v-if="bgSrc" class="bg">
+      <image class="bg-img" :src="bgSrc" mode="aspectFill" />
+      <view class="bg-shade" />
+    </view>
     <view class="hearts">
       <image
         v-for="(r, i) in list"
@@ -65,6 +70,7 @@ import { BRAND } from '../../brand/index.js'
 import { onLoad, onUnload } from '@dcloudio/uni-app'
 import { buildDailyQuiz, saveResult, todayKey } from '../../utils/quiz.js'
 import { storeReady } from '../../utils/store.js'
+import { quizBgSrc } from '../../utils/quizbg.js'
 import { wallet, canEarn, beginDailyRun, addRupee, recordFinish, syncWallet } from '../../utils/wallet.js'
 import { speedOf, submitSpeed } from '../../utils/leaderboard.js'
 import { recordAnswer, recordFinish as recordHistoryFinish } from '../../utils/history.js'
@@ -87,6 +93,7 @@ const counting = ref(false) // 这一轮是不是今天的第一次答题
 const runDate = todayKey() // 跨零点答题时仍按开始那天记账
 let earned = 0
 const reaction = ref('')
+const bgSrc = ref('')
 let startAt = 0
 let qStartAt = 0
 let answeredAt = 0
@@ -120,6 +127,7 @@ onLoad((opts) => {
   storeReady().then(() => {
     counting.value = canEarn(runDate)
     ready.value = true
+    bgSrc.value = quizBgSrc()
   })
 })
 
@@ -210,7 +218,10 @@ function optClass(i) {
 </script>
 
 <style scoped>
-.wrap { padding: 48rpx; min-height: 100vh; box-sizing: border-box; }
+.wrap { position: relative; z-index: 0; padding: 48rpx; min-height: 100vh; box-sizing: border-box; }
+.bg { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: -1; overflow: hidden; background: #10261f; pointer-events: none; }
+.bg-img { width: 100%; height: 100%; }
+.bg-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(10, 26, 20, 0.82) 0%, rgba(10, 26, 20, 0.7) 45%, rgba(10, 26, 20, 0.86) 100%); }
 .empty { display: flex; align-items: center; justify-content: center; opacity: 0.6; }
 .hearts { display: flex; justify-content: space-between; }
 .heart { width: 52rpx; height: 52rpx; }

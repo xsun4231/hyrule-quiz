@@ -5,7 +5,7 @@
 import { storageGet, storageSet } from './xhs.js'
 // #endif
 
-export const KEYS = ['zq_last_result', 'zq_card_theme', 'zq_wallet', 'zq_history']
+export const KEYS = ['zq_last_result', 'zq_card_theme', 'zq_wallet', 'zq_history', 'zq_quiz_bg']
 const cache = {}
 
 let readyPromise = null
