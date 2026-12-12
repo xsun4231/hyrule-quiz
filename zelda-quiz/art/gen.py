@@ -37,10 +37,8 @@ CHARS = {
             'confident grin, one eye closed, sparkle',
     'zelda': 'princess zelda, the legend of zelda, 1girl, long blonde hair, tiara, pointy ears, '
              'white and pink royal dress, holding book, index finger raised, gentle smile, sparkle',
-    'ganon': 'ganondorf, the legend of zelda, 1boy, dark skin, red hair, dark armor, gold trim, cape, '
-             'crossed arms, smug, evil grin, raised eyebrow, purple aura, comical',
-    'korok': 'korok, the legend of zelda: breath of the wild, no humans, leaf mask, wooden body, '
-             'round body, twig arms, jumping, arms up, holding acorn, happy, floating leaves',
+    'ganon': 'ganondorf, the legend of zelda: ocarina of time, 1boy, solo, adult man, mature male, muscular, dark olive skin, short swept-back red hair, thick red eyebrows, large hooked nose, yellow eyes, forehead jewel, black armor, brown leather, long dark red cape, crossed arms, evil grin, purple aura, comical',
+    'korok': 'korok, the legend of zelda: breath of the wild, no humans, solo, tiny forest spirit, small smooth round body, light brown wood, stubby arms and legs, green leaf mask covering face, hole eyes and mouth on leaf, holding leaf twig propeller, jumping, happy, floating leaves',
     'revali': 'revali, the legend of zelda: breath of the wild, rito, bird, blue feathers, white chest, '
               'yellow beak, blue scarf, holding bow, smug, smirk, wind',
     'purah': 'purah, the legend of zelda: tears of the kingdom, 1girl, white hair, hair bun, hair stick, '
@@ -48,16 +46,14 @@ CHARS = {
              'holding tablet',
     'awake': 'link, the legend of zelda: breath of the wild, 1boy, messy blonde hair, pointy ears, '
              'old shirt, rubbing eye, sleepy, yawning, holding sheikah slate, ahoge',
-    'daruk': 'daruk, the legend of zelda: breath of the wild, goron, rock skin, large body, white hair, '
-             'white beard, blue sash, laughing, open mouth, thumbs up',
+    'daruk': 'daruk, the legend of zelda: breath of the wild, goron, 1boy, solo, huge round body, brown skin, tan skin, rocky back, white spiky hair, white bushy beard, blue champion sash, chain across chest, laughing, open mouth, thumbs up',
     'mipha': 'mipha, the legend of zelda: breath of the wild, zora, fish girl, red skin, white skin, '
              'head fin, gold jewelry, holding trident, closed eyes, warm smile, glowing hands, water drops',
     'bokoblin': 'bokoblin, the legend of zelda: breath of the wild, monster, no humans, red skin, '
                 'pig nose, single horn, pointy ears, loincloth, holding club, running, tongue out, derp',
     'paya': 'paya, the legend of zelda: breath of the wild, 1girl, white hair, hair bun, hairpin, '
             'sheikah, covering face, peeking, embarrassed, heavy blush, sweatdrop',
-    'beedle': 'beedle, the legend of zelda, 1boy, black hair, topknot, huge backpack, merchant, '
-              'bowing, big smile, rubbing hands, coin',
+    'beedle': 'beedle, the legend of zelda: breath of the wild, 1boy, solo, big round nose, brown hair, short hair, single hair tuft on top of head, half-closed eyes, wide grin, blue sleeveless shirt, red neckerchief, shorts, huge beetle-shaped backpack, giant bug backpack on back, traveling merchant, waving',
 }
 
 
