@@ -38,15 +38,16 @@ export function isKnown(qid) {
 // 答对一道题时调用。返回这道题新点亮的挂毯元素（以前已经点亮的不算），没有就是空数组
 export function markKnown(qid) {
   const s = load()
-  const before = itemsForQuestion(qid).filter(({ item }) => !item.unlock.some((id) => s.has(id)))
+  const before = itemsForQuestion(qid).filter(({ item }) => !item.start && !item.unlock.some((id) => s.has(id)))
   if (s.has(qid)) return []
   s.add(qid)
   save()
   return before
 }
 
-// 挂毯元素是否点亮
+// 挂毯元素是否点亮（start 的几块开局就亮着）
 export function isLit(item) {
+  if (item.start) return true
   const s = load()
   return item.unlock.some((id) => s.has(id))
 }

@@ -6,19 +6,22 @@
       <text class="title">《{{ game.zh }}》</text>
       <text class="count">已点亮 {{ lit }} / {{ t.items.length }}</text>
     </view>
-    <text class="tip">点亮的图块点一下可以放大看；没点亮的，答对相关题目就会亮起来</text>
+    <text class="tip">答对一道相关的题，挂毯就补上一块。点已经补上的图块可以放大看</text>
 
+    <!-- 底图是游戏开局时的空白挂毯；每一块按顺序盖上去：点亮的取完整图，没点亮的取底图（免得被旁边点亮的块盖住） -->
     <view class="tapestry" :style="{ paddingTop: ratio }">
-      <image class="tp-img" :src="t.src" mode="scaleToFill" />
+      <image class="tp-img" :src="t.base" mode="scaleToFill" />
       <view
-        v-for="it in items"
+        v-for="it in cells"
         :key="it.id"
         class="cell"
-        :class="{ locked: !it.lit, focus: focusId === it.id }"
-        :style="{ left: it.x + '%', top: it.y + '%', width: it.w + '%', height: it.h + '%' }"
+        :class="{ focus: focusId === it.id }"
+        :style="it.cellStyle"
         @tap="openItem(it)"
       >
+        <image class="cell-img" :src="it.lit ? t.src : t.base" mode="scaleToFill" :style="it.imgStyle" />
         <text v-if="!it.lit" class="q-mark">?</text>
+        <view v-if="focusId === it.id" class="ring" />
       </view>
     </view>
 
@@ -33,12 +36,13 @@
         </view>
         <text class="card-title">{{ card.lit ? card.title : '？？？' }}</text>
         <text v-if="card.lit" class="card-fact">{{ card.fact }}</text>
+        <text v-else-if="!card.qs.length" class="card-fact dim">这一块的题目还在准备中，敬请期待。</text>
         <view v-else class="card-lock">
           <text class="lock-lead">答对下面任意一道题就能点亮：</text>
           <text v-for="q in card.qs" :key="q.id" class="lock-q">· {{ q.q }}</text>
         </view>
         <view class="sheet-btns">
-          <view v-if="!card.lit" class="btn gold" @tap="play"><text>去答题</text></view>
+          <view v-if="!card.lit && card.qs.length" class="btn gold" @tap="play"><text>去答题</text></view>
           <view class="btn" @tap="card = null"><text>{{ card.lit ? '好的' : '以后再说' }}</text></view>
         </view>
       </view>
@@ -61,6 +65,8 @@ const items = ref([])
 const focusId = ref('')
 const card = ref(null)
 
+// 开局就有的几块已经画在底图上，不用再盖一层
+const cells = computed(() => items.value.filter((it) => !it.start))
 const lit = computed(() => items.value.filter((it) => it.lit).length)
 const ratio = computed(() => (t.value ? `${(t.value.h / t.value.w) * 100}%` : '0'))
 
@@ -76,7 +82,12 @@ onLoad((opts) => {
 onShow(() => {
   if (!t.value) return
   storeReady().then(() => {
-    items.value = t.value.items.map((it) => Object.assign({}, it, { lit: isLit(it) }))
+    items.value = t.value.items.map((it) => Object.assign({}, it, {
+      lit: isLit(it),
+      cellStyle: { left: `${it.x}%`, top: `${it.y}%`, width: `${it.w}%`, height: `${it.h}%` },
+      // 格子里放一张和整幅挂毯一样大的图，再挪到对应位置，只露出这一块
+      imgStyle: { width: `${10000 / it.w}%`, height: `${10000 / it.h}%`, left: `${(-it.x * 100) / it.w}%`, top: `${(-it.y * 100) / it.h}%` },
+    }))
     // 从答题反馈点“查看”进来：直接打开刚点亮的那一块
     if (focusId.value && !card.value) {
       const it = items.value.find((x) => x.id === focusId.value)
@@ -130,10 +141,11 @@ function back() {
 
 .tapestry { position: relative; width: 100%; height: 0; border-radius: 12rpx; overflow: hidden; box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.5); }
 .tp-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.cell { position: absolute; box-sizing: border-box; border-radius: 10rpx; display: flex; align-items: center; justify-content: center; }
-.cell.locked { background: rgba(8, 18, 14, 0.9); border: 2rpx dashed rgba(217, 180, 90, 0.35); }
-.q-mark { font-size: 36rpx; font-weight: 700; color: rgba(242, 210, 122, 0.8); }
-.cell.focus { border: 4rpx solid #f2d27a; box-shadow: 0 0 24rpx rgba(242, 210, 122, 0.9); animation: pulse 1.4s ease-in-out 3; }
+.cell { position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cell-img { position: absolute; max-width: none; }
+.q-mark { position: relative; font-size: 32rpx; font-weight: 700; color: rgba(242, 210, 122, 0.55); }
+.cell.focus { z-index: 1; }
+.ring { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border-radius: 10rpx; border: 4rpx solid #f2d27a; box-shadow: 0 0 24rpx rgba(242, 210, 122, 0.9); animation: pulse 1.4s ease-in-out 3; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 8rpx rgba(242, 210, 122, 0.5); } 50% { box-shadow: 0 0 36rpx rgba(242, 210, 122, 1); } }
 
 .cta { margin-top: 36rpx; height: 92rpx; border-radius: 46rpx; background: #d9b45a; color: #10261f; font-size: 30rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
@@ -145,6 +157,7 @@ function back() {
 .crop-img { position: absolute; max-width: none; }
 .card-title { font-size: 34rpx; font-weight: 700; color: #f2d27a; }
 .card-fact { margin-top: 16rpx; font-size: 28rpx; line-height: 1.7; align-self: stretch; }
+.card-fact.dim { color: #9fb8ad; text-align: center; }
 .card-lock { margin-top: 16rpx; align-self: stretch; display: flex; flex-direction: column; }
 .lock-lead { font-size: 24rpx; color: #9fb8ad; margin-bottom: 8rpx; }
 .lock-q { font-size: 26rpx; line-height: 1.7; }
