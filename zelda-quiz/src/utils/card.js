@@ -4,6 +4,7 @@
 import { formatTime } from './quiz.js'
 import { personaOf } from './persona.js'
 import { SETS } from '../data/questions.js'
+import { gameOf } from '../data/games.js'
 import { BRAND } from '../brand/index.js'
 
 export const CARD_W = 360
@@ -171,7 +172,8 @@ export function drawCard(ctx, result, themeKey = DEFAULT_THEME, opts = {}) {
   const t = THEMES[themeKey] || THEMES[DEFAULT_THEME]
   const W = CARD_W, H = CARD_H, cx = W / 2
   const p = personaOf(result)
-  const modeName = result.mode === 'mix' ? '今日混合' : (SETS[result.mode] && SETS[result.mode].name) || ''
+  const g = typeof result.mode === 'string' && result.mode.indexOf('game:') === 0 && gameOf(result.mode.slice(5))
+  const modeName = result.mode === 'mix' ? '今日混合' : g ? `挑战《${g.zh}》` : (SETS[result.mode] && SETS[result.mode].name) || ''
 
   ctx.setFillStyle(t.bg)
   ctx.fillRect(0, 0, W, H)

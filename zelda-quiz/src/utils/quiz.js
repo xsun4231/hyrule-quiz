@@ -2,6 +2,7 @@ import { QUESTIONS as ALL_QUESTIONS } from '../data/questions.js'
 import { SERIES } from '../data/games.js'
 import { getItem, setItem } from './store.js'
 import { todayKey } from './day.js'
+import { isKnown } from './known.js'
 
 export const QUIZ_SIZE = 10
 
@@ -39,10 +40,20 @@ function shuffle(arr, rand) {
 }
 
 // 同一天、同一题组，所有人抽到的 10 题和选项顺序都一样，方便在评论区对答案、比分数。
+// 知识库挂毯页的「挑战本作 10 题」：mode 写成 'game:<作品id>'，只出这部作品的题，还没答对过的排前面。
+// 这是练习，每次打开都重新抽，不算卢比、不上排行榜（quiz.vue 里判断）。
+export function isGameMode(mode) {
+  return typeof mode === 'string' && mode.indexOf('game:') === 0
+}
+
 export function buildDailyQuiz(mode = 'mix', date = todayKey()) {
-  const rand = rng(hash(`${date}|${mode}`))
+  const game = isGameMode(mode) ? mode.slice(5) : ''
+  const rand = rng(game ? hash(`${Date.now()}|${mode}`) : hash(`${date}|${mode}`))
   let picked
-  if (mode === 'works') {
+  if (game) {
+    const pool = shuffle(QUESTIONS.filter((q) => q.game === game), rand)
+    picked = pool.filter((q) => !isKnown(q.id)).concat(pool.filter((q) => isKnown(q.id)))
+  } else if (mode === 'works') {
     // 正作巡礼：每部作品最多一道，凑满 10 部不同的作品
     const seen = {}
     picked = shuffle(QUESTIONS.filter((q) => q.game && q.game !== SERIES), rand).filter((q) => {

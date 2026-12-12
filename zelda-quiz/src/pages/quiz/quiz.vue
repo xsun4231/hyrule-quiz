@@ -16,7 +16,7 @@
       />
     </view>
     <view class="topline">
-      <text class="count">第 {{ idx + 1 }} / {{ list.length }} 题<text v-if="ready && !counting" class="practice"> · 练习（今日{{ BRAND.coin }}已领）</text></text>
+      <text class="count">第 {{ idx + 1 }} / {{ list.length }} 题<text v-if="ready && !counting" class="practice"> · {{ practiceNote }}</text></text>
       <!-- 钱包余额；只有每天第一次答题答对才 +1 -->
       <view class="rupees">
         <image class="rupee" :src="BRAND.coinIcon" />
@@ -57,18 +57,27 @@
         </view>
       </view>
       <text v-if="cur.explain" class="fb-explain">{{ cur.explain }}</text>
+      <!-- #ifndef H5-DOUYIN -->
+      <!-- 知识库：这一题点亮了挂毯上的新图块 -->
+      <view v-if="lit" class="lit" @tap.stop="openLit">
+        <image class="lit-icon" src="/static/icons/sparkle.svg" />
+        <text class="lit-text">点亮了{{ litGame }}挂毯：{{ lit.item.title }}</text>
+        <text class="lit-go">查看 ›</text>
+      </view>
+      <!-- #endif -->
       <button class="btn next" @tap.stop="next">{{ isLast ? '查看成绩单' : '下一题' }}</button>
       <text class="tap-hint">点击空白处也可以继续</text>
     </view>
   </view>
-  <view v-else class="wrap empty"><text>今天这个题组还没有题目</text></view>
+  <view v-else class="wrap empty"><text>{{ ready ? '今天这个题组还没有题目' : '' }}</text></view>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue'
 import { BRAND } from '../../brand/index.js'
 import { onLoad, onUnload } from '@dcloudio/uni-app'
-import { buildDailyQuiz, saveResult, todayKey } from '../../utils/quiz.js'
+import { buildDailyQuiz, saveResult, todayKey, isGameMode } from '../../utils/quiz.js'
+import { markKnown } from '../../utils/known.js'
 import { storeReady } from '../../utils/store.js'
 import { quizBgSrc } from '../../utils/quizbg.js'
 import { wallet, canEarn, beginDailyRun, addRupee, recordFinish, syncWallet } from '../../utils/wallet.js'
@@ -93,6 +102,7 @@ const counting = ref(false) // 这一轮是不是今天的第一次答题
 const runDate = todayKey() // 跨零点答题时仍按开始那天记账
 let earned = 0
 const reaction = ref('')
+const lit = ref(null) // 这一题新点亮的挂毯图块 { game, item }
 const bgSrc = ref('')
 let startAt = 0
 let qStartAt = 0
@@ -121,11 +131,14 @@ const isLast = computed(() => idx.value === list.value.length - 1)
 
 onLoad((opts) => {
   mode.value = opts.mode || 'mix'
-  list.value = buildDailyQuiz(mode.value)
   startAt = Date.now()
   qStartAt = startAt
+  // 挑战本作要先读完答对记录才知道哪些题没答对过，所以等存档读完再出题
+  if (!isGameMode(mode.value)) list.value = buildDailyQuiz(mode.value)
   storeReady().then(() => {
-    counting.value = canEarn(runDate)
+    if (isGameMode(mode.value)) list.value = buildDailyQuiz(mode.value)
+    // 挑战本作是练习，不算卢比
+    counting.value = canEarn(runDate) && !isGameMode(mode.value)
     ready.value = true
     bgSrc.value = quizBgSrc()
   })
@@ -148,6 +161,8 @@ function choose(i) {
   if (counting.value && answers.length === 1 && !beginDailyRun(runDate)) counting.value = false
   // 答题记录：只记当天第一次答题，每答一题存一次（中途退出也留得住）
   if (counting.value) recordAnswer(runDate, list.value.length, cur.value, i)
+  // 知识库：答对就记下来，点亮了挂毯上的新图块时在反馈里提示
+  lit.value = ok && ready.value ? markKnown(cur.value.id)[0] || null : null
   const okLines = counting.value ? OK_LINES : OK_LINES.filter((l) => l.indexOf(BRAND.coin) < 0)
   reaction.value = pickLine(ok ? okLines : vibe === 'evil' ? EVIL_LINES : vibe === 'silly' ? SILLY_LINES : NG_LINES)
   if (ok && counting.value) {
@@ -162,6 +177,16 @@ function choose(i) {
   // #ifndef H5
   uni.vibrateShort && uni.vibrateShort({ fail() {} })
   // #endif
+}
+
+const practiceNote = computed(() => {
+  const g = isGameMode(mode.value) && gameOf(mode.value.slice(5))
+  return g ? `练习 · 挑战《${g.zh}》` : `练习（今日${BRAND.coin}已领）`
+})
+const litGame = computed(() => (lit.value ? gameLabel(lit.value.game) : ''))
+function openLit() {
+  if (!lit.value) return
+  uni.navigateTo({ url: `/pages/kb/tapestry?game=${lit.value.game}&focus=${lit.value.item.id}` })
 }
 
 function tapBlank() {
@@ -265,4 +290,8 @@ function optClass(i) {
 .fb-explain { font-size: 26rpx; opacity: 0.75; margin-top: 12rpx; line-height: 1.6; }
 .next { margin-top: 40rpx; width: 100%; }
 .tap-hint { margin-top: 16rpx; text-align: center; font-size: 22rpx; opacity: 0.45; }
+.lit { display: flex; align-items: center; margin-top: 20rpx; padding: 16rpx 22rpx; border-radius: 20rpx; background: rgba(217, 180, 90, 0.16); border: 2rpx solid #d9b45a; }
+.lit-icon { width: 32rpx; height: 32rpx; flex-shrink: 0; margin-right: 10rpx; }
+.lit-text { flex: 1; min-width: 0; font-size: 24rpx; color: #f2d27a; }
+.lit-go { margin-left: 12rpx; font-size: 24rpx; color: #d9b45a; }
 </style>

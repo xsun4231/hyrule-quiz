@@ -33,6 +33,10 @@
           <image class="rank-link-icon" src="/static/icons/sparkle.svg" />
           <text>兑换 ›</text>
         </view>
+        <view class="rank-link" @tap="openKb">
+          <image class="rank-link-icon" src="/static/icons/book.svg" />
+          <text>知识库 ›</text>
+        </view>
         <!-- #endif -->
         <view class="rank-link" @tap="openHistory">
           <image class="rank-link-icon" src="/static/icons/heart.svg" />
@@ -168,6 +172,7 @@ function go(url) {
 // #ifndef H5-DOUYIN
 const openRank = () => go('/pages/rank/rank')
 const openShop = () => go('/pages/shop/shop')
+const openKb = () => go('/pages/kb/kb')
 // #endif
 const openHistory = () => go('/pages/history/history')
 
