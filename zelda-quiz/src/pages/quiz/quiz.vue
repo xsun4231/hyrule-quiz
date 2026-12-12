@@ -39,6 +39,8 @@
       >
         <text class="opt-key">{{ 'ABCD'[i] }}</text>
         <text class="opt-text">{{ opt }}</text>
+        <!-- 答完后围观角色站到正确选项的右边，轻轻晃动 -->
+        <image v-if="showCast(i)" class="cast" :src="gameTag.cast.image" mode="aspectFit" />
       </view>
     </view>
 
@@ -48,7 +50,6 @@
         <text class="fb-title" :class="picked === cur.answer ? 'ok' : 'ng'">{{ reaction }}</text>
       </view>
       <view v-if="gameTag" class="source">
-        <image v-if="gameTag.cast" class="cast" :src="gameTag.cast.image" mode="aspectFit" />
         <view class="source-body">
           <view class="game-tag" :style="{ borderColor: gameTag.color, color: gameTag.color }">
             <text>{{ gameTag.label }}</text>
@@ -209,9 +210,14 @@ function heartSrc(i) {
   return i === idx.value ? '/static/icons/heart-cur.svg' : '/static/icons/heart-empty.svg'
 }
 
+// 围观角色只出现在正确选项上
+function showCast(i) {
+  return picked.value !== null && i === cur.value.answer && !!(gameTag.value && gameTag.value.cast)
+}
+
 function optClass(i) {
   if (picked.value === null) return ''
-  if (i === cur.value.answer) return 'right'
+  if (i === cur.value.answer) return showCast(i) ? 'right has-cast' : 'right'
   if (i === picked.value) return 'wrong'
   return 'dim'
 }
@@ -239,7 +245,7 @@ function optClass(i) {
 .question { display: block; font-size: 40rpx; font-weight: 600; line-height: 1.5; margin: 32rpx 0 48rpx; }
 .options { display: flex; flex-direction: column; }
 .opt + .opt { margin-top: 24rpx; }
-.opt { display: flex; align-items: center; padding: 28rpx 32rpx; border-radius: 36rpx; background: #183a2f; border: 3rpx solid #24493c; box-shadow: 0 6rpx 0 #0b1c16; transition: transform 0.1s; }
+.opt { position: relative; display: flex; align-items: center; padding: 28rpx 32rpx; border-radius: 36rpx; background: #183a2f; border: 3rpx solid #24493c; box-shadow: 0 6rpx 0 #0b1c16; transition: transform 0.1s; }
 .opt:active { transform: translateY(4rpx) scale(0.98); box-shadow: 0 2rpx 0 #0b1c16; }
 .opt-key { width: 48rpx; height: 48rpx; line-height: 48rpx; text-align: center; border-radius: 50%; background: #10261f; color: #d9b45a; font-size: 24rpx; margin-right: 24rpx; flex-shrink: 0; }
 .opt-text { font-size: 30rpx; }
@@ -257,8 +263,11 @@ function optClass(i) {
 .fb-title.ok { color: #6fcf8f; }
 .fb-title.ng { color: #e0675a; }
 .source { display: flex; align-items: center; margin-top: 16rpx; }
-.cast { width: 112rpx; height: 112rpx; margin-right: 16rpx; flex-shrink: 0; animation: peek 0.45s cubic-bezier(.2,1.5,.4,1) both; }
+/* 角色站在正确选项右侧，头顶略高出选项；先蹦出来，再小幅左右摇晃 */
+.opt.has-cast { padding-right: 172rpx; }
+.cast { position: absolute; right: 28rpx; bottom: 6rpx; width: 128rpx; height: 128rpx; transform-origin: 50% 100%; pointer-events: none; animation: peek 0.45s cubic-bezier(.2,1.5,.4,1) both, sway 2.4s ease-in-out 0.45s infinite; }
 @keyframes peek { from { transform: translateY(30rpx) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-6rpx) rotate(-4deg); } 75% { transform: translateY(-4rpx) rotate(4deg); } }
 .source-body { display: flex; flex-direction: column; align-items: flex-start; }
 .game-tag { padding: 4rpx 20rpx; border: 2rpx solid; border-radius: 30rpx; font-size: 22rpx; }
 .cast-name { margin-top: 8rpx; font-size: 22rpx; opacity: 0.6; }
