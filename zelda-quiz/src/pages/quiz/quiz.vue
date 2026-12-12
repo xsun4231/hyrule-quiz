@@ -30,16 +30,16 @@
     <text class="question">{{ cur.q }}</text>
 
     <view class="options">
-      <view
-        v-for="(opt, i) in cur.options"
-        :key="i"
-        class="opt"
-        :class="optClass(i)"
-        @tap.stop="choose(i)"
-      >
-        <text class="opt-key">{{ 'ABCD'[i] }}</text>
-        <text class="opt-text">{{ opt }}</text>
-      </view>
+      <template v-for="(opt, i) in cur.options" :key="i">
+        <view class="opt" :class="optClass(i)" @tap.stop="choose(i)">
+          <text class="opt-key">{{ 'ABCD'[i] }}</text>
+          <text class="opt-text">{{ opt }}</text>
+          <!-- 答完后围观角色站到正确选项的右边，轻轻晃动 -->
+          <image v-if="showCast(i)" class="cast" :src="gameTag.cast.image" mode="aspectFit" />
+        </view>
+        <!-- 说明紧跟在正确选项下面 -->
+        <text v-if="picked !== null && i === cur.answer && cur.explain" class="opt-explain">{{ cur.explain }}</text>
+      </template>
     </view>
 
     <view v-if="picked !== null" class="feedback">
@@ -47,16 +47,6 @@
         <image class="fairy" :src="BRAND.guideIcon" />
         <text class="fb-title" :class="picked === cur.answer ? 'ok' : 'ng'">{{ reaction }}</text>
       </view>
-      <view v-if="gameTag" class="source">
-        <image v-if="gameTag.cast" class="cast" :src="gameTag.cast.image" mode="aspectFit" />
-        <view class="source-body">
-          <view class="game-tag" :style="{ borderColor: gameTag.color, color: gameTag.color }">
-            <text>{{ gameTag.label }}</text>
-          </view>
-          <text v-if="gameTag.cast" class="cast-name">{{ gameTag.cast.name }} 来围观了</text>
-        </view>
-      </view>
-      <text v-if="cur.explain" class="fb-explain">{{ cur.explain }}</text>
       <button class="btn next" @tap.stop="next">{{ isLast ? '查看成绩单' : '下一题' }}</button>
       <text class="tap-hint">点击空白处也可以继续</text>
     </view>
@@ -105,14 +95,13 @@ const { okLines: OK_LINES, ngLines: NG_LINES, evilLines: EVIL_LINES, sillyLines:
 const pickLine = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
 const cur = computed(() => list.value[idx.value])
-// 答完后显示这道题出自哪部作品
+// 题目上方标出作品；答完后正确选项上站一个该作品的角色
 const gameTag = computed(() => {
   const g = cur.value && gameOf(cur.value.game)
   if (!g) return null
   const series = g.id === SERIES
   return {
     name: series ? '系列常识' : gameLabel(g.id),
-    label: series ? '系列通用知识' : `出自${gameLabel(g.id)} · ${g.year}`,
     color: g.color,
     cast: castFor(g.id, cur.value.id),
   }
@@ -209,9 +198,14 @@ function heartSrc(i) {
   return i === idx.value ? '/static/icons/heart-cur.svg' : '/static/icons/heart-empty.svg'
 }
 
+// 围观角色只出现在正确选项上
+function showCast(i) {
+  return picked.value !== null && i === cur.value.answer && !!(gameTag.value && gameTag.value.cast)
+}
+
 function optClass(i) {
   if (picked.value === null) return ''
-  if (i === cur.value.answer) return 'right'
+  if (i === cur.value.answer) return showCast(i) ? 'right has-cast' : 'right'
   if (i === picked.value) return 'wrong'
   return 'dim'
 }
@@ -238,8 +232,7 @@ function optClass(i) {
 .q-game + .question { margin-top: 8rpx; }
 .question { display: block; font-size: 40rpx; font-weight: 600; line-height: 1.5; margin: 32rpx 0 48rpx; }
 .options { display: flex; flex-direction: column; }
-.opt + .opt { margin-top: 24rpx; }
-.opt { display: flex; align-items: center; padding: 28rpx 32rpx; border-radius: 36rpx; background: #183a2f; border: 3rpx solid #24493c; box-shadow: 0 6rpx 0 #0b1c16; transition: transform 0.1s; }
+.opt { position: relative; margin-bottom: 24rpx; display: flex; align-items: center; padding: 28rpx 32rpx; border-radius: 36rpx; background: #183a2f; border: 3rpx solid #24493c; box-shadow: 0 6rpx 0 #0b1c16; transition: transform 0.1s; }
 .opt:active { transform: translateY(4rpx) scale(0.98); box-shadow: 0 2rpx 0 #0b1c16; }
 .opt-key { width: 48rpx; height: 48rpx; line-height: 48rpx; text-align: center; border-radius: 50%; background: #10261f; color: #d9b45a; font-size: 24rpx; margin-right: 24rpx; flex-shrink: 0; }
 .opt-text { font-size: 30rpx; }
@@ -248,7 +241,7 @@ function optClass(i) {
 @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-12rpx); } 75% { transform: translateX(12rpx); } }
 .opt.dim { opacity: 0.45; }
-.feedback { margin-top: 48rpx; display: flex; flex-direction: column; animation: rise 0.3s ease-out; }
+.feedback { margin-top: 24rpx; display: flex; flex-direction: column; animation: rise 0.3s ease-out; }
 @keyframes rise { from { transform: translateY(20rpx); opacity: 0; } to { transform: none; opacity: 1; } }
 .fb-head { display: flex; align-items: center; }
 .fairy { width: 64rpx; height: 64rpx; margin-right: 12rpx; animation: bob 1.6s ease-in-out infinite; }
@@ -256,13 +249,12 @@ function optClass(i) {
 .fb-title { font-size: 34rpx; font-weight: 700; }
 .fb-title.ok { color: #6fcf8f; }
 .fb-title.ng { color: #e0675a; }
-.source { display: flex; align-items: center; margin-top: 16rpx; }
-.cast { width: 112rpx; height: 112rpx; margin-right: 16rpx; flex-shrink: 0; animation: peek 0.45s cubic-bezier(.2,1.5,.4,1) both; }
+/* 角色站在正确选项右侧，头顶略高出选项；先蹦出来，再小幅左右摇晃 */
+.opt.has-cast { padding-right: 172rpx; }
+.cast { position: absolute; right: 28rpx; bottom: 6rpx; width: 128rpx; height: 128rpx; transform-origin: 50% 100%; pointer-events: none; animation: peek 0.45s cubic-bezier(.2,1.5,.4,1) both, sway 2.4s ease-in-out 0.45s infinite; }
 @keyframes peek { from { transform: translateY(30rpx) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
-.source-body { display: flex; flex-direction: column; align-items: flex-start; }
-.game-tag { padding: 4rpx 20rpx; border: 2rpx solid; border-radius: 30rpx; font-size: 22rpx; }
-.cast-name { margin-top: 8rpx; font-size: 22rpx; opacity: 0.6; }
-.fb-explain { font-size: 26rpx; opacity: 0.75; margin-top: 12rpx; line-height: 1.6; }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-6rpx) rotate(-4deg); } 75% { transform: translateY(-4rpx) rotate(4deg); } }
+.opt-explain { display: block; margin: -8rpx 8rpx 28rpx; padding-left: 24rpx; border-left: 4rpx solid #6fcf8f; font-size: 26rpx; opacity: 0.8; line-height: 1.6; animation: rise 0.3s ease-out; }
 .next { margin-top: 40rpx; width: 100%; }
 .tap-hint { margin-top: 16rpx; text-align: center; font-size: 22rpx; opacity: 0.45; }
 </style>
