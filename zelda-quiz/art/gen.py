@@ -37,10 +37,8 @@ CHARS = {
             'confident grin, one eye closed, sparkle',
     'zelda': 'princess zelda, the legend of zelda, 1girl, long blonde hair, tiara, pointy ears, '
              'white and pink royal dress, holding book, index finger raised, gentle smile, sparkle',
-    'ganon': 'ganondorf, the legend of zelda, 1boy, dark skin, red hair, dark armor, gold trim, cape, '
-             'crossed arms, smug, evil grin, raised eyebrow, purple aura, comical',
-    'korok': 'korok, the legend of zelda: breath of the wild, no humans, leaf mask, wooden body, '
-             'round body, twig arms, jumping, arms up, holding acorn, happy, floating leaves',
+    'ganon': 'ganondorf, the legend of zelda: ocarina of time, 1boy, solo, adult man, mature male, muscular, dark olive skin, short swept-back red hair, thick red eyebrows, large hooked nose, yellow eyes, forehead jewel, black armor, brown leather, long dark red cape, crossed arms, evil grin, purple aura, comical',
+    'korok': 'korok, the legend of zelda: breath of the wild, no humans, solo, tiny forest spirit, small smooth round body, light brown wood, stubby arms and legs, green leaf mask covering face, hole eyes and mouth on leaf, holding leaf twig propeller, jumping, happy, floating leaves',
     'revali': 'revali, the legend of zelda: breath of the wild, rito, bird, blue feathers, white chest, '
               'yellow beak, blue scarf, holding bow, smug, smirk, wind',
     'purah': 'purah, the legend of zelda: tears of the kingdom, 1girl, white hair, hair bun, hair stick, '
@@ -48,17 +46,22 @@ CHARS = {
              'holding tablet',
     'awake': 'link, the legend of zelda: breath of the wild, 1boy, messy blonde hair, pointy ears, '
              'old shirt, rubbing eye, sleepy, yawning, holding sheikah slate, ahoge',
-    'daruk': 'daruk, the legend of zelda: breath of the wild, goron, rock skin, large body, white hair, '
-             'white beard, blue sash, laughing, open mouth, thumbs up',
+    'daruk': 'daruk, the legend of zelda: breath of the wild, goron, 1boy, solo, huge round body, brown skin, tan skin, rocky back, white spiky hair, white bushy beard, blue champion sash, chain across chest, laughing, open mouth, thumbs up',
     'mipha': 'mipha, the legend of zelda: breath of the wild, zora, fish girl, red skin, white skin, '
              'head fin, gold jewelry, holding trident, closed eyes, warm smile, glowing hands, water drops',
     'bokoblin': 'bokoblin, the legend of zelda: breath of the wild, monster, no humans, red skin, '
                 'pig nose, single horn, pointy ears, loincloth, holding club, running, tongue out, derp',
     'paya': 'paya, the legend of zelda: breath of the wild, 1girl, white hair, hair bun, hairpin, '
             'sheikah, covering face, peeking, embarrassed, heavy blush, sweatdrop',
-    'beedle': 'beedle, the legend of zelda, 1boy, black hair, topknot, huge backpack, merchant, '
-              'bowing, big smile, rubbing hands, coin',
+    'beedle': 'beedle, the legend of zelda: breath of the wild, 1boy, solo, big round nose, brown hair, short hair, single hair tuft on top of head, half-closed eyes, wide grin, blue sleeveless shirt, red neckerchief, shorts, huge beetle-shaped backpack, giant bug backpack on back, traveling merchant, waving',
 }
+
+
+# 非人形角色（光球、精灵）不套“大头小身体大眼睛”的 Q 版词，否则会被画出人形身体
+STYLE_PLAIN = ('masterpiece, best quality, amazing quality, cute, centered, '
+               'flat color, thick outlines, soft shading, white background, simple background')
+PLAIN = set()   # 用 STYLE_PLAIN 的角色 id
+NEG_EXTRA = {}  # id: 这个角色额外的负面词
 
 
 def build(ids, seeds, steps, cfg, size):
@@ -66,12 +69,18 @@ def build(ids, seeds, steps, cfg, size):
          'neg': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['ckpt', 1], 'text': NEG}},
          'lat': {'class_type': 'EmptyLatentImage', 'inputs': {'width': size, 'height': size, 'batch_size': 1}}}
     for cid in ids:
+        style = STYLE_PLAIN if cid in PLAIN else STYLE
         g[f'pos_{cid}'] = {'class_type': 'CLIPTextEncode',
-                           'inputs': {'clip': ['ckpt', 1], 'text': f'{STYLE}, {CHARS[cid]}'}}
+                           'inputs': {'clip': ['ckpt', 1], 'text': f'{style}, {CHARS[cid]}'}}
+        neg = 'neg'
+        if cid in NEG_EXTRA:
+            neg = f'neg_{cid}'
+            g[neg] = {'class_type': 'CLIPTextEncode',
+                      'inputs': {'clip': ['ckpt', 1], 'text': f'{NEG}, {NEG_EXTRA[cid]}'}}
         for s in seeds:
             k = f'{cid}_{s}'
             g[f'ks_{k}'] = {'class_type': 'KSampler', 'inputs': {
-                'model': ['ckpt', 0], 'positive': [f'pos_{cid}', 0], 'negative': ['neg', 0],
+                'model': ['ckpt', 0], 'positive': [f'pos_{cid}', 0], 'negative': [neg, 0],
                 'latent_image': ['lat', 0], 'seed': s, 'steps': steps, 'cfg': cfg,
                 'sampler_name': 'euler_ancestral', 'scheduler': 'normal', 'denoise': 1.0}}
             g[f'vae_{k}'] = {'class_type': 'VAEDecode', 'inputs': {'samples': [f'ks_{k}', 0], 'vae': ['ckpt', 2]}}
