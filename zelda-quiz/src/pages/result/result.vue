@@ -217,7 +217,7 @@ function shareText() {
   const p = personaOf(r)
   return {
     title: `${BRAND.short} ${r.correct}/${r.total}「${p.title}」`,
-    content: `今天的海拉鲁知识检定我答对了 ${r.correct}/${r.total} 题，被认证为「${p.title}」（${p.who}）！${p.line}\n你是海拉鲁的哪位角色？\n#塞尔达传说 #塞尔达`,
+    content: `今天的海拉鲁知识检定我答对了 ${r.correct}/${r.total} 题，被认证为「${p.title}」（${p.who}）！${p.line}\n你是海拉鲁的哪位角色？\n在小红书搜索小工具「${BRAND.name}」就能来答题～\n#${BRAND.name} #塞尔达传说 #塞尔达`,
   }
 }
 // #endif
