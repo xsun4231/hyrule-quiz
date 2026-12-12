@@ -57,17 +57,30 @@ CHARS = {
 }
 
 
+# 非人形角色（光球、精灵）不套“大头小身体大眼睛”的 Q 版词，否则会被画出人形身体
+STYLE_PLAIN = ('masterpiece, best quality, amazing quality, cute, centered, '
+               'flat color, thick outlines, soft shading, white background, simple background')
+PLAIN = set()   # 用 STYLE_PLAIN 的角色 id
+NEG_EXTRA = {}  # id: 这个角色额外的负面词
+
+
 def build(ids, seeds, steps, cfg, size):
     g = {'ckpt': {'class_type': 'CheckpointLoaderSimple', 'inputs': {'ckpt_name': CKPT}},
          'neg': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['ckpt', 1], 'text': NEG}},
          'lat': {'class_type': 'EmptyLatentImage', 'inputs': {'width': size, 'height': size, 'batch_size': 1}}}
     for cid in ids:
+        style = STYLE_PLAIN if cid in PLAIN else STYLE
         g[f'pos_{cid}'] = {'class_type': 'CLIPTextEncode',
-                           'inputs': {'clip': ['ckpt', 1], 'text': f'{STYLE}, {CHARS[cid]}'}}
+                           'inputs': {'clip': ['ckpt', 1], 'text': f'{style}, {CHARS[cid]}'}}
+        neg = 'neg'
+        if cid in NEG_EXTRA:
+            neg = f'neg_{cid}'
+            g[neg] = {'class_type': 'CLIPTextEncode',
+                      'inputs': {'clip': ['ckpt', 1], 'text': f'{NEG}, {NEG_EXTRA[cid]}'}}
         for s in seeds:
             k = f'{cid}_{s}'
             g[f'ks_{k}'] = {'class_type': 'KSampler', 'inputs': {
-                'model': ['ckpt', 0], 'positive': [f'pos_{cid}', 0], 'negative': ['neg', 0],
+                'model': ['ckpt', 0], 'positive': [f'pos_{cid}', 0], 'negative': [neg, 0],
                 'latent_image': ['lat', 0], 'seed': s, 'steps': steps, 'cfg': cfg,
                 'sampler_name': 'euler_ancestral', 'scheduler': 'normal', 'denoise': 1.0}}
             g[f'vae_{k}'] = {'class_type': 'VAEDecode', 'inputs': {'samples': [f'ks_{k}', 0], 'vae': ['ckpt', 2]}}

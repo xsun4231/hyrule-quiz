@@ -32,8 +32,8 @@ CAST = {
     'saria': ('oot', '萨莉亚', 'saria, ocarina of time, 1girl, kokiri, short green hair, green headband, green outfit, '
               'playing ocarina, music notes, smile'),
     'sheik': ('oot', '希克', 'sheik, ocarina of time, solo, androgynous, sheikah, blonde hair, hair over one eye, red eyes, white head wrap, lower face covered by white cowl, mouth covered, blue bodysuit, white tabard, red sheikah eye symbol on chest, bandaged arms, holding golden lyre, mysterious'),
-    'ruto': ('oot', '露托', 'princess ruto, ocarina of time, 1girl, solo, zora, monster girl, pale blue skin, long fish-tail shaped head, head fins, purple eyes, arm fins, earrings, pout, hands on hips, bubbles'),
-    'navi': ('oot', '纳维', 'navi, ocarina of time, no humans, solo, fairy, tiny glowing ball of light, pale blue glowing orb, four translucent insect wings, no face, no body, no limbs, light particles, sparkle'),
+    'ruto': ('oot', '露托', 'princess ruto, ocarina of time, 1girl, solo, zora, fish girl, pale blue white skin, smooth elongated head extending backward into a fish tail, fins on head sides, purple eyes, arm fins, earrings, pout, hands on hips, bubbles'),
+    'navi': ('oot', '纳维', 'navi, ocarina of time, no humans, solo, fairy, one small glowing ball of light, pale blue white orb, bright core, four small translucent wings attached to orb, light particles, sparkle'),
     # 姆吉拉的假面
     'skull_kid': ('mm', '骷髅小子', "skull kid, majora's mask, wearing majora's mask, heart-shaped mask, straw hat, red cape, "
                   'puppet-like body, crouching, mischievous'),
@@ -71,13 +71,13 @@ CAST = {
     'zelda_st': ('st', '塞尔达（灵魂）', 'princess zelda, spirit tracks, 1girl, ghost, transparent body, blonde hair, '
                  'pink dress, floating, worried, pink glow'),
     # 天空之剑
-    'fi': ('ss', '菲', 'fi (zelda), skyward sword, 1girl, solo, sword spirit, blue metallic skin, blue hair, short hair, blunt bangs, blank blue eyes, no arms, armless, cloak covering arms, purple and blue cape wings, blue diamond gem on chest, dark blue dress, black leggings, expressionless, floating, tiptoes, sparkle'),
+    'fi': ('ss', '菲', 'fi (zelda), skyward sword, 1girl, solo, sword spirit, blue metallic skin, blue hair, short hair, blunt bangs, blank blue eyes, sleeveless, long cape hiding arms, cape left half purple and right half blue, blue diamond gem on chest, dark blue dress, black leggings, expressionless, floating, tiptoes, sparkle'),
     'ghirahim': ('ss', '吉拉希姆', 'ghirahim, skyward sword, 1boy, white hair, grey skin, red cape, diamond pattern, '
                  'licking lips, finger snap, dramatic pose'),
     'zelda_ss': ('ss', '塞尔达', 'princess zelda, skyward sword, 1girl, blonde hair, pink dress, hairband, '
                  'riding loftwing, bird, sky, waving'),
     # 众神的三角力量2
-    'ravio': ('albw', '拉维奥', 'ravio, a link between worlds, 1boy, solo, purple rabbit hood covering whole head, face hidden, black dot eyes on hood, long rabbit ears, purple robe, blue and white striped scarf, bracelet, small white bird companion, merchant, cheerful, waving'),
+    'ravio': ('albw', '拉维奥', 'ravio, a link between worlds, 1boy, solo, full head mask, purple rabbit hood mask covering entire face, large black oval eyes on mask, stitched mouth on mask, long upright rabbit ears, purple robe, blue and white striped scarf, bracelet, small white bird on shoulder, merchant, waving'),
     'hilda': ('albw', '希尔达', 'princess hilda, a link between worlds, 1girl, long dark hair, red eyes, black and purple dress, '
               'crown, serious, holding scepter'),
     # 三角力量三剑客
@@ -96,11 +96,19 @@ CAST = {
               'flying, gust of wind, excited'),
     # 智慧的再现
     'zelda_eow': ('eow', '塞尔达', 'princess zelda, echoes of wisdom, 1girl, solo, blonde hair, pointy ears, hooded cloak, hood up, dark teal cloak, holding tri rod, golden staff with glowing yellow tip, small glowing yellow orb fairy companion, toy-like, black bead eyes, determined smile'),
-    'tri': ('eow', '托力', 'tri (zelda), echoes of wisdom, no humans, solo, fairy, small glowing yellow ball of light, round yellow orb, two small black dot eyes, small pointed tail, no limbs, floating, yellow glow, sparkle'),
+    'tri': ('eow', '托力', 'tri (zelda), echoes of wisdom, no humans, solo, mascot, tiny creature, one small glowing yellow sphere, round yellow ball body, two small black dot eyes, tiny pointed tail, floating, soft yellow glow, sparkle'),
 }
 
 gen.CHARS = {k: v[2] for k, v in CAST.items()}
 gen.OUT = os.path.join(gen.HERE, 'out', 'cast')
+gen.PLAIN = {'tri', 'navi'}
+gen.NEG_EXTRA = {
+    'tri': 'humanoid, body, arms, legs, hair, girl, boy, black body, hat, moon, multiple',
+    'navi': 'humanoid, body, arms, legs, face, eyes, mouth, blush, girl, butterfly wings, holding',
+    'fi': 'feathered wings, bird wings, angel wings, bare arms, hands, holding sword, weapon, halo, flame',
+    'ravio': 'face, human face, hair, black hair, bangs, skin, mouth',
+    'ruto': 'mushroom, jellyfish, mermaid tail, lower body tail, eyes on head sides',
+}
 
 if __name__ == '__main__':
     gen.main()
