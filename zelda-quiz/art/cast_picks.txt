@@ -11,8 +11,6 @@ sheik_22
 ruto_11
 navi_11
 skull_kid_11
-deku_link_22
-mask_salesman_44
 din_11
 nayru_11
 vaati_11
@@ -20,7 +18,6 @@ four_links_55
 toon_link_11
 tetra_22
 aryll_22
-ezlo_22
 midna_22
 wolf_link_22
 linebeck_11

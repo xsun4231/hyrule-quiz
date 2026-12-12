@@ -10,6 +10,8 @@
 //   color  徽章底色
 // #ifndef H5-DOUYIN
 import charImages from 'virtual:char-images'
+import { ROSTER } from '../data/roster.js'
+import { CHARACTERS } from '../data/assets.js'
 // #endif
 // #ifdef H5-DOUYIN
 import { PERSONAS, personaImage } from '../brand/douyin.js'
@@ -95,7 +97,60 @@ export function personaImage(id) {
 }
 // #endif
 
+// 本轮答过的作品（旧成绩没有逐题作品记录时为空）
+function gamesOf(result) {
+  const set = {}
+  ;(result.answers || []).forEach((a) => { if (a && a.game) set[a.game] = true })
+  return set
+}
+
+function hashOf(str) {
+  let h = 0
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0
+  return h
+}
+
+// 同一份成绩每次挑出同一位角色（结果页、成绩单、答题记录一致）
+function seedOf(result) {
+  return `${result.date || ''}|${result.ms || 0}|${(result.marks || []).map((ok) => (ok ? 1 : 0)).join('')}`
+}
+
+// #ifndef H5-DOUYIN
+function rosterEntry(r) {
+  // #ifdef H5
+  const image = `./static/chars/cast/${r.id}.png`
+  // #endif
+  // #ifndef H5
+  const image = `/static/chars/cast/${r.id}.png`
+  // #endif
+  return Object.assign({}, r, { image })
+}
+// #endif
+
+// 先按规则定档位，再从这个档位的角色池里挑一位（见 src/data/roster.js）
 export function personaOf(result) {
-  const id = personaIdOf(result)
-  return Object.assign({ id, image: personaImage(id) }, PERSONAS[id])
+  const tier = personaIdOf(result)
+  const base = Object.assign({ id: tier, tier, image: personaImage(tier) }, PERSONAS[tier])
+  // #ifdef H5-DOUYIN
+  return base
+  // #endif
+  // #ifndef H5-DOUYIN
+  const pool = [Object.assign({ game: (CHARACTERS[tier] || {}).game || '' }, base)]
+    .concat(ROSTER.filter((r) => r.tier === tier).map(rosterEntry))
+  const played = gamesOf(result)
+  const hit = pool.filter((p) => played[p.game])
+  const list = hit.length ? hit : pool
+  return list[hashOf(seedOf(result)) % list.length]
+  // #endif
+}
+
+// 答题记录里存的是角色 id：基础档位 id 或角色池 id
+export function personaById(id) {
+  if (!id) return null
+  if (PERSONAS[id]) return Object.assign({ id, tier: id }, PERSONAS[id])
+  // #ifndef H5-DOUYIN
+  const r = ROSTER.find((x) => x.id === id)
+  if (r) return rosterEntry(r)
+  // #endif
+  return null
 }

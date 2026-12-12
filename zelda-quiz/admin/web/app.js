@@ -482,7 +482,7 @@
   VIEWS.personas = () => {
     main.innerHTML = `
       <h1>评价角色</h1>
-      <p class="sub">答完题后给出的 12 个结果角色。这里可以改文案和形象图；判定规则写在 <code>src/utils/persona.js</code> 的代码里，所以不能在这里增删角色。形象图 ${S.imageSpecs.chars.size}×${S.imageSpecs.chars.size} 透明 PNG；没有形象图时显示文字徽章。</p>
+      <p class="sub">答完题后给出的 12 个结果档位角色（每个档位另有一批出自各部作品的扩展角色，写在 <code>src/data/roster.js</code>，头像复用作品角色图）。这里可以改文案和形象图；判定规则写在 <code>src/utils/persona.js</code> 的代码里，所以不能在这里增删角色。形象图 ${S.imageSpecs.chars.size}×${S.imageSpecs.chars.size} 透明 PNG；没有形象图时显示文字徽章。</p>
       <div class="grid">${Object.entries(S.personas).map(([id, p]) => `<div class="card" data-id="${id}">${S.files.chars.includes(id) ? `<img src="${media('chars', id)}" alt="" />` : `<div class="glyph" style="background:${esc(p.color)}">${esc(p.glyph)}</div>`}<strong>${esc(p.title)}</strong><span class="muted small">${esc(p.who)} · <code>${id}</code></span></div>`).join('')}</div>`
     $$('.card[data-id]', main).forEach((el) => { el.onclick = () => personaDialog(el.dataset.id) })
   }

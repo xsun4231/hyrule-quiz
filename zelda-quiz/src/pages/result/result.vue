@@ -14,6 +14,7 @@
         </view>
         <text class="reveal-title">「{{ persona.title }}」</text>
         <text class="reveal-who">{{ persona.who }} · {{ persona.line }}</text>
+        <text v-if="personaFrom" class="reveal-from">出自{{ personaFrom }}</text>
       </view>
       <!-- 卢比结算：每天第一次答题才计入钱包 -->
       <view class="earn">
@@ -94,6 +95,7 @@ import { onLoad, onReady, onShareAppMessage } from '@dcloudio/uni-app'
 // #endif
 import { loadResult } from '../../utils/quiz.js'
 import { personaOf } from '../../utils/persona.js'
+import { SERIES, gameLabel } from '../../data/games.js'
 import { storeReady, getItem, setItem } from '../../utils/store.js'
 import { wallet, formatMs } from '../../utils/wallet.js'
 import { available as rankAvailable, SPEED_MIN_CORRECT } from '../../utils/leaderboard.js'
@@ -118,6 +120,10 @@ const busy = ref(false)
 const zoom = ref(false)
 // #endif
 const persona = computed(() => (result.value ? personaOf(result.value) : null))
+const personaFrom = computed(() => {
+  const g = persona.value && persona.value.game
+  return g && g !== SERIES ? gameLabel(g) : ''
+})
 
 let pageReady = false
 let dataReady = false
@@ -296,6 +302,7 @@ onShareAppMessage(() => {
 @keyframes twinkle { 0%, 100% { transform: scale(0.7) rotate(0); opacity: 0.6; } 50% { transform: scale(1.15) rotate(25deg); opacity: 1; } }
 .reveal-title { font-size: 44rpx; font-weight: 800; color: #f3ead2; }
 .reveal-who { margin-top: 10rpx; font-size: 24rpx; opacity: 0.75; text-align: center; padding: 0 20rpx; line-height: 1.6; }
+.reveal-from { margin-top: 4rpx; font-size: 22rpx; opacity: 0.5; }
 .cards { width: 750rpx; height: 830rpx; margin-bottom: 24rpx; flex-shrink: 0; }
 .slide { display: flex; justify-content: center; padding-top: 8rpx; transition: transform 0.3s, opacity 0.3s; }
 .slide.side { transform: scale(0.9); opacity: 0.55; }
