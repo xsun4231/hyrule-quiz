@@ -8,8 +8,8 @@ marin_44
 link_la_44
 saria_11
 sheik_44
-ruto_33
-navi_11
+ruto_22
+navi_44
 skull_kid_11
 din_11
 nayru_11
@@ -22,7 +22,7 @@ midna_22
 wolf_link_22
 linebeck_22
 zelda_st_22
-fi_11
+fi_33
 ghirahim_22
 zelda_ss_22
 ravio_44
@@ -35,4 +35,4 @@ rauru_22
 riju_44
 tulin_11
 zelda_eow_33
-tri_22
+tri_11
