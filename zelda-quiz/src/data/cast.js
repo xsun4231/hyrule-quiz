@@ -62,8 +62,8 @@ export const CAST = [
   { id: 'zelda_st', game: 'st', name: '塞尔达' },
 
   // ---- 天空之剑 ----
-  { id: 'fi', game: 'ss', name: '菲' },
-  { id: 'ghirahim', game: 'ss', name: '吉拉希姆' },
+  { id: 'fi', game: 'ss', name: '法伊' },
+  { id: 'ghirahim', game: 'ss', name: '基拉希姆' },
   { id: 'zelda_ss', game: 'ss', name: '塞尔达' },
 
   // ---- 众神的三角力量2 ----
