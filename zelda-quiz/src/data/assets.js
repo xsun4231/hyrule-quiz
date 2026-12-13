@@ -29,7 +29,7 @@ export const CHARACTERS = {
 // @admin-data CARD_THEMES —— 由数据管理子系统（npm run admin）读写，手改请保持一项一行
 export const CARD_THEMES = {
   parchment: { game: 'series', note: '冒险手札：通用的羊皮纸冒险日志' },
-  sheikah: { game: 'botw', also: ['totk'], note: '希卡之石：希卡石板 / 希卡科技的蓝色光纹' },
+  sheikah: { game: 'botw', also: ['totk'], note: '希卡之石 / 希卡科技的蓝色光纹' },
   forest: { game: 'oot', note: '森之金：迷失森林与森林神殿的绿金配色' },
 }
 // @admin-data-end CARD_THEMES
