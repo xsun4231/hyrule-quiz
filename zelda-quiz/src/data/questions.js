@@ -244,7 +244,7 @@ export const QUESTIONS = [
 
   // ---- 四支剑 ----
   { id: 'fs01', game: 'fs', set: 'works', q: '拔出四支剑后，林克会怎么样？', options: ['分裂成四个林克', '变成四倍大', '长出四只手', '被加农没收'], answer: 0, vibe: { 3: 'evil' } },
-  { id: 'fs02', game: 'fs', set: 'works', q: '《四支剑》里被封印在剑中的风之魔人是？', options: ['瓦提', '吉拉希姆', '赞特', '一阵穿堂风'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'fs02', game: 'fs', set: 'works', q: '《四支剑》里被封印在剑中的风之魔人是？', options: ['瓦提', '基拉希姆', '赞特', '一阵穿堂风'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'fs03', game: 'fs', set: 'works', q: '《四支剑》最多支持几人一起联机？', options: ['4 人', '2 人', '8 人', '一个人分饰四角'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'fs05', game: 'fs', set: 'works', q: '传说中，风之魔人瓦提在海拉鲁各地专门做什么坏事？', options: ['掳走他看上的美丽少女', '偷吃庄稼', '把房子吹走', '给大家起外号'], answer: 0, vibe: { 3: 'silly' }, explain: '他再次破封而出后，又想把塞尔达抢去当新娘。' },
   { id: 'fs06', game: 'fs', set: 'works', q: '《四支剑》里的塞尔达公主天生有什么能力？', options: ['能感知邪恶势力的接近', '能变成妖精', '能和动物说话', '能预测天气'], answer: 0, vibe: { 3: 'silly' }, explain: '所以由她负责守护四支剑的神殿。' },
@@ -288,7 +288,7 @@ export const QUESTIONS = [
   // ---- 缩小帽 ----
   { id: 'mc01', game: 'mc', set: 'works', q: '戴在林克头上、会说话的帽子叫什么？', options: ['埃泽罗', '纳维', '米多娜', '帽子君'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'mc02', game: 'mc', set: 'works', q: '戴上帽子后，林克可以变成什么大小？', options: ['和小人族一样小', '和巨人一样大', '透明的', '加农那么高'], answer: 0, vibe: { 3: 'evil' } },
-  { id: 'mc03', game: 'mc', set: 'works', q: '把塞尔达变成石像的反派是？', options: ['瓦提', '加农多夫', '吉拉希姆', '美杜莎'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'mc03', game: 'mc', set: 'works', q: '把塞尔达变成石像的反派是？', options: ['瓦提', '加农多夫', '基拉希姆', '美杜莎'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'mc04', game: 'mc', set: 'works', q: '帽子埃泽罗原本是什么人？', options: ['被瓦提变成帽子的小人族贤者', '海拉鲁国王', '一只鹦鹉', '加农的帽子'], answer: 0, vibe: { 2: 'silly', 3: 'evil' } },
   { id: 'mc05', game: 'mc', set: 'works', q: '传说中，小人族（皮克利）和人类世界之间的门多久打开一次？', options: ['每一百年一次', '每年一次', '每个满月', '从来没打开过'], answer: 0, vibe: { 3: 'silly' }, explain: '所以海拉鲁每年都办皮克利节纪念他们。' },
   { id: 'mc06', game: 'mc', set: 'works', q: '《缩小帽》开场，林克的爷爷让他做什么？', options: ['把要颁给剑术大赛冠军的剑送去', '去森林里砍柴', '照顾塞尔达', '去给加农送一把剑'], answer: 0, vibe: { 3: 'evil' }, explain: '林克的爷爷史密斯是个铁匠。' },
@@ -350,15 +350,15 @@ export const QUESTIONS = [
 
   // ---- 天空之剑 ----
   { id: 'ss01', game: 'ss', set: 'works', q: '哪一部讲的是大师之剑和海拉鲁的起源？', options: ['《天空之剑》', '《塞尔达传说》', '《时之笛》', '加农出生那天'], answer: 0, vibe: { 3: 'evil' }, explain: '女神之剑经过一次次淬炼，最后成了大师之剑。' },
-  { id: 'ss02', game: 'ss', set: 'works', q: '寄宿在女神之剑里的剑之精灵叫什么？', options: ['菲', '纳维', '米多娜', '剑灵灵'], answer: 0, vibe: { 3: 'silly' } },
-  { id: 'ss03', game: 'ss', set: 'works', q: '自称“魔族长”、爱舔嘴唇的反派是？', options: ['吉拉希姆', '赞特', '瓦提', '一只青蛙'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'ss02', game: 'ss', set: 'works', q: '寄宿在女神之剑里的剑之精灵叫什么？', options: ['法伊', '纳维', '米多娜', '剑灵灵'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'ss03', game: 'ss', set: 'works', q: '自称“魔族长”、爱舔嘴唇的反派是？', options: ['基拉希姆', '赞特', '瓦提', '一只青蛙'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'ss04', game: 'ss', set: 'works', q: '林克在天空中骑乘的大鸟叫什么？', options: ['洛夫特飞鸟', '赤狮子', '力巴尔', '咕咕鸡'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'ss05', game: 'ss', set: 'works', q: '本作的塞尔达其实是哪位女神的转世？', options: ['海利亚', '丁', '奈尔', '加农（女装）'], answer: 0, vibe: { 3: 'evil' } },
   { id: 'ss06', game: 'ss', set: 'works', q: 'Wii 版《天空之剑》靠什么实现一比一挥剑？', options: ['Wii MotionPlus 体感', '触控笔', '摄像头', '真的剑'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'ss07', game: 'ss', set: 'works', q: '《天空之剑》的天空岛（洛夫特）当初是怎么来的？', options: ['女神海利亚把幸存者和三角力量一起送上了云端', '林克种了一棵魔豆', '被龙卷风吹上去的', '加农多夫造的'], answer: 0, vibe: { 3: 'evil' } },
   { id: 'ss08', game: 'ss', set: 'works', q: '女神海利亚为什么要放弃神的身份、转世成凡人？', options: ['神无法使用三角力量，而再次打倒魔王需要它', '她厌倦了当女神', '她被诅咒了', '想体验上学的感觉'], answer: 0, vibe: { 3: 'silly' }, explain: '她的转世就是塞尔达。' },
   { id: 'ss09', game: 'ss', set: 'works', q: '天空岛一年一度的“鸟人祭”，比赛的内容是什么？', options: ['骑着洛夫特飞鸟抢夺一只鸟形雕像', '比谁的鸟飞得最高', '比谁唱歌好听', '比谁吃得多'], answer: 0, vibe: { 3: 'silly' } },
-  { id: 'ss10', game: 'ss', set: 'works', q: '鸟人祭前，是谁把林克的红色洛夫特飞鸟藏了起来？', options: ['格鲁兹和他的两个跟班', '吉拉希姆', '塞尔达', '菲'], answer: 0, vibe: { 1: 'evil' } },
+  { id: 'ss10', game: 'ss', set: 'works', q: '鸟人祭前，是谁把林克的红色洛夫特飞鸟藏了起来？', options: ['巴多和他的两个跟班', '基拉希姆', '塞尔达', '法伊'], answer: 0, vibe: { 1: 'evil' } },
   { id: 'ss11', game: 'ss', set: 'works', q: '塞尔达的父亲盖波拉在天空岛是什么身份？', options: ['骑士学校的校长', '岛上的国王', '武器店老板', '鸟类饲养员'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'ss12', game: 'ss', set: 'works', q: '鸟人祭夺冠后，塞尔达是怎么让林克完成仪式最后一步的？', options: ['直接把他从女神像上推了下去', '给他戴上王冠', '请他吃蛋糕', '让他敲钟'], answer: 0, vibe: { 3: 'silly' }, explain: '幸好她刚把滑翔用的帆布交给了他。' },
   { id: 'ss13', game: 'ss', set: 'works', q: '塞尔达是怎么掉到云层下面的大地上的？', options: ['和林克一起飞行时被一股黑色龙卷风卷走', '她自己跳下去探险', '洛夫特飞鸟把她甩下去了', '被盖波拉校长罚去地面打扫卫生'], answer: 0, vibe: { 3: 'silly' } },
@@ -369,7 +369,7 @@ export const QUESTIONS = [
   { id: 'albw01', game: 'albw', set: 'works', q: '本作中林克获得了什么新能力？', options: ['变成壁画在墙上移动', '变成狼', '变小', '穿墙偷看加农'], answer: 0, vibe: { 3: 'evil' } },
   { id: 'albw02', game: 'albw', set: 'works', q: '与海拉鲁互为镜像的另一个世界叫什么？', options: ['洛拉尔', '泰尔米纳', '暗之世界', '对面那条街'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'albw03', game: 'albw', set: 'works', q: '在林克家里开店、把道具租给他的人是？', options: ['拉维奥', '贝德勒', '林贝克', '房东加农'], answer: 0, vibe: { 3: 'evil' } },
-  { id: 'albw04', game: 'albw', set: 'works', q: '能把人变成画的魔法师叫什么？', options: ['尤加', '阿格尼姆', '吉拉希姆', '毕加索'], answer: 0, vibe: { 3: 'silly' } },
+  { id: 'albw04', game: 'albw', set: 'works', q: '能把人变成画的魔法师叫什么？', options: ['尤加', '阿格尼姆', '基拉希姆', '毕加索'], answer: 0, vibe: { 3: 'silly' } },
   { id: 'albw05', game: 'albw', set: 'works', q: '洛拉尔世界的公主是？', options: ['希尔达', '塞尔达', '斯黛拉', '加农的表妹'], answer: 0, vibe: { 3: 'evil' } },
   { id: 'albw06', game: 'albw', set: 'works', q: '《众神的三角力量2》开场，林克在哪里打工？', options: ['铁匠铺当学徒', '城堡当卫兵', '牧场放羊', '专职睡懒觉'], answer: 0, vibe: { 3: 'silly' }, explain: '他又睡过头了，是铁匠的儿子跑来叫醒他的。' },
   { id: 'albw07', game: 'albw', set: 'works', q: '让林克能变成壁画在墙上移动的手镯，是谁送的？', options: ['借住在林克家的商人拉维奥', '塞尔达公主', '铁匠', '尤加，他想把林克也挂到墙上'], answer: 0, vibe: { 3: 'evil' } },

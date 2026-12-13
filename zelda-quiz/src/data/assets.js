@@ -87,7 +87,7 @@ export const COVERS = {
   tp: { game: 'tp', note: '被黄昏侵蚀的林克' },
   ph: { game: 'ph', note: '林克与船长乘船出海' },
   st: { game: 'st', note: '林克驾驶灵魂列车，塞尔达坐在车顶' },
-  ss_poster: { game: 'ss', note: '林克高举天空之剑，身旁是法伊与吉拉希姆' },
+  ss_poster: { game: 'ss', note: '林克高举天空之剑，身旁是法伊与基拉希姆' },
   albw: { game: 'albw', note: '森林光柱中的大师之剑与壁画林克' },
   tfh: { game: 'tfh', note: '三位林克在图腾雕像前' },
   botw_poster: { game: 'botw', note: '林克在山崖上眺望朝阳' },

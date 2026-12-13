@@ -33,7 +33,7 @@ export const ROSTER = [
 
   // ---- ganon：一半以上选了邪恶或离谱的选项 ----
   { id: 'ganon_loz', tier: 'ganon', game: 'loz', who: '加农', title: '野猪魔王', line: '长着獠牙盘踞死亡山，邪恶选项一个不落。', glyph: '猪', color: '#3a5ab0', from: ['loz06', 'loz08'] },
-  { id: 'ghirahim', tier: 'ganon', game: 'ss', who: '吉拉希姆', title: '魔族长', line: '舔了舔嘴唇，专挑最坏的那个选项。', glyph: '舔', color: '#8a3a5a', from: ['ss03'] },
+  { id: 'ghirahim', tier: 'ganon', game: 'ss', who: '基拉希姆', title: '魔族长', line: '舔了舔嘴唇，专挑最坏的那个选项。', glyph: '舔', color: '#8a3a5a', from: ['ss03'] },
   { id: 'vaati', tier: 'ganon', game: 'mc', who: '瓦提', title: '风之魔人', line: '剑术大赛轻松夺冠，转身就把正确答案变成了石像。', glyph: '瓦', color: '#6a4f9a', from: ['mc03', 'mc07', 'fs02'] },
   { id: 'agahnim', tier: 'ganon', game: 'alttp', who: '阿格尼姆', title: '篡位的魔法师', line: '开局像个英雄，转头就架空了国王，你的选项也是。', glyph: '法', color: '#a33a2f', from: ['alttp03', 'alttp10'] },
   { id: 'skull_kid', tier: 'ganon', game: 'mm', who: '骷髅小子', title: '戴假面的捣蛋鬼', line: '戴上姆吉拉的假面满天乱搞事，离谱选项全被你点了。', glyph: '骷', color: '#8a4fb8', from: ['mm02', 'c08'] },
@@ -52,7 +52,7 @@ export const ROSTER = [
   { id: 'riju', tier: 'revali', game: 'totk', who: '露珠', title: '雷之贤者', line: '格鲁德的年轻族长，一出手就是一道闪电。', glyph: '沙', color: '#d08a2e', from: ['wiki'] },
 
   // ---- purah：答对 8 题以上，想得比较久 ----
-  { id: 'fi', tier: 'purah', game: 'ss', who: '菲', title: '剑之精灵', line: '分析完毕：主人本轮正确率极高。建议：保持。', glyph: '析', color: '#6a8ac8', from: ['ss02', 'wiki'] },
+  { id: 'fi', tier: 'purah', game: 'ss', who: '法伊', title: '剑之精灵', line: '分析完毕：主人本轮正确率极高。建议：保持。', glyph: '析', color: '#6a8ac8', from: ['ss02', 'wiki'] },
   { id: 'aryll', tier: 'purah', game: 'ww', who: '亚莉尔', title: '望远镜少女', line: '端起望远镜一题题细看，答案几乎都没漏掉。', glyph: '望', color: '#3a7ab5', from: ['ww04', 'ww10'] },
 
   // ---- awake：开局迷糊，后半场明显变好 ----

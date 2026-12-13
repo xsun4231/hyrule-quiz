@@ -2477,7 +2477,7 @@ export const BANK: BankQuestion[] = [
   "q": "《四支剑》里被封印在剑中的风之魔人是？",
   "options": [
    "瓦提",
-   "吉拉希姆",
+   "基拉希姆",
    "赞特",
    "一阵穿堂风"
   ],
@@ -2959,7 +2959,7 @@ export const BANK: BankQuestion[] = [
   "options": [
    "瓦提",
    "加农多夫",
-   "吉拉希姆",
+   "基拉希姆",
    "美杜莎"
   ],
   "answer": 0,
@@ -3659,7 +3659,7 @@ export const BANK: BankQuestion[] = [
   "game": "天空之剑",
   "q": "寄宿在女神之剑里的剑之精灵叫什么？",
   "options": [
-   "菲",
+   "法伊",
    "纳维",
    "米多娜",
    "剑灵灵"
@@ -3672,7 +3672,7 @@ export const BANK: BankQuestion[] = [
   "game": "天空之剑",
   "q": "自称“魔族长”、爱舔嘴唇的反派是？",
   "options": [
-   "吉拉希姆",
+   "基拉希姆",
    "赞特",
    "瓦提",
    "一只青蛙"
@@ -3763,10 +3763,10 @@ export const BANK: BankQuestion[] = [
   "game": "天空之剑",
   "q": "鸟人祭前，是谁把林克的红色洛夫特飞鸟藏了起来？",
   "options": [
-   "格鲁兹和他的两个跟班",
-   "吉拉希姆",
+   "巴多和他的两个跟班",
+   "基拉希姆",
    "塞尔达",
-   "菲"
+   "法伊"
   ],
   "answer": 0,
   "explain": ""
@@ -3882,7 +3882,7 @@ export const BANK: BankQuestion[] = [
   "options": [
    "尤加",
    "阿格尼姆",
-   "吉拉希姆",
+   "基拉希姆",
    "毕加索"
   ],
   "answer": 0,
