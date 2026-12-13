@@ -97,3 +97,7 @@
 
 - 题号永不复用，答题记录不受影响。
 - 以后想放回来，改一个字段就行。
+
+## 2026-12-13 更新
+
+标了 `scope: 'out'` 的 26 道题已经从 `src/data/questions.js` 里直接删掉，题库从 404 道变成 378 道。删掉的题号不要复用：s02、s07、s08、loz03、loz04、loz10、loz11、aol13、aol15、la13、la15、oot32、oot33、oot34、oot36、mm21、oos03、fs04、ww18、mc11、tp18、st14、ss16、botw20、totk16、eow13。`scope` 字段和过滤逻辑保留，以后新标的题仍然不会出现在 App 里。
