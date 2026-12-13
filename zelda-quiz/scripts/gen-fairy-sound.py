@@ -99,10 +99,10 @@ def synth():
 
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--from':
-        # 录音偏小声时把峰值拉到 -1.5 dB
+        # 录音偏小声时把峰值拉到 -3 dB（MP3 编码后峰值会略高，留点余量）
         log = subprocess.run(['ffmpeg', '-hide_banner', '-i', sys.argv[2], '-af', 'volumedetect', '-f', 'null', '-'],
                              capture_output=True, text=True, check=True).stderr
         peak = float(re.search(r'max_volume: (-?[\d.]+) dB', log).group(1))
-        write_js(sys.argv[2], '妖精的叫声 "Hey! Listen!"，来自作者提供的录音', f'volume={-1.5 - peak:.1f}dB')
+        write_js(sys.argv[2], '妖精的叫声 "Hey! Listen!"，来自作者提供的录音', f'volume={-3 - peak:.1f}dB')
     else:
         synth()
