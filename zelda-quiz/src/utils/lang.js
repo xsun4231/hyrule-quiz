@@ -15,9 +15,9 @@ import { I18N } from '../data/questions.i18n.js'
 
 const KEY = 'zq_lang'
 export const LANGS = [
-  { id: 'zh', label: '中' },
-  { id: 'ja', label: '日' },
-  { id: 'en', label: 'EN' },
+  { id: 'zh', label: '中', name: '中文' },
+  { id: 'ja', label: '日', name: '日本語' },
+  { id: 'en', label: 'EN', name: 'English' },
 ]
 const IDS = LANGS.map((l) => l.id)
 
@@ -33,6 +33,11 @@ export function setLang(id) {
   if (IDS.indexOf(id) < 0 || id === lang.value) return
   lang.value = id
   setItem(KEY, id)
+}
+
+// 按 中 → 日 → EN → 中 的顺序换到下一种
+export function nextLang() {
+  setLang(IDS[(IDS.indexOf(lang.value) + 1) % IDS.length])
 }
 
 // 把 buildDailyQuiz 给出的一道题换成当前语言。item.order 是打乱后每个位置对应的原选项下标。

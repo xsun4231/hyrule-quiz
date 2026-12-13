@@ -1,6 +1,10 @@
 <template>
   <!-- 答完后点屏幕任意空白处也能进下一题（选项和按钮自己拦住冒泡） -->
   <view class="wrap" v-if="cur" @tap="tapBlank">
+    <!-- #ifndef H5-DOUYIN -->
+    <!-- 语言菜单打开时，点别处只关菜单，不会误选选项 -->
+    <view v-if="langMenu" class="lang-mask" @tap.stop="closeLangMenu" />
+    <!-- #endif -->
     <!-- 背景图：在卢比兑换所把兑换到的图设为答题背景；没设就是默认纯色。压暗一层保证文字看得清，不接收点击 -->
     <view v-if="bgSrc" class="bg">
       <image class="bg-img" :src="bgSrc" mode="aspectFill" />
@@ -18,9 +22,18 @@
     <view class="topline">
       <text class="count">{{ ui('count')(idx + 1, list.length) }}<text v-if="ready && !counting" class="practice">{{ ui('practice').replace('{coin}', BRAND.coin) }}</text></text>
       <!-- #ifndef H5-DOUYIN -->
-      <!-- 语言切换：题干、选项、解析换成日文 / 英文（用的是日版、美版里的官方名称） -->
-      <view class="langs" @tap.stop>
-        <text v-for="l in LANGS" :key="l.id" class="lang" :class="{ on: lang === l.id }" @tap.stop="setLang(l.id)">{{ l.label }}</text>
+      <!-- 语言切换：题干、选项、解析换成日文 / 英文（用的是日版、美版里的官方名称）。
+           一个按钮显示当前语言：点一下换下一种，长按弹出菜单直接选 -->
+      <view class="lang-box">
+        <view class="lang-btn" :class="{ open: langMenu }" @tap.stop="tapLang" @touchstart="pressLang" @touchend="releaseLang" @touchcancel="releaseLang" @touchmove="releaseLang">
+          <text>{{ langLabel }}</text>
+          <text class="lang-caret">▾</text>
+        </view>
+        <view v-if="langMenu" class="lang-menu" @tap.stop>
+          <view v-for="l in LANGS" :key="l.id" class="lang-item" :class="{ on: lang === l.id }" @tap.stop="pickLang(l.id)">
+            <text>{{ l.name }}</text>
+          </view>
+        </view>
       </view>
       <!-- #endif -->
       <!-- 钱包余额；只有每天第一次答题答对才 +1 -->
@@ -73,7 +86,7 @@ import { recordAnswer, recordFinish as recordHistoryFinish } from '../../utils/h
 import { personaOf } from '../../utils/persona.js'
 import { gameOf } from '../../data/games.js'
 import { castFor } from '../../data/cast.js'
-import { LANGS, lang, setLang, loadLang, localize, gameName, ui } from '../../utils/lang.js'
+import { LANGS, lang, setLang, nextLang, loadLang, localize, gameName, ui } from '../../utils/lang.js'
 // #ifdef H5
 import { vibrateLight } from '../../utils/xhs.js'
 // #endif
@@ -89,6 +102,41 @@ const ready = ref(false) // 本地存档读完之后才知道这一轮算不算�
 const counting = ref(false) // 这一轮是不是今天的第一次答题
 const runDate = todayKey() // 跨零点答题时仍按开始那天记账
 let earned = 0
+// 语言按钮：点按换下一种，长按出菜单。长按自己计时（各容器的 longpress 事件不一定可靠）；
+// 长按松手时还会补发一次点击，用时间挡掉
+const langMenu = ref(false)
+const langLabel = computed(() => (LANGS.find((l) => l.id === lang.value) || LANGS[0]).label)
+let langPressAt = 0
+function tapLang() {
+  if (Date.now() - langPressAt < 500) return
+  if (langMenu.value) { langMenu.value = false; return }
+  nextLang()
+}
+const LONG_PRESS_MS = 450
+let langTimer = null
+function pressLang() {
+  clearTimeout(langTimer)
+  langTimer = setTimeout(() => {
+    langTimer = null
+    langPressAt = Date.now()
+    langMenu.value = true
+  }, LONG_PRESS_MS)
+}
+function releaseLang() {
+  clearTimeout(langTimer)
+  langTimer = null
+  // 菜单是这次长按打开的：从松手那一刻起再挡一会儿补发的点击
+  if (langMenu.value && langPressAt) langPressAt = Date.now()
+}
+function closeLangMenu() {
+  if (Date.now() - langPressAt < 500) return
+  langMenu.value = false
+}
+function pickLang(id) {
+  setLang(id)
+  langMenu.value = false
+}
+
 // 答完后的那句反应：记下是哪一类的第几句，切换语言时同一句话跟着换
 const react = ref(null) // { kind: 'ok' | 'ng' | 'evil' | 'silly', n: 随机数 }
 const bgSrc = ref('')
@@ -143,6 +191,7 @@ onLoad((opts) => {
 
 // 中途退出也把已得的卢比同步上云
 onUnload(() => {
+  clearTimeout(langTimer)
   if (counting.value && answers.length && !leaving) syncWallet()
 })
 
@@ -244,9 +293,14 @@ function optClass(i) {
 .topline { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; }
 .count { font-size: 24rpx; color: #d9b45a; }
 .practice { opacity: 0.6; }
-.langs { display: flex; margin-left: auto; margin-right: 16rpx; border-radius: 30rpx; background: #183a2f; overflow: hidden; flex-shrink: 0; }
-.lang { min-width: 56rpx; padding: 8rpx 12rpx; text-align: center; font-size: 22rpx; color: #d9b45a; opacity: 0.55; }
-.lang.on { background: #d9b45a; color: #10261f; opacity: 1; font-weight: 700; }
+.lang-box { position: relative; z-index: 10; margin-left: auto; margin-right: 16rpx; flex-shrink: 0; }
+.lang-btn { display: flex; align-items: center; justify-content: center; min-width: 84rpx; padding: 6rpx 18rpx; border-radius: 30rpx; background: #183a2f; border: 2rpx solid #2f5a4a; color: #d9b45a; font-size: 24rpx; font-weight: 700; }
+.lang-btn:active, .lang-btn.open { background: #24493c; }
+.lang-caret { margin-left: 6rpx; font-size: 18rpx; opacity: 0.7; }
+.lang-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; }
+.lang-menu { position: absolute; right: 0; top: 100%; margin-top: 12rpx; min-width: 200rpx; padding: 8rpx; border-radius: 24rpx; background: #183a2f; border: 2rpx solid #2f5a4a; box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.45); animation: rise 0.15s ease-out; }
+.lang-item { padding: 18rpx 24rpx; border-radius: 16rpx; font-size: 28rpx; color: #f3ead2; }
+.lang-item.on { background: #d9b45a; color: #10261f; font-weight: 700; }
 .rupees { position: relative; display: flex; align-items: center; padding: 6rpx 20rpx 6rpx 12rpx; border-radius: 30rpx; background: #183a2f; font-size: 26rpx; font-weight: 700; }
 .rupee { width: 34rpx; height: 34rpx; margin-right: 8rpx; }
 .gain { position: absolute; right: -10rpx; top: -30rpx; color: #7fe39a; font-size: 26rpx; animation: gain 0.7s ease-out forwards; }
