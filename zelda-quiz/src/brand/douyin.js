@@ -8,6 +8,7 @@ export const BRAND = {
   coin: '星币',
   coinIcon: ART.coin,
   guideIcon: ART.lantern,
+  guideCall: '叮铃～',
   emblem: ART.compass,
   sub: '答完生成今日成绩单',
   disclaimer: '粉丝自制问答，题目涉及《塞尔达传说》系列，与任天堂官方无关',
