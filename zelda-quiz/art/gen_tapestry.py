@@ -37,22 +37,52 @@ def neg_of(mod, p):
     return f"{mod.NEG}, {p['neg']}" if p.get('neg') else mod.NEG
 
 
-def build(mod, parts, seeds, steps, cfg, game, style='flat', simple=False):
+# 可选的模型（--model）。ill 是默认的 oneObsession（认 danbooru 标签）；sdxl 和 qwen 认整句话，用 nl 字段。
+MODELS = {
+    'ill': dict(steps=28, cfg=5.5, sampler='euler_ancestral', scheduler='normal'),
+    'sdxl': dict(ckpt='sd_xl_base_1.0.safetensors', steps=30, cfg=7.0, sampler='dpmpp_2m', scheduler='karras'),
+    'qwen': dict(unet='qwen_image_2.1_int8_convrot.safetensors', clip='qwen3vl_8b_int8_convrot.safetensors',
+                 vae='qwen_image_2.1_vae_bf16.safetensors', shift=3.1, steps=20, cfg=2.5,
+                 sampler='euler', scheduler='simple'),
+}
+
+
+def texts(mod, p, model, style, simple):
+    if model == 'ill' or p.get('plain'):
+        return prompt_of(mod, p, style, simple), neg_of(mod, p)
+    return f"{mod.NL_STYLE} {p.get('nl', p['en'])}", mod.NL_NEG
+
+
+def build(mod, parts, seeds, steps, cfg, game, style='flat', simple=False, model='ill'):
+    m = MODELS[model]
+    steps = steps or m['steps']
+    cfg = cfg or m['cfg']
     tag = '' if (style == 'flat' and not simple) else f"-{style}{'-s' if simple else ''}"
-    g = {'ckpt': {'class_type': 'CheckpointLoaderSimple', 'inputs': {'ckpt_name': CKPT}}}
+    if model != 'ill':
+        tag = f'-{model}'
+    if model == 'qwen':
+        g = {'unet': {'class_type': 'UNETLoader', 'inputs': {'unet_name': m['unet'], 'weight_dtype': 'default'}},
+             'clip': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': m['clip'], 'type': 'qwen_image', 'device': 'default'}},
+             'vae': {'class_type': 'VAELoader', 'inputs': {'vae_name': m['vae']}},
+             'ms': {'class_type': 'ModelSamplingAuraFlow', 'inputs': {'model': ['unet', 0], 'shift': m['shift']}}}
+        model_ref, clip_ref, vae_ref, latent_cls = ['ms', 0], ['clip', 0], ['vae', 0], 'EmptySD3LatentImage'
+    else:
+        g = {'ckpt': {'class_type': 'CheckpointLoaderSimple', 'inputs': {'ckpt_name': m.get('ckpt', CKPT)}}}
+        model_ref, clip_ref, vae_ref, latent_cls = ['ckpt', 0], ['ckpt', 1], ['ckpt', 2], 'EmptyLatentImage'
     for p in parts:
         pid = p['id']
         w, h = p['size']
-        g[f'pos_{pid}'] = {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['ckpt', 1], 'text': prompt_of(mod, p, style, simple)}}
-        g[f'neg_{pid}'] = {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['ckpt', 1], 'text': neg_of(mod, p)}}
-        g[f'lat_{pid}'] = {'class_type': 'EmptyLatentImage', 'inputs': {'width': w, 'height': h, 'batch_size': 1}}
+        pos, neg = texts(mod, p, model, style, simple)
+        g[f'pos_{pid}'] = {'class_type': 'CLIPTextEncode', 'inputs': {'clip': clip_ref, 'text': pos}}
+        g[f'neg_{pid}'] = {'class_type': 'CLIPTextEncode', 'inputs': {'clip': clip_ref, 'text': neg}}
+        g[f'lat_{pid}'] = {'class_type': latent_cls, 'inputs': {'width': w, 'height': h, 'batch_size': 1}}
         for s in seeds:
             k = f'{pid}{tag}_{s}'
             g[f'ks_{k}'] = {'class_type': 'KSampler', 'inputs': {
-                'model': ['ckpt', 0], 'positive': [f'pos_{pid}', 0], 'negative': [f'neg_{pid}', 0],
+                'model': model_ref, 'positive': [f'pos_{pid}', 0], 'negative': [f'neg_{pid}', 0],
                 'latent_image': [f'lat_{pid}', 0], 'seed': s, 'steps': steps, 'cfg': cfg,
-                'sampler_name': 'euler_ancestral', 'scheduler': 'normal', 'denoise': 1.0}}
-            g[f'vae_{k}'] = {'class_type': 'VAEDecode', 'inputs': {'samples': [f'ks_{k}', 0], 'vae': ['ckpt', 2]}}
+                'sampler_name': m['sampler'], 'scheduler': m['scheduler'], 'denoise': 1.0}}
+            g[f'vae_{k}'] = {'class_type': 'VAEDecode', 'inputs': {'samples': [f'ks_{k}', 0], 'vae': vae_ref}}
             g[f'save_{k}'] = {'class_type': 'SaveImage',
                               'inputs': {'images': [f'vae_{k}', 0], 'filename_prefix': f'zelda_tapestry/{game}/{k}'}}
     return g
@@ -84,8 +114,9 @@ def main():
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--md', action='store_true')
     ap.add_argument('--seeds', nargs='+', type=int, default=[11, 22, 33])
-    ap.add_argument('--steps', type=int, default=28)
-    ap.add_argument('--cfg', type=float, default=5.5)
+    ap.add_argument('--steps', type=int, default=0, help='不填就用所选模型的默认值')
+    ap.add_argument('--cfg', type=float, default=0)
+    ap.add_argument('--model', default='ill', choices=list(MODELS), help='ill=oneObsession，sdxl=SDXL 原版，qwen=Qwen Image')
     ap.add_argument('--style', default='flat', help='botw.py 里 STYLES 的名字')
     ap.add_argument('--simple', action='store_true', help='用简化版画面（部分块有 simple 字段）')
     a = ap.parse_args()
@@ -104,7 +135,9 @@ def main():
 
     out = os.path.join(HERE, 'out', 'tapestry', a.game)
     os.makedirs(out, exist_ok=True)
-    graph = build(mod, [by[i] for i in ids], a.seeds, a.steps, a.cfg, a.game, a.style, a.simple)
+    graph = build(mod, [by[i] for i in ids], a.seeds, a.steps, a.cfg, a.game, a.style, a.simple, a.model)
+    with open(os.path.join(HERE, 'last_workflow.json'), 'w', encoding='utf-8') as f:
+        json.dump(graph, f, ensure_ascii=False, indent=1)
     r = post('/prompt', {'prompt': graph})
     if r.get('node_errors'):
         sys.exit(json.dumps(r['node_errors'], ensure_ascii=False, indent=1))

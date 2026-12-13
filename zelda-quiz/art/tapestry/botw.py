@@ -37,6 +37,16 @@ NEG = ('lowres, worst quality, low quality, bad anatomy, bad hands, extra digits
        'shadow, highlights, saturated colors, vivid colors, '
        'multiple views, comic panels, close-up, portrait, cropped, nsfw')
 
+# 给认整句话的模型用（gen_tapestry.py --model sdxl / qwen）：画风和负面词都写成句子，
+# 每块的画面写在 nl 字段里，角色用外貌描述，不靠角色名。
+NL_STYLE = ('A single panel from an old medieval woven wool tapestry, in the manner of the Bayeux Tapestry and '
+            'Byzantine textiles. Flat, stylized, simplified figures with dark outlines, no shading and no perspective. '
+            'The coarse weave of the cloth and the individual threads are clearly visible across the whole image. '
+            'Faded, muted palette: ochre, olive green, rust red, faded teal and cream on a dark brown ground. '
+            'Very few elements, large simple shapes, plain background with a few small decorative motifs.')
+NL_NEG = ('photo, realistic, 3d render, glossy, shiny, smooth gradient, anime screenshot, detailed scenery, '
+          'perspective, text, letters, watermark, signature, frame, blurry')
+
 # 反复出现的角色，写成固定的一段，保证每块里长得一样
 LINK = ('link, 1boy, blonde hair, short low ponytail, pointy ears, blue eyes, light blue champion\'s tunic '
         'with white embroidery, white long sleeves, beige trousers, brown boots, brown leather belts')
@@ -195,6 +205,11 @@ PARTS = [
                 '\\(blonde hair, light blue tunic\\) sitting side by side facing the viewer, her two hands glowing light blue over his forearm, '
                 'behind them one large simple elephant-shaped emblem in dark teal with light blue swirl lines, a few wavy water lines at the bottom, '
                 'plain dark teal background, no scenery',
+         nl='Scene: two small figures sit side by side in the lower center. On the left a young elf-eared hero with blond hair '
+            'tied back, wearing a light blue tunic. On the right a small red fish-woman with white face and belly, a long red fin '
+            'hanging from her head like a tail, and silver jewelry; her hands glow pale blue as she holds his forearm to heal it. '
+            'Behind them, filling the upper half, stands one huge elephant-shaped stone machine with a long trunk, carved with '
+            'spiral patterns and pale blue lines. A few wavy lines of water at the bottom.',
          neg=NEG_BEAST),
     dict(id='m06', title='回忆「英杰乌尔波扎」', box=(70, 44.5, 24.5, 7.5), size=(1216, 832),
          zh='沙漠的星空下，骆驼形神兽瓦·娜波力斯的平台上，塞尔达靠着乌尔波扎睡着了。乌尔波扎抬手打了个响指，一道闪电从夜空劈下；左侧走来的林克被吓了一跳。',
@@ -239,7 +254,12 @@ PARTS = [
          simple='princess zelda \\(long blonde hair, white dress\\) standing in the center, right arm thrust forward palm out, a golden triforce '
                 'symbol of three triangles above her hand, straight golden rays radiating outward from it, behind her on the left link '
                 '\\(blonde hair, light blue tunic\\) kneeling and leaning on a sword, on the right one spider-like machine with a single red eye '
-                'and thin legs tipping over, plain dark rust-red background, no scenery'),
+                'and thin legs tipping over, plain dark rust-red background, no scenery',
+         nl='Scene: in the center stands a princess with long blond hair and pointed ears in a torn white dress, her right arm '
+            'thrust forward with the palm out. Above her hand floats a golden emblem of three triangles arranged as one larger '
+            'triangle, and straight golden rays spread from it across the panel. Behind her on the left a wounded young hero with '
+            'blond hair and a light blue tunic kneels, leaning on a sword. On the right a round pot-shaped machine with one red eye '
+            'and long thin spider legs falls backward.'),
 
     # ---------- DLC「英杰们的诗篇」两排 ----------
     dict(id='d_sword', title='DLC · 一击必杀之剑', box=(5.5, 67, 17.8, 6), size=(1152, 896),
