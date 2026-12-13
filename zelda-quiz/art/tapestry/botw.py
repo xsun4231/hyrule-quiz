@@ -19,7 +19,7 @@ NEG = ('lowres, worst quality, low quality, bad anatomy, bad hands, extra digits
        'signature, watermark, text, logo, speech bubble, realistic, 3d, photo, glossy, shiny skin, '
        'lens flare, bloom, depth of field, blurry, gradient background, picture frame, border, '
        'shiny, reflection, wet, painterly, oil painting, volumetric lighting, cinematic lighting, shading, '
-       'shadow, highlights, glowing, saturated colors, vivid colors, '
+       'shadow, highlights, saturated colors, vivid colors, '
        'multiple views, comic panels, close-up, portrait, cropped, nsfw')
 
 # 反复出现的角色，写成固定的一段，保证每块里长得一样
