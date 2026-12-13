@@ -11,7 +11,7 @@ id 和 issue #26 的元素表一一对应；b_ 开头的是底图上一直可见
 
 # 统一画风：对照《时之笛》挂毯——织物质感、平涂色块、深色勾线、暖旧的土色调、人物小而简化
 STYLE = ('masterpiece, best quality, (flat color:1.3), (no shading:1.2), (thick outline:1.2), limited palette, '
-         'flat illustration, paper cutout, medieval tapestry, embroidery, textile art, '
+         'flat illustration, medieval tapestry, embroidery, textile art, '
          'storybook illustration, bold simple shapes, matte, muted colors, earthy tones, ochre, olive green, '
          'rust red, faded teal, sepia tint, aged cloth, small simplified figures, chibi, full body, wide shot')
 GAME = 'the legend of zelda: breath of the wild'
@@ -23,7 +23,7 @@ _PALETTE = 'limited palette, muted earthy colors, ochre, olive green, rust red, 
 STYLES = {
     'flat': STYLE,
     'icon': ('masterpiece, best quality, (flat color:1.4), (no shading:1.3), (minimalist:1.3), (simple background:1.2), '
-             'solid color background, pictogram, folk art, heraldic emblem, paper cutout, bold simple shapes, thick outline, '
+             'solid color background, pictogram, folk art, heraldic emblem, bold simple shapes, thick outline, '
              f'{_PALETTE}, (chibi:1.2), simplified figures, dot eyes, simple face, full body, centered, symmetrical composition'),
     'stitch': ('masterpiece, best quality, (embroidery:1.4), (cross-stitch:1.3), textile, felt, patchwork, visible stitches, '
                'thread, sewn fabric, (flat color:1.2), no shading, simple background, bold simple shapes, '
@@ -33,6 +33,7 @@ NEG = ('lowres, worst quality, low quality, bad anatomy, bad hands, extra digits
        'signature, watermark, text, logo, speech bubble, realistic, 3d, photo, glossy, shiny skin, '
        'lens flare, bloom, depth of field, blurry, gradient background, picture frame, border, '
        'shiny, reflection, wet, painterly, oil painting, volumetric lighting, cinematic lighting, shading, '
+       'sticker, white outline, character sheet, reference sheet, isometric, diorama, '
        'shadow, highlights, saturated colors, vivid colors, '
        'multiple views, comic panels, close-up, portrait, cropped, nsfw')
 
