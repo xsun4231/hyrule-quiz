@@ -15,6 +15,20 @@ STYLE = ('masterpiece, best quality, (flat color:1.3), (no shading:1.2), (thick 
          'storybook illustration, bold simple shapes, matte, muted colors, earthy tones, ochre, olive green, '
          'rust red, faded teal, sepia tint, aged cloth, small simplified figures, chibi, full body, wide shot')
 GAME = 'the legend of zelda: breath of the wild'
+
+# 备选画风（gen_tapestry.py --style 名字）。flat 就是上面的 STYLE。
+#   icon   图标式：要素更少、人物抽象成小图案、纯色背景
+#   stitch 直接让模型画成刺绣 / 十字绣的样子
+_PALETTE = 'limited palette, muted earthy colors, ochre, olive green, rust red, faded teal, sepia tint'
+STYLES = {
+    'flat': STYLE,
+    'icon': ('masterpiece, best quality, (flat color:1.4), (no shading:1.3), (minimalist:1.3), (simple background:1.2), '
+             'solid color background, pictogram, folk art, heraldic emblem, paper cutout, bold simple shapes, thick outline, '
+             f'{_PALETTE}, (chibi:1.2), simplified figures, dot eyes, simple face, full body, centered, symmetrical composition'),
+    'stitch': ('masterpiece, best quality, (embroidery:1.4), (cross-stitch:1.3), textile, felt, patchwork, visible stitches, '
+               'thread, sewn fabric, (flat color:1.2), no shading, simple background, bold simple shapes, '
+               f'{_PALETTE}, (chibi:1.2), simplified figures, dot eyes, simple face, full body, centered'),
+}
 NEG = ('lowres, worst quality, low quality, bad anatomy, bad hands, extra digits, jpeg artifacts, '
        'signature, watermark, text, logo, speech bubble, realistic, 3d, photo, glossy, shiny skin, '
        'lens flare, bloom, depth of field, blurry, gradient background, picture frame, border, '
@@ -176,6 +190,10 @@ PARTS = [
          en=f'outdoors, background: {RUTA}, towering behind the two figures, standing in a lake; foreground: {MIPHA}, sitting side by side with link on a stone ledge, her hands glowing light blue, '
             'healing his forearm, gentle smile, looking down; link sitting, blue tunic, looking at her; reservoir lake, waterfalls, '
             'curved zora architecture, evening, soft purple and teal',
+         simple='2 figures only, mipha \\(small red zora girl, red and white skin, red fish-tail head fin, light blue sash\\) and link '
+                '\\(blonde hair, light blue tunic\\) sitting side by side facing the viewer, her two hands glowing light blue over his forearm, '
+                'behind them one large simple elephant-shaped emblem in dark teal with light blue swirl lines, a few wavy water lines at the bottom, '
+                'plain dark teal background, no scenery',
          neg=NEG_BEAST),
     dict(id='m06', title='回忆「英杰乌尔波扎」', box=(70, 44.5, 24.5, 7.5), size=(1216, 832),
          zh='沙漠的星空下，骆驼形神兽瓦·娜波力斯的平台上，塞尔达靠着乌尔波扎睡着了。乌尔波扎抬手打了个响指，一道闪电从夜空劈下；左侧走来的林克被吓了一跳。',
@@ -216,7 +234,11 @@ PARTS = [
          en=f'{ZELDA_W}, torn dress, standing protectively in front, right arm thrust forward palm out, glowing golden triforce mark '
             'on the back of her hand, huge burst of golden light radiating outward; behind her link kneeling wounded, leaning on the '
             f'{SWORD}, blue tunic torn; opposite: several {GUARD}, thin red targeting laser lines pointing at them, the nearest one '
-            'being blown over by the light; burning field, broken machine wrecks, night'),
+            'being blown over by the light; burning field, broken machine wrecks, night',
+         simple='princess zelda \\(long blonde hair, white dress\\) standing in the center, right arm thrust forward palm out, a golden triforce '
+                'symbol of three triangles above her hand, straight golden rays radiating outward from it, behind her on the left link '
+                '\\(blonde hair, light blue tunic\\) kneeling and leaning on a sword, on the right one spider-like machine with a single red eye '
+                'and thin legs tipping over, plain dark rust-red background, no scenery'),
 
     # ---------- DLC「英杰们的诗篇」两排 ----------
     dict(id='d_sword', title='DLC · 一击必杀之剑', box=(5.5, 67, 17.8, 6), size=(1152, 896),

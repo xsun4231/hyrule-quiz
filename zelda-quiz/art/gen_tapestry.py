@@ -26,26 +26,28 @@ STYLE_PLAIN = ('masterpiece, best quality, tapestry, embroidery, textile art, wo
                'visible thread stitches, flat color, limited palette, muted colors, aged cloth, no gradient')
 
 
-def prompt_of(mod, p):
+def prompt_of(mod, p, style='flat', simple=False):
     if p.get('plain'):
         return f"{STYLE_PLAIN}, {p['en']}"
-    return f"{mod.STYLE}, {mod.GAME}, {p['en']}"
+    body = p.get('simple', p['en']) if simple else p['en']
+    return f"{mod.STYLES[style]}, {mod.GAME}, {body}"
 
 
 def neg_of(mod, p):
     return f"{mod.NEG}, {p['neg']}" if p.get('neg') else mod.NEG
 
 
-def build(mod, parts, seeds, steps, cfg, game):
+def build(mod, parts, seeds, steps, cfg, game, style='flat', simple=False):
+    tag = '' if (style == 'flat' and not simple) else f"-{style}{'-s' if simple else ''}"
     g = {'ckpt': {'class_type': 'CheckpointLoaderSimple', 'inputs': {'ckpt_name': CKPT}}}
     for p in parts:
         pid = p['id']
         w, h = p['size']
-        g[f'pos_{pid}'] = {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['ckpt', 1], 'text': prompt_of(mod, p)}}
+        g[f'pos_{pid}'] = {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['ckpt', 1], 'text': prompt_of(mod, p, style, simple)}}
         g[f'neg_{pid}'] = {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['ckpt', 1], 'text': neg_of(mod, p)}}
         g[f'lat_{pid}'] = {'class_type': 'EmptyLatentImage', 'inputs': {'width': w, 'height': h, 'batch_size': 1}}
         for s in seeds:
-            k = f'{pid}_{s}'
+            k = f'{pid}{tag}_{s}'
             g[f'ks_{k}'] = {'class_type': 'KSampler', 'inputs': {
                 'model': ['ckpt', 0], 'positive': [f'pos_{pid}', 0], 'negative': [f'neg_{pid}', 0],
                 'latent_image': [f'lat_{pid}', 0], 'seed': s, 'steps': steps, 'cfg': cfg,
@@ -84,6 +86,8 @@ def main():
     ap.add_argument('--seeds', nargs='+', type=int, default=[11, 22, 33])
     ap.add_argument('--steps', type=int, default=28)
     ap.add_argument('--cfg', type=float, default=5.5)
+    ap.add_argument('--style', default='flat', help='botw.py 里 STYLES 的名字')
+    ap.add_argument('--simple', action='store_true', help='用简化版画面（部分块有 simple 字段）')
     a = ap.parse_args()
     mod = importlib.import_module(a.game)
     by = {p['id']: p for p in mod.PARTS}
@@ -100,7 +104,7 @@ def main():
 
     out = os.path.join(HERE, 'out', 'tapestry', a.game)
     os.makedirs(out, exist_ok=True)
-    graph = build(mod, [by[i] for i in ids], a.seeds, a.steps, a.cfg, a.game)
+    graph = build(mod, [by[i] for i in ids], a.seeds, a.steps, a.cfg, a.game, a.style, a.simple)
     r = post('/prompt', {'prompt': graph})
     if r.get('node_errors'):
         sys.exit(json.dumps(r['node_errors'], ensure_ascii=False, indent=1))
