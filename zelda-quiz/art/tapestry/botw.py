@@ -40,6 +40,15 @@ SWORD = 'master sword, silver blade, purple-blue winged crossguard, green grip'
 GUARD = ('guardian \\(breath of the wild\\), ancient pot-shaped machine, six long segmented claw legs, '
          'single glowing eye, carved swirl patterns')
 
+# 四神兽：不写清楚就会被画成真的动物，所以固定写成“石头机械”
+BEAST = ('colossal ancient stone machine, sandstone-brown stone plating, carved spiral and swirl patterns, '
+         'glowing light blue line patterns, mechanical joints, no fur, no skin, no eyes')
+RUTA = f'divine beast vah ruta, {BEAST}, shaped like an elephant with a long segmented mechanical trunk'
+RUDANIA = f'divine beast vah rudania, {BEAST}, shaped like a four-legged salamander lizard'
+MEDOH = f'divine beast vah medoh, {BEAST}, shaped like a bird with wide flat wings'
+NABORIS = f'divine beast vah naboris, {BEAST}, shaped like a four-legged camel with two humps'
+NEG_BEAST = 'real animal, living animal, animal skin, fur, wrinkles, scars'
+
 PARTS = [
     # ---------- 底图上一直可见的部分 ----------
     dict(id='b_cloth', title='底布', box=(0, 0, 100, 100), size=(1024, 1024),
@@ -144,12 +153,14 @@ PARTS = [
          zh='力巴尔张开双翼，乘着螺旋上升的气流从木制平台上直冲天空，背着大弓；林克小小地站在平台上仰头看。背景是利特村的石柱，远处天上是鸟形的神兽瓦·梅德。',
          en=f'{REVALI}, large bow on back, soaring straight upward with wings spread wide, spiral updraft wind lines beneath him, '
             'smug; link small, standing on a wooden landing platform below looking up, blue tunic; tall rock spire with wooden walkways, '
-            'giant mechanical bird flying far in the sky, cold blue sky'),
+            f'far in the sky: {MEDOH}, flying, small, cold blue sky',
+         neg=NEG_BEAST),
     dict(id='m04', title='回忆「英杰达尔克尔」', box=(70, 29.5, 24.5, 7.5), size=(1216, 832),
          zh='火山上，达尔克尔哈哈大笑着一巴掌拍在林克背上，林克被拍得往前踉跄。两人头顶罩着一层橙红色的半球形护盾，落石砸在上面弹开。脚下是蜥蜴形神兽瓦·鲁达尼亚的背，远处是岩浆。',
          en=f'{DARUK}, laughing with mouth wide open, slapping link on the back with one huge hand; link stumbling forward, '
             'blue tunic, surprised; translucent orange-red dome barrier above them, falling boulders bouncing off the dome, '
-            'standing on the back of a giant mechanical lizard, volcano, lava rivers, red sky'),
+            f'they stand on the flat stone back of {RUDANIA}, volcano, lava rivers, red sky',
+         neg=NEG_BEAST),
     dict(id='m07', title='回忆「依盖队之凶刃」', box=(5.5, 37, 24.5, 7.5), size=(1216, 832),
          zh='沙漠绿洲边，塞尔达跌坐在地往后退；三个依盖队（红色紧身衣、白面具上倒着的希卡之眼、手持镰刀）扑过来。林克背对画面挡在她身前，大师之剑刚挥出一道弧光，最前面那个刺客向后倒。',
          en=f'{ZELDA}, fallen on the sand, leaning back on her hands, frightened; three yiga clan footsoldiers, red bodysuit, '
@@ -162,14 +173,16 @@ PARTS = [
             'bokoblins, moblins, dropped clubs and spears, open field, dusk, orange and grey sky'),
     dict(id='m10', title='回忆「英杰米法」', box=(5.5, 44.5, 24.5, 7.5), size=(1216, 832),
          zh='傍晚，米法和林克并排坐在象形神兽瓦·露塔的鼻子上。米法双手发出淡蓝色的光，按在林克的小臂上为他疗伤，神情温柔；林克侧头看着她。远处是水库和瀑布。',
-         en=f'{MIPHA}, sitting side by side with link on the trunk of a giant mechanical elephant, her hands glowing light blue, '
+         en=f'{MIPHA}, sitting side by side with link on a stone ledge on top of {RUTA}, the trunk curving up behind them, her hands glowing light blue, '
             'healing his forearm, gentle smile, looking down; link sitting, blue tunic, looking at her; reservoir lake, waterfalls, '
-            'curved zora architecture, evening, soft purple and teal'),
+            'curved zora architecture, evening, soft purple and teal',
+         neg=NEG_BEAST),
     dict(id='m06', title='回忆「英杰乌尔波扎」', box=(70, 44.5, 24.5, 7.5), size=(1216, 832),
          zh='沙漠的星空下，骆驼形神兽瓦·娜波力斯的平台上，塞尔达靠着乌尔波扎睡着了。乌尔波扎抬手打了个响指，一道闪电从夜空劈下；左侧走来的林克被吓了一跳。',
          en=f'{URBOSA}, sitting on a stone ledge, one arm raised snapping her fingers, sly smile; {ZELDA}, asleep leaning against her; '
             'a bright green-yellow lightning bolt striking down from the night sky nearby; link on the left, blue tunic, startled, '
-            'stepping back; platform on top of a giant mechanical camel, desert night, stars, crescent moon'),
+            f'stepping back; stone platform on top of {NABORIS}, desert night, stars, crescent moon',
+         neg=NEG_BEAST),
 
     # ---------- 中央下方三排 ----------
     dict(id='m09', title='回忆「静谧公主」', box=(5.5, 52, 24.5, 7.5), size=(1216, 832),

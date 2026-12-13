@@ -174,8 +174,10 @@ princess zelda, 1girl, long blonde hair, braided hair over forehead, pointy ears
 - 画面：力巴尔张开双翼，乘着螺旋上升的气流从木制平台上直冲天空，背着大弓；林克小小地站在平台上仰头看。背景是利特村的石柱，远处天上是鸟形的神兽瓦·梅德。
 
 ```
-revali, rito, anthropomorphic bird, navy blue feathers, white belly, yellow beak, green eyes, red cheek marks, braided head feathers with green ties, light blue champion scarf, large bow on back, soaring straight upward with wings spread wide, spiral updraft wind lines beneath him, smug; link small, standing on a wooden landing platform below looking up, blue tunic; tall rock spire with wooden walkways, giant mechanical bird flying far in the sky, cold blue sky
+revali, rito, anthropomorphic bird, navy blue feathers, white belly, yellow beak, green eyes, red cheek marks, braided head feathers with green ties, light blue champion scarf, large bow on back, soaring straight upward with wings spread wide, spiral updraft wind lines beneath him, smug; link small, standing on a wooden landing platform below looking up, blue tunic; tall rock spire with wooden walkways, far in the sky: divine beast vah medoh, colossal ancient stone machine, sandstone-brown stone plating, carved spiral and swirl patterns, glowing light blue line patterns, mechanical joints, no fur, no skin, no eyes, shaped like a bird with wide flat wings, flying, small, cold blue sky
 ```
+
+额外负面词：`real animal, living animal, animal skin, fur, wrinkles, scars`
 
 ## `m04` 回忆「英杰达尔克尔」
 
@@ -183,8 +185,10 @@ revali, rito, anthropomorphic bird, navy blue feathers, white belly, yellow beak
 - 画面：火山上，达尔克尔哈哈大笑着一巴掌拍在林克背上，林克被拍得往前踉跄。两人头顶罩着一层橙红色的半球形护盾，落石砸在上面弹开。脚下是蜥蜴形神兽瓦·鲁达尼亚的背，远处是岩浆。
 
 ```
-daruk, goron, huge round rocky body, brown skin, white spiky hair, white bushy beard, light blue champion sash across chest, iron chains, laughing with mouth wide open, slapping link on the back with one huge hand; link stumbling forward, blue tunic, surprised; translucent orange-red dome barrier above them, falling boulders bouncing off the dome, standing on the back of a giant mechanical lizard, volcano, lava rivers, red sky
+daruk, goron, huge round rocky body, brown skin, white spiky hair, white bushy beard, light blue champion sash across chest, iron chains, laughing with mouth wide open, slapping link on the back with one huge hand; link stumbling forward, blue tunic, surprised; translucent orange-red dome barrier above them, falling boulders bouncing off the dome, they stand on the flat stone back of divine beast vah rudania, colossal ancient stone machine, sandstone-brown stone plating, carved spiral and swirl patterns, glowing light blue line patterns, mechanical joints, no fur, no skin, no eyes, shaped like a four-legged salamander lizard, volcano, lava rivers, red sky
 ```
+
+额外负面词：`real animal, living animal, animal skin, fur, wrinkles, scars`
 
 ## `m07` 回忆「依盖队之凶刃」
 
@@ -210,8 +214,10 @@ link sitting on the ground, exhausted, blue tunic, master sword, silver blade, p
 - 画面：傍晚，米法和林克并排坐在象形神兽瓦·露塔的鼻子上。米法双手发出淡蓝色的光，按在林克的小臂上为他疗伤，神情温柔；林克侧头看着她。远处是水库和瀑布。
 
 ```
-mipha, zora, red and white skin, red fish-tail head fin, yellow eyes, silver and blue zora jewelry, light blue champion sash, sitting side by side with link on the trunk of a giant mechanical elephant, her hands glowing light blue, healing his forearm, gentle smile, looking down; link sitting, blue tunic, looking at her; reservoir lake, waterfalls, curved zora architecture, evening, soft purple and teal
+mipha, zora, red and white skin, red fish-tail head fin, yellow eyes, silver and blue zora jewelry, light blue champion sash, sitting side by side with link on a stone ledge on top of divine beast vah ruta, colossal ancient stone machine, sandstone-brown stone plating, carved spiral and swirl patterns, glowing light blue line patterns, mechanical joints, no fur, no skin, no eyes, shaped like an elephant with a long segmented mechanical trunk, the trunk curving up behind them, her hands glowing light blue, healing his forearm, gentle smile, looking down; link sitting, blue tunic, looking at her; reservoir lake, waterfalls, curved zora architecture, evening, soft purple and teal
 ```
+
+额外负面词：`real animal, living animal, animal skin, fur, wrinkles, scars`
 
 ## `m06` 回忆「英杰乌尔波扎」
 
@@ -219,8 +225,10 @@ mipha, zora, red and white skin, red fish-tail head fin, yellow eyes, silver and
 - 画面：沙漠的星空下，骆驼形神兽瓦·娜波力斯的平台上，塞尔达靠着乌尔波扎睡着了。乌尔波扎抬手打了个响指，一道闪电从夜空劈下；左侧走来的林克被吓了一跳。
 
 ```
-urbosa, gerudo, 1girl, very tall, dark tan skin, long red hair in high ponytail, green eyes, blue lipstick, gold tiara and gold armor pieces, black top, light blue champion skirt, high heels, sitting on a stone ledge, one arm raised snapping her fingers, sly smile; princess zelda, 1girl, long blonde hair, braided hair over forehead, pointy ears, green eyes, royal blue blouse with gold trim, white sleeves, tight black trousers, brown knee boots, asleep leaning against her; a bright green-yellow lightning bolt striking down from the night sky nearby; link on the left, blue tunic, startled, stepping back; platform on top of a giant mechanical camel, desert night, stars, crescent moon
+urbosa, gerudo, 1girl, very tall, dark tan skin, long red hair in high ponytail, green eyes, blue lipstick, gold tiara and gold armor pieces, black top, light blue champion skirt, high heels, sitting on a stone ledge, one arm raised snapping her fingers, sly smile; princess zelda, 1girl, long blonde hair, braided hair over forehead, pointy ears, green eyes, royal blue blouse with gold trim, white sleeves, tight black trousers, brown knee boots, asleep leaning against her; a bright green-yellow lightning bolt striking down from the night sky nearby; link on the left, blue tunic, startled, stepping back; stone platform on top of divine beast vah naboris, colossal ancient stone machine, sandstone-brown stone plating, carved spiral and swirl patterns, glowing light blue line patterns, mechanical joints, no fur, no skin, no eyes, shaped like a four-legged camel with two humps, desert night, stars, crescent moon
 ```
+
+额外负面词：`real animal, living animal, animal skin, fur, wrinkles, scars`
 
 ## `m09` 回忆「静谧公主」
 
