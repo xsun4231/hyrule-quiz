@@ -19,6 +19,7 @@ import { reactive } from 'vue'
 import { getItem, setItem, storeReady } from './store.js'
 import { todayKey } from './quiz.js'
 import { submitRupees, rupeeScores } from './leaderboard.js'
+import { PRIZES } from '../data/prizes.js'
 // #ifdef H5
 import { cloudQueryAll, cloudAdd, cloudUpdate, cloudRemove } from './xhs.js'
 // #endif
@@ -30,6 +31,8 @@ const MAX_PER_DAY = 10
 const MAX_MS = 24 * 3600 * 1000
 const PRIZE_RE = /^[a-z]+:[a-z0-9_]+$/ // 奖品 id，如 'cover:botw'
 const MAX_PRICE = 1000
+const LIVE_PRIZES = {} // 现在还在架上的奖品 id
+PRIZES.forEach((p) => { LIVE_PRIZES[p.id] = true })
 
 // 页面直接读这个对象显示
 export const wallet = reactive({
@@ -120,7 +123,8 @@ function save(w) {
 
 function refresh(w) {
   wallet.total = Object.keys(w.days).reduce((s, d) => s + w.days[d], 0)
-  wallet.spent = Object.keys(w.owned).reduce((s, id) => s + w.owned[id], 0)
+  // 已下架的奖品不算花费：兑换记录还留着，但卢比退回给玩家
+  wallet.spent = Object.keys(w.owned).reduce((s, id) => s + (LIVE_PRIZES[id] ? w.owned[id] : 0), 0)
   wallet.balance = Math.max(0, wallet.total - wallet.spent) // 两台手机离线各自兑换过时可能透支，显示为 0
   wallet.owned = Object.assign({}, w.owned)
   const t = todayKey()

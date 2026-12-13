@@ -65,10 +65,11 @@ export const QUESTION_SETS = {
 // 每次打开小程序都会把这里的全部封面打乱顺序轮播（见 pages/index/index.vue），这里的顺序不影响播放。
 // 新增图片时在这里登记，`npm run catalog` 会检查文件和登记是否一致。
 // label 可选：轮播时显示的说明文字，不写就用作品名。
+// 已下架的封面（key 不要再用）：links（历代林克拼贴，Nintendo Today 的兑换图，2026-12-13 下架）。
+// 下架的封面兑换所不再显示，玩家当初花的卢比会自动退回（见 utils/wallet.js 的 refresh）。
 export const COVERS = {
   botw: { game: 'botw', note: '林克站在岩石上远眺海拉鲁' },
   oot_tree: { game: 'oot', note: '少年林克仰望德库树' },
-  links: { game: 'series', label: '历代林克', note: '历代林克拼贴' },
   totk: { game: 'totk', note: '林克在空岛边缘' },
   oot: { game: 'oot', note: '少年林克与纳维走在森林小径' },
   ss: { game: 'ss', note: '林克骑着洛夫特飞鸟' },
