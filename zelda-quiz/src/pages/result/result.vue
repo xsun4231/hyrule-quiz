@@ -61,7 +61,7 @@
       <button class="btn-ghost share" open-type="share">分享给好友</button>
       <!-- #endif -->
       <button class="btn-ghost share" @tap="openHistory">我的答题记录</button>
-      <button class="btn-ghost share" @tap="again">再玩一次</button>
+      <button class="btn-ghost share" @tap="goHome">回到主页</button>
       <!-- #ifndef H5-DOUYIN -->
       <text class="tip">晒出你的今日成绩，看看谁是真正的勇者</text>
       <!-- #endif -->
@@ -270,7 +270,7 @@ function save() {
 }
 // #endif
 
-function again() {
+function goHome() {
   uni.reLaunch({ url: '/pages/index/index' })
 }
 
