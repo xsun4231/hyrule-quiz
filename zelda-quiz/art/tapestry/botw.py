@@ -205,11 +205,6 @@ PARTS = [
                 '\\(blonde hair, light blue tunic\\) sitting side by side facing the viewer, her two hands glowing light blue over his forearm, '
                 'behind them one large simple elephant-shaped emblem in dark teal with light blue swirl lines, a few wavy water lines at the bottom, '
                 'plain dark teal background, no scenery',
-         nl='Scene: two small figures sit side by side in the lower center. On the left a young elf-eared hero with blond hair '
-            'tied back, wearing a light blue tunic. On the right a small red fish-woman with white face and belly, a long red fin '
-            'hanging from her head like a tail, and silver jewelry; her hands glow pale blue as she holds his forearm to heal it. '
-            'Behind them, filling the upper half, stands one huge elephant-shaped stone machine with a long trunk, carved with '
-            'spiral patterns and pale blue lines. A few wavy lines of water at the bottom.',
          neg=NEG_BEAST),
     dict(id='m06', title='回忆「英杰乌尔波扎」', box=(70, 44.5, 24.5, 7.5), size=(1216, 832),
          zh='沙漠的星空下，骆驼形神兽瓦·娜波力斯的平台上，塞尔达靠着乌尔波扎睡着了。乌尔波扎抬手打了个响指，一道闪电从夜空劈下；左侧走来的林克被吓了一跳。',
@@ -254,12 +249,7 @@ PARTS = [
          simple='princess zelda \\(long blonde hair, white dress\\) standing in the center, right arm thrust forward palm out, a golden triforce '
                 'symbol of three triangles above her hand, straight golden rays radiating outward from it, behind her on the left link '
                 '\\(blonde hair, light blue tunic\\) kneeling and leaning on a sword, on the right one spider-like machine with a single red eye '
-                'and thin legs tipping over, plain dark rust-red background, no scenery',
-         nl='Scene: in the center stands a princess with long blond hair and pointed ears in a torn white dress, her right arm '
-            'thrust forward with the palm out. Above her hand floats a golden emblem of three triangles arranged as one larger '
-            'triangle, and straight golden rays spread from it across the panel. Behind her on the left a wounded young hero with '
-            'blond hair and a light blue tunic kneels, leaning on a sword. On the right a round pot-shaped machine with one red eye '
-            'and long thin spider legs falls backward.'),
+                'and thin legs tipping over, plain dark rust-red background, no scenery'),
 
     # ---------- DLC「英杰们的诗篇」两排 ----------
     dict(id='d_sword', title='DLC · 一击必杀之剑', box=(5.5, 67, 17.8, 6), size=(1152, 896),
@@ -334,3 +324,69 @@ PARTS = [
             'link leading a brown horse with white mane by the reins toward the front counter, blue tunic, a man waving behind the counter, '
             'cooking pot over a fire, a dog, grassy plain, blue sky'),
 ]
+
+
+# ---------- 整句版画面（--model qwen / sdxl 用）----------
+# 每块只留一两个人物加一个标志物，背景留空；角色写外貌，不写名字。
+_HERO = 'a young elf-eared hero with short blond hair and a boyish clean-shaven face, wearing a light blue tunic'
+_PB = 'a princess with long blond hair and pointed ears, wearing a royal blue blouse and dark trousers'
+_PW = 'a princess with long blond hair and pointed ears, wearing a plain white dress'
+_FISH = 'a small red fish-woman with a white face and a long red fin hanging from her head like a tail'
+_ROCK = 'a huge round rock-man with white spiky hair and a white beard, wearing a light blue sash'
+_BIRD = 'a proud navy-blue bird-man with a yellow beak, wearing a light blue scarf'
+_DESERT = 'a very tall dark-skinned warrior woman with a long red ponytail and gold jewelry, wearing a light blue skirt'
+_GUARD = ('an ancient machine with a round body like an upside-down pot carved with spirals, a single glowing eye, '
+          'and six long jointed legs')
+_SWORD = 'a sword with a silver blade and a purple winged hilt'
+
+
+def _beast(animal):
+    return (f'a colossal ancient machine built in the shape of {animal}, made of carved stone blocks with visible seams, '
+            'spiral carvings and glowing pale blue lines, clearly a machine and not a living animal')
+
+
+NL = {
+    # 底图固定部分：不接 NL_STYLE，这里自己把话说完整
+    'b_cloth': 'A flat, evenly lit close-up of plain coarse woven wool cloth in dark olive brown. Only the weave of the threads is visible. No pattern, no objects, no folds.',
+    'b_border': 'A tall narrow vertical strip of woven tapestry border. Rust red cloth with gold thread: a repeating column of a stylized eye symbol with three lashes above and one teardrop below, alternating with small triangles, with a thin gold line along each edge. Flat, symmetrical, nothing else.',
+    'b_frieze': 'A wide horizontal strip of woven tapestry. Tan cloth with dark brown thread: one row of square ancient rune glyphs, with a small leaf-shaped mask face between every few glyphs. Flat, symmetrical, two colors only.',
+    'b_temple': 'Scene: in the center stands a ruined stone cathedral with one tall pointed spire and broken walls, on a grassy hill. Far behind it are two mountain peaks split apart like a cleft, under a pale orange dawn sky. No people.',
+    'b_hex': 'A flat emblem seen from the front: a large dark teal hexagon. In its center is an orange stylized eye symbol with three lashes above and one teardrop below. At four corners sit four round medallions: a blue elephant, a red lizard, a green bird and a yellow camel. Thin pale blue lines connect each medallion to the center. Perfectly symmetrical, no people, no scenery.',
+
+    'wake': f'Scene: a young elf-eared hero with blond hair, bare-chested in brown shorts, lies on his back in a shallow stone basin of glowing pale blue water, his eyes just opening. Around him the dark cave wall is marked with thin orange and blue lines and dots like constellations.',
+    'slate': 'Scene: a single object in the center: an upright rectangular dark stone tablet with a handle on top, bearing an orange stylized eye symbol with three lashes and one teardrop. Thin pale blue rays spread out from it. No people.',
+    'oldman': 'Scene: on the left an old man with a long white beard in a brown hooded cloak, holding a wooden staff, stands beside a small campfire and holds out a folded reddish-brown cloth glider with a wooden frame. On the right a young elf-eared hero with blond hair, seen from behind, reaches for it. Far in the background a tiny castle is wrapped in dark crimson smoke.',
+    'ancient': 'Scene drawn like a primitive cave pictograph in orange and brown: at the top a huge black boar-shaped beast wrapped in swirling smoke. At the bottom center a tiny red-haired hero with a sword and a tiny princess giving off golden rays. In the four corners four machine animals (an elephant, a lizard, a bird, a camel) each fire a pale blue beam at the beast. Small spider-like machines form a ring around the scene.',
+    'm01': f'Scene: in the center {_HERO} kneels on one knee with his head bowed, a sword on his back. Facing him stands {_PB}, holding her right hand out flat above his head. Behind them stand four small figures in a row, all with light blue sashes: a round rock-man, a navy-blue bird-man, a small red fish-woman and a tall woman with a red ponytail.',
+    'purah': 'Scene: a small girl with white hair in a bun and round red glasses stands on a wooden stool, one hand raised with a pointing finger and a cheerful grin. Beside her is a stone furnace holding a bright blue flame, and a pile of books.',
+    'm12': f'Tall narrow scene: at the top stands a large stern king with a white beard, a golden crown, a blue robe and a red cape, pointing down with one arm. Below him {_PB} kneels with her head bowed and her fists clenched. A blue banner hangs behind the king.',
+    'm18': f'Tall narrow scene: in the center {_SWORD} stands point-down in a triangular stone pedestal, under a pale shaft of light. Above it is a great old tree with a wise face on its trunk and pink blossoms. Below it {_PW}, torn and stained, kneels with one hand on the hilt. Two tiny wooden forest sprites with leaf masks stand beside her.',
+    'm13': f'Tall narrow scene at night: at the top a winged stone statue of a smiling goddess. In the middle {_PW} stands waist-deep in a pool with her hands clasped in prayer and her eyes closed. A full moon and a few fireflies. At the bottom {_HERO} stands guard with his back turned.',
+    'm03': f'Scene: on the left {_PB} crouches before a small dark stone dome with unlit orange spiral marks, pressing a stone tablet against a pedestal with a frustrated face. On the right {_HERO} arrives riding a brown horse.',
+    'm05': f'Scene: on the right {_PB} has turned around and leans forward, shouting angrily with one fist clenched. On the left, several steps away with a wide empty gap between them, {_HERO} stands still and expressionless. Three tall ancient stone columns behind them.',
+    'm02': f'Scene: {_BIRD} with a large bow on his back soars straight upward with his wings spread wide, riding a spiral of wind lines. Below, on a small wooden platform, {_HERO} looks up at him. Far in the sky is {_beast("a great bird with wide flat wings")}.',
+    'm04': f'Scene: {_ROCK} laughs with his mouth wide open and slaps a young hero on the back with one huge hand. The hero, {_HERO}, stumbles forward. A translucent orange-red dome covers them both and two falling boulders bounce off it. Below them is a line of red lava.',
+    'm07': f'Scene: on the left {_PB} has fallen on the sand and leans back in fear. In the middle {_HERO}, seen from behind, swings {_SWORD} in a white arc. On the right two masked assassins in red bodysuits, with white masks showing an upside-down eye symbol and holding curved sickles, are knocked backward. One palm tree.',
+    'm08': f'Scene: {_HERO} sits exhausted on the ground with {_SWORD} stuck in the earth beside him. {_PB} kneels next to him, bandaging his forearm, but looks up with a worried face toward a dark cloud. Three small defeated pig-faced monsters lie around them with dropped clubs.',
+    'm10': f'Scene: two small figures sit side by side in the lower center, facing the viewer. On the left {_HERO}. On the right {_FISH} wearing silver jewelry; both her hands glow pale blue as she holds his forearm to heal it. Behind them, filling the upper half, stands {_beast("an elephant with a long trunk")}. A few wavy lines of water at the bottom.',
+    'm06': f'Scene at night: {_DESERT} sits on a stone ledge with one arm raised, snapping her fingers, with a sly smile. {_PB} sleeps leaning against her. A bright yellow lightning bolt strikes down beside them. On the left {_HERO} jumps back, startled. A crescent moon and stars.',
+    'm09': f'Scene: {_PB} kneels in the grass and holds out a small green frog in both cupped hands with an excited smile. {_HERO} leans back, reluctant. In the foreground grows one large star-shaped flower with white petals and blue tips.',
+    'm11': f'Wide scene in heavy rain, with diagonal rain lines across the whole panel: in the center one large tree with a wide crown. Under it {_PB} sits on a stone hugging her knees. On the left {_HERO} practices swinging {_SWORD} in the rain.',
+    'm14': f'Scene: at the top a huge snowy mountain peak and a stone archway. {_PW} walks down a path with her head lowered. Below, four small figures wait in a row, all with light blue sashes: a round rock-man, a navy-blue bird-man, a small red fish-woman and a tall woman with a red ponytail.',
+    'm15': 'Scene: in the center a castle with tall spires. An enormous boar-shaped beast made of dark crimson and black smoke, with glowing yellow eyes and tusks, coils around the spires. The sky is red and black. At the bottom, six tiny dark figures on a hill look up at it.',
+    'm16': f'Scene at night in the rain: {_PW}, stained with mud, has collapsed on her knees and weeps with her hands covering her face. {_HERO} kneels in front of her with his hands on her shoulders. Behind them are dark tree trunks and a distant red glow of fire.',
+    'm17': f'Scene: in the center stands {_PW}, torn, her right arm thrust forward with the palm out. On the back of her raised hand glows a small golden emblem of three triangles arranged as one larger triangle, and straight golden rays spread from her hand across the panel. Behind her on the left {_HERO}, wounded, kneels leaning on {_SWORD}. On the right {_GUARD}, its eye red, is thrown backward by the light.',
+    'd_sword': f'Scene: {_HERO} reaches up with one hand toward a strange short sword floating above a stone pedestal. The sword has two parallel prongs like a tuning fork and a ring-shaped hilt, and glows pale blue-white with rays of light.',
+    'd_trial': f'Scene: on the left {_HERO} raises a sword and shield. On the right stands a tall thin monster made of dark smoke with a long red mane and a blue one-eyed mask, holding a very long glowing pale blue spear. They stand on a round glowing platform against a purple-black ground.',
+    'd_kass': 'Scene: a large parrot-like bird-man with blue feathers and yellow, red and white markings plays a small accordion with his eyes closed, standing on a rock. Musical notes float in the air. At his feet lie an unrolled scroll of music and a feather quill. A low orange sun behind him.',
+    'd_monk': f'Scene: on the right a tall, very thin monk with dark grey skin, wearing a wide cone-shaped hat with a cloth veil that bears an eye symbol, and strings of prayer beads, stands in a fighting stance holding a glowing blade. Two pale translucent copies of him stand behind. On the left {_HERO}, seen from behind, faces him with a sword. Pale blue lines on the floor.',
+    'd_cycle': f'Scene, side view: {_HERO} rides a motorcycle at speed, leaning forward. The motorcycle is an ancient stone machine whose front is shaped like a horse head with a single horn, with glowing orange and teal lines and two large wheels. A trail of dust behind it.',
+    'd_mipha': f'Scene: at the top of a waterfall stands {_FISH}, holding a silver trident and looking down kindly. In the falling water below her a tiny red fish-child swims upward with great effort, splashing. On the right {_PB} walks toward her across a small curved bridge.',
+    'd_daruk': f'Comical scene: {_ROCK} cowers on the ground, curled up with both arms over his head, inside a translucent orange-red dome. In front of him a small friendly dog barks and wags its tail. On the right {_PB} giggles with a hand over her mouth.',
+    'd_revali': f'Scene: {_BIRD} struggles in mid-air inside a whirling column of wind, off balance, with loose feathers scattering around him. Below on a small wooden platform {_PB} looks up at him. Round archery targets and a snowy peak in the background.',
+    'd_urbosa': f'Scene at night: {_DESERT} stands with one hand resting gently on the shoulder of {_PB}, who looks up at her. Two hanging lanterns. In the sky above them, drawn only as a pale outline, is the profile of a queen with a crown and long hair.',
+    'ganon': f'Very wide scene: in the center a gigantic boar-shaped beast made of dark smoke and flame, with glowing golden eyes, huge tusks, and orange and magenta fire along its back. Behind it the silhouette of a castle. On the right {_HERO} on a galloping horse draws a glowing golden bow. On the left {_PW} raises one hand, giving off golden light, with a golden emblem of three triangles behind her. The sky is red and black.',
+    'korok': 'Scene: three tiny forest sprites with light brown wooden bodies and green leaf masks for faces. One jumps out from under a lifted rock with both arms raised, one peeks from behind a tree, one hides among flowers. A golden seed floats above them with a few drifting leaves. No humans.',
+    'd_photo': f'Wide scene, a crowded group portrait facing the viewer, everyone squeezed together and tilted: at the back {_ROCK} grins and hugs everyone with both huge arms. In the middle {_PB} laughs. Beside her {_HERO} looks wide-eyed. Also squeezed in: a surprised small red fish-woman, an annoyed navy-blue bird-man with his beak open, and a smiling tall woman with a red ponytail.',
+    'stable': f'Scene: a large round tent with a giant wooden horse head on its roof, beside a wooden fence. {_HERO} leads a brown horse with a white mane toward the tent. A man waves from behind a counter. A cooking pot over a small fire and a dog.',
+}

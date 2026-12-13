@@ -48,9 +48,10 @@ MODELS = {
 
 
 def texts(mod, p, model, style, simple):
-    if model == 'ill' or p.get('plain'):
+    if model == 'ill':
         return prompt_of(mod, p, style, simple), neg_of(mod, p)
-    return f"{mod.NL_STYLE} {p.get('nl', p['en'])}", mod.NL_NEG
+    body = mod.NL[p['id']]
+    return (body if p.get('plain') else f"{mod.NL_STYLE} {body}"), mod.NL_NEG
 
 
 def build(mod, parts, seeds, steps, cfg, game, style='flat', simple=False, model='ill'):
@@ -92,12 +93,14 @@ def write_md(mod, game):
     lines = [f'# 《{game}》挂毯提示词', '',
              '由 `python art/gen_tapestry.py %s --md` 生成，改提示词请改 `art/tapestry/%s.py`。' % (game, game), '',
              '## 统一画风（每块前面都会接上）', '', '```', mod.STYLE + ', ' + mod.GAME, '```', '',
-             '## 统一负面词', '', '```', mod.NEG, '```', '']
+             '## 统一负面词', '', '```', mod.NEG, '```', '',
+             '## 整句版的统一画风（--model qwen / sdxl）', '', '```', mod.NL_STYLE, '```', '']
     for p in mod.PARTS:
         x, y, w, h = p['box']
         lines += [f"## `{p['id']}` {p['title']}", '',
                   f"- 位置：x {x}% · y {y}% · 宽 {w}% · 高 {h}%（成品上约 {round(w * 10.8)}×{round(h * 24.7)} 像素），出图 {p['size'][0]}×{p['size'][1]}",
-                  f"- 画面：{p['zh']}", '', '```', p['en'], '```', '']
+                  f"- 画面：{p['zh']}", '', '整句版（Qwen 等认句子的模型）：', '', '```', mod.NL[p['id']], '```', '',
+                  '标签版（oneObsession）：', '', '```', p['en'], '```', '']
         if p.get('neg'):
             lines += [f"额外负面词：`{p['neg']}`", '']
     dst = os.path.join(HERE, 'tapestry', f'{game}.md')
