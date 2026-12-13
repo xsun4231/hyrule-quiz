@@ -5,13 +5,13 @@
 ## 统一画风（每块前面都会接上）
 
 ```
-masterpiece, best quality, amazing quality, tapestry, embroidery, textile art, woven wool texture, visible thread stitches, faux traditional media, medieval tapestry, storybook illustration, flat color, bold simple shapes, thick dark brown outlines, limited palette, muted colors, earthy tones, ochre, olive green, rust red, faded teal, aged cloth, no gradient, small simplified figures, full body, wide shot, the legend of zelda: breath of the wild
+masterpiece, best quality, (flat color:1.3), (no shading:1.2), (thick outline:1.2), limited palette, woodblock print, stained glass, mosaic art, medieval tapestry, embroidery, textile art, storybook illustration, bold simple shapes, matte, muted colors, earthy tones, ochre, olive green, rust red, faded teal, sepia tint, aged cloth, small simplified figures, chibi, full body, wide shot, the legend of zelda: breath of the wild
 ```
 
 ## 统一负面词
 
 ```
-lowres, worst quality, low quality, bad anatomy, bad hands, extra digits, jpeg artifacts, signature, watermark, text, logo, speech bubble, realistic, 3d, photo, glossy, shiny skin, lens flare, bloom, depth of field, blurry, gradient background, picture frame, border, multiple views, comic panels, close-up, portrait, cropped, nsfw
+lowres, worst quality, low quality, bad anatomy, bad hands, extra digits, jpeg artifacts, signature, watermark, text, logo, speech bubble, realistic, 3d, photo, glossy, shiny skin, lens flare, bloom, depth of field, blurry, gradient background, picture frame, border, shiny, reflection, wet, painterly, oil painting, volumetric lighting, cinematic lighting, shading, shadow, highlights, glowing, saturated colors, vivid colors, multiple views, comic panels, close-up, portrait, cropped, nsfw
 ```
 
 ## `b_cloth` 底布

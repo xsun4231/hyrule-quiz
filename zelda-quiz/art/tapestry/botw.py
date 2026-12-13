@@ -10,15 +10,16 @@ id 和 issue #26 的元素表一一对应；b_ 开头的是底图上一直可见
 """
 
 # 统一画风：对照《时之笛》挂毯——织物质感、平涂色块、深色勾线、暖旧的土色调、人物小而简化
-STYLE = ('masterpiece, best quality, amazing quality, tapestry, embroidery, textile art, woven wool texture, '
-         'visible thread stitches, faux traditional media, medieval tapestry, storybook illustration, '
-         'flat color, bold simple shapes, thick dark brown outlines, limited palette, muted colors, '
-         'earthy tones, ochre, olive green, rust red, faded teal, aged cloth, no gradient, '
-         'small simplified figures, full body, wide shot')
+STYLE = ('masterpiece, best quality, (flat color:1.3), (no shading:1.2), (thick outline:1.2), limited palette, '
+         'woodblock print, stained glass, mosaic art, medieval tapestry, embroidery, textile art, '
+         'storybook illustration, bold simple shapes, matte, muted colors, earthy tones, ochre, olive green, '
+         'rust red, faded teal, sepia tint, aged cloth, small simplified figures, chibi, full body, wide shot')
 GAME = 'the legend of zelda: breath of the wild'
 NEG = ('lowres, worst quality, low quality, bad anatomy, bad hands, extra digits, jpeg artifacts, '
        'signature, watermark, text, logo, speech bubble, realistic, 3d, photo, glossy, shiny skin, '
        'lens flare, bloom, depth of field, blurry, gradient background, picture frame, border, '
+       'shiny, reflection, wet, painterly, oil painting, volumetric lighting, cinematic lighting, shading, '
+       'shadow, highlights, glowing, saturated colors, vivid colors, '
        'multiple views, comic panels, close-up, portrait, cropped, nsfw')
 
 # 反复出现的角色，写成固定的一段，保证每块里长得一样
