@@ -44,6 +44,11 @@ MODELS = {
     'qwen': dict(unet='qwen_image_2.1_int8_convrot.safetensors', clip='qwen3vl_8b_int8_convrot.safetensors',
                  vae='qwen_image_2.1_vae_bf16.safetensors', shift=3.1, steps=20, cfg=2.5,
                  sampler='euler', scheduler='simple'),
+    'zimage': dict(unet='z_image_bf16.safetensors', clip='qwen_3_4b.safetensors', clip_type='lumina2',
+                   vae='ae.safetensors', shift=3.0, steps=30, cfg=4.0, sampler='euler', scheduler='simple'),
+    'klein': dict(unet='flux-2-klein-4b.safetensors', clip='qwen_3_4b.safetensors', clip_type='flux2',
+                  vae='flux2-vae.safetensors', latent='EmptyFlux2LatentImage', steps=4, cfg=1.0,
+                  sampler='euler', scheduler='simple'),
 }
 
 
@@ -61,12 +66,15 @@ def build(mod, parts, seeds, steps, cfg, game, style='flat', simple=False, model
     tag = '' if (style == 'flat' and not simple) else f"-{style}{'-s' if simple else ''}"
     if model != 'ill':
         tag = f'-{model}'
-    if model == 'qwen':
+    if 'unet' in m:
         g = {'unet': {'class_type': 'UNETLoader', 'inputs': {'unet_name': m['unet'], 'weight_dtype': 'default'}},
-             'clip': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': m['clip'], 'type': 'qwen_image', 'device': 'default'}},
-             'vae': {'class_type': 'VAELoader', 'inputs': {'vae_name': m['vae']}},
-             'ms': {'class_type': 'ModelSamplingAuraFlow', 'inputs': {'model': ['unet', 0], 'shift': m['shift']}}}
-        model_ref, clip_ref, vae_ref, latent_cls = ['ms', 0], ['clip', 0], ['vae', 0], 'EmptySD3LatentImage'
+             'clip': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': m['clip'], 'type': m.get('clip_type', 'qwen_image'), 'device': 'default'}},
+             'vae': {'class_type': 'VAELoader', 'inputs': {'vae_name': m['vae']}}}
+        model_ref = ['unet', 0]
+        if m.get('shift'):
+            g['ms'] = {'class_type': 'ModelSamplingAuraFlow', 'inputs': {'model': ['unet', 0], 'shift': m['shift']}}
+            model_ref = ['ms', 0]
+        clip_ref, vae_ref, latent_cls = ['clip', 0], ['vae', 0], m.get('latent', 'EmptySD3LatentImage')
     else:
         g = {'ckpt': {'class_type': 'CheckpointLoaderSimple', 'inputs': {'ckpt_name': m.get('ckpt', CKPT)}}}
         model_ref, clip_ref, vae_ref, latent_cls = ['ckpt', 0], ['ckpt', 1], ['ckpt', 2], 'EmptyLatentImage'
@@ -119,7 +127,7 @@ def main():
     ap.add_argument('--seeds', nargs='+', type=int, default=[11, 22, 33])
     ap.add_argument('--steps', type=int, default=0, help='不填就用所选模型的默认值')
     ap.add_argument('--cfg', type=float, default=0)
-    ap.add_argument('--model', default='ill', choices=list(MODELS), help='ill=oneObsession，sdxl=SDXL 原版，qwen=Qwen Image')
+    ap.add_argument('--model', default='ill', choices=list(MODELS), help='ill=oneObsession，sdxl=SDXL 原版，qwen=Qwen Image 2.1，zimage=Z-Image，klein=FLUX.2 Klein 4B')
     ap.add_argument('--style', default='flat', help='botw.py 里 STYLES 的名字')
     ap.add_argument('--simple', action='store_true', help='用简化版画面（部分块有 simple 字段）')
     a = ap.parse_args()
