@@ -11,7 +11,7 @@ id 和 issue #26 的元素表一一对应；b_ 开头的是底图上一直可见
 
 # 统一画风：对照《时之笛》挂毯——织物质感、平涂色块、深色勾线、暖旧的土色调、人物小而简化
 STYLE = ('masterpiece, best quality, (flat color:1.3), (no shading:1.2), (thick outline:1.2), limited palette, '
-         'woodblock print, stained glass, mosaic art, medieval tapestry, embroidery, textile art, '
+         'flat illustration, paper cutout, medieval tapestry, embroidery, textile art, '
          'storybook illustration, bold simple shapes, matte, muted colors, earthy tones, ochre, olive green, '
          'rust red, faded teal, sepia tint, aged cloth, small simplified figures, chibi, full body, wide shot')
 GAME = 'the legend of zelda: breath of the wild'
@@ -42,13 +42,12 @@ GUARD = ('guardian \\(breath of the wild\\), ancient pot-shaped machine, six lon
          'single glowing eye, carved swirl patterns')
 
 # 四神兽：不写清楚就会被画成真的动物，所以固定写成“石头机械”
-BEAST = ('colossal ancient stone machine, sandstone-brown stone plating, carved spiral and swirl patterns, '
-         'glowing light blue line patterns, mechanical joints, no fur, no skin, no eyes')
-RUTA = f'divine beast vah ruta, {BEAST}, shaped like an elephant with a long segmented mechanical trunk'
-RUDANIA = f'divine beast vah rudania, {BEAST}, shaped like a four-legged salamander lizard'
-MEDOH = f'divine beast vah medoh, {BEAST}, shaped like a bird with wide flat wings'
-NABORIS = f'divine beast vah naboris, {BEAST}, shaped like a four-legged camel with two humps'
-NEG_BEAST = 'real animal, living animal, animal skin, fur, wrinkles, scars'
+BEAST = 'ancient stone machine, sandstone-brown stone plating, carved swirl patterns, glowing light blue lines, mechanical joints'
+RUTA = f'(divine beast vah ruta:1.2), (colossal elephant-shaped stone machine:1.3), {BEAST}, long segmented mechanical trunk'
+RUDANIA = f'(divine beast vah rudania:1.2), (colossal lizard-shaped stone machine:1.3), {BEAST}, four legs, long tail'
+MEDOH = f'(divine beast vah medoh:1.2), (colossal bird-shaped stone machine:1.3), {BEAST}, wide flat wings'
+NABORIS = f'(divine beast vah naboris:1.2), (colossal camel-shaped stone machine:1.3), {BEAST}, four long legs, two humps'
+NEG_BEAST = 'real animal, living animal, animal skin, fur, wrinkles, scars, animal eyes, indoors, church, window'
 
 PARTS = [
     # ---------- 底图上一直可见的部分 ----------
@@ -174,7 +173,7 @@ PARTS = [
             'bokoblins, moblins, dropped clubs and spears, open field, dusk, orange and grey sky'),
     dict(id='m10', title='回忆「英杰米法」', box=(5.5, 44.5, 24.5, 7.5), size=(1216, 832),
          zh='傍晚，米法和林克并排坐在象形神兽瓦·露塔的鼻子上。米法双手发出淡蓝色的光，按在林克的小臂上为他疗伤，神情温柔；林克侧头看着她。远处是水库和瀑布。',
-         en=f'{MIPHA}, sitting side by side with link on a stone ledge on top of {RUTA}, the trunk curving up behind them, her hands glowing light blue, '
+         en=f'outdoors, background: {RUTA}, towering behind the two figures, standing in a lake; foreground: {MIPHA}, sitting side by side with link on a stone ledge, her hands glowing light blue, '
             'healing his forearm, gentle smile, looking down; link sitting, blue tunic, looking at her; reservoir lake, waterfalls, '
             'curved zora architecture, evening, soft purple and teal',
          neg=NEG_BEAST),
