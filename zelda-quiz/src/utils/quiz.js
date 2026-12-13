@@ -66,6 +66,8 @@ export function buildDailyQuiz(mode = 'mix', date = todayKey()) {
         answer: order.indexOf(q.answer),
         // 打乱后每个选项的“风味”：'' | 'evil' | 'silly'
         vibes: order.map((i) => (q.vibe && q.vibe[i]) || ''),
+        // 每个位置对应题库里的原选项下标，切换语言时靠它把译文排成同样的顺序
+        order,
       }
     })
 }
