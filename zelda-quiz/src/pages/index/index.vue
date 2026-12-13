@@ -39,7 +39,11 @@
           <text>记录 ›</text>
         </view>
       </view>
-      <image class="fairy-fly" :src="BRAND.guideIcon" />
+      <!-- 漂浮的向导：点一下会弹跳、冒出一句话并叫一声 -->
+      <view class="fairy-fly" @tap="callGuide">
+        <image :key="callKey" class="fairy-img" :class="{ calling }" :src="BRAND.guideIcon" />
+        <view v-if="calling" :key="'b' + callKey" class="fairy-bubble"><text>{{ BRAND.guideCall }}</text></view>
+      </view>
       <image class="leaf l1" src="/static/icons/leaf.svg" />
       <image class="leaf l2" src="/static/icons/leaf.svg" />
       <text class="eyebrow">{{ today }} · 每日 10 问</text>
@@ -76,6 +80,7 @@ import { BRAND } from '../../brand/index.js'
 // #ifdef H5-DOUYIN
 import { onReady, onShow, onHide, onUnload } from '@dcloudio/uni-app'
 import { startScene } from '../../brand/scene.js'
+import { playChime, stopClip } from '../../utils/sfx.js'
 // #endif
 // #ifndef H5-DOUYIN
 import { onShow, onHide, onUnload } from '@dcloudio/uni-app'
@@ -85,6 +90,8 @@ import { wallet, formatMs, refreshWallet } from '../../utils/wallet.js'
 // #ifndef H5-DOUYIN
 import { COVERS } from '../../data/assets.js'
 import { gameLabel } from '../../data/games.js'
+import { FAIRY_CALL } from '../../data/fairy-call.js'
+import { playClip, stopClip } from '../../utils/sfx.js'
 // #endif
 
 const today = ref(todayKey())
@@ -160,6 +167,32 @@ onHide(pause)
 onUnload(pause)
 // #endif
 
+// ---- 点击向导（妖精 / 小灯笼）：弹跳 + 气泡 + 音效 ----
+const CALL_MS = 1700 // 气泡停留时间，和样式里 bubble 动画时长一致
+const calling = ref(false)
+const callKey = ref(0) // 连点时换 key，让弹跳和气泡动画从头再来
+let callTimer = null
+function callGuide() {
+  callKey.value++
+  calling.value = true
+  clearTimeout(callTimer)
+  callTimer = setTimeout(() => { calling.value = false }, CALL_MS)
+  // 音效放不出来（静音、容器不支持）也不影响动画和文字
+  // #ifdef H5-DOUYIN
+  playChime()
+  // #endif
+  // #ifndef H5-DOUYIN
+  playClip('fairy-call', FAIRY_CALL)
+  // #endif
+}
+function stopGuide() {
+  clearTimeout(callTimer)
+  calling.value = false
+  stopClip()
+}
+onHide(stopGuide)
+onUnload(stopGuide)
+
 function go(url) {
   if (leaving) return
   leaving = true
@@ -207,7 +240,15 @@ function start() {
 .rank-link + .rank-link { margin-left: 12rpx; }
 .rank-link { display: flex; align-items: center; padding: 8rpx 20rpx 8rpx 12rpx; border-radius: 30rpx; background: rgba(16, 38, 31, 0.75); border: 2rpx solid rgba(217, 180, 90, 0.7); font-size: 24rpx; color: #f2d27a; }
 .rank-link-icon { width: 30rpx; height: 30rpx; margin-right: 6rpx; }
-.fairy-fly { position: absolute; right: 0; top: -30rpx; width: 96rpx; height: 96rpx; animation: fly 3.2s ease-in-out infinite; }
+.fairy-fly { position: absolute; z-index: 2; right: 0; top: -30rpx; width: 96rpx; height: 96rpx; animation: fly 3.2s ease-in-out infinite; }
+.fairy-img { display: block; width: 96rpx; height: 96rpx; }
+.fairy-img.calling { animation: fairy-call 0.7s ease-out; }
+@keyframes fairy-call { 0% { transform: scale(1); } 18% { transform: scale(1.45) rotate(-14deg); } 36% { transform: scale(0.9) rotate(10deg); } 54% { transform: scale(1.25) rotate(-8deg); } 72% { transform: scale(0.97) rotate(4deg); } 100% { transform: scale(1); } }
+/* 气泡在向导左侧，尾巴朝右；跟着向导一起飘 */
+.fairy-bubble { position: absolute; right: 100rpx; top: 18rpx; padding: 10rpx 22rpx; border-radius: 26rpx; background: #f4fbff; color: #17406b; font-size: 28rpx; font-weight: 700; line-height: 1.4; white-space: nowrap; box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.45); transform-origin: right center; animation: bubble 1.7s ease-out forwards; pointer-events: none; }
+.fairy-bubble text { white-space: nowrap; }
+.fairy-bubble::after { content: ''; position: absolute; right: -14rpx; top: 50%; margin-top: -10rpx; border-style: solid; border-width: 10rpx 0 10rpx 16rpx; border-color: transparent transparent transparent #f4fbff; }
+@keyframes bubble { 0% { opacity: 0; transform: scale(0.3); } 10% { opacity: 1; transform: scale(1.12); } 18% { transform: scale(1); } 82% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.9) translateY(-10rpx); } }
 @keyframes fly { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 25% { transform: translate(-30rpx, 16rpx) rotate(4deg); } 50% { transform: translate(-8rpx, 36rpx) rotate(-2deg); } 75% { transform: translate(14rpx, 12rpx) rotate(6deg); } }
 .leaf { position: absolute; width: 44rpx; height: 44rpx; opacity: 0.85; animation: sway 2.6s ease-in-out infinite; }
 .l1 { left: 10rpx; top: 150rpx; }
