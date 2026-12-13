@@ -16,7 +16,13 @@
       />
     </view>
     <view class="topline">
-      <text class="count">第 {{ idx + 1 }} / {{ list.length }} 题<text v-if="ready && !counting" class="practice"> · 练习（今日{{ BRAND.coin }}已领）</text></text>
+      <text class="count">{{ ui('count')(idx + 1, list.length) }}<text v-if="ready && !counting" class="practice">{{ ui('practice').replace('{coin}', BRAND.coin) }}</text></text>
+      <!-- #ifndef H5-DOUYIN -->
+      <!-- 语言切换：题干、选项、解析换成日文 / 英文（用的是日版、美版里的官方名称） -->
+      <view class="langs" @tap.stop>
+        <text v-for="l in LANGS" :key="l.id" class="lang" :class="{ on: lang === l.id }" @tap.stop="setLang(l.id)">{{ l.label }}</text>
+      </view>
+      <!-- #endif -->
       <!-- 钱包余额；只有每天第一次答题答对才 +1 -->
       <view class="rupees">
         <image class="rupee" :src="BRAND.coinIcon" />
@@ -47,11 +53,11 @@
         <image class="fairy" :src="BRAND.guideIcon" />
         <text class="fb-title" :class="picked === cur.answer ? 'ok' : 'ng'">{{ reaction }}</text>
       </view>
-      <button class="btn next" @tap.stop="next">{{ isLast ? '查看成绩单' : '下一题' }}</button>
-      <text class="tap-hint">点击空白处也可以继续</text>
+      <button class="btn next" @tap.stop="next">{{ isLast ? ui('result') : ui('next') }}</button>
+      <text class="tap-hint">{{ ui('tapHint') }}</text>
     </view>
   </view>
-  <view v-else class="wrap empty"><text>今天这个题组还没有题目</text></view>
+  <view v-else class="wrap empty"><text>{{ ui('empty') }}</text></view>
 </template>
 
 <script setup>
@@ -65,8 +71,9 @@ import { wallet, canEarn, beginDailyRun, addRupee, recordFinish, syncWallet } fr
 import { speedOf, submitSpeed } from '../../utils/leaderboard.js'
 import { recordAnswer, recordFinish as recordHistoryFinish } from '../../utils/history.js'
 import { personaOf } from '../../utils/persona.js'
-import { gameOf, gameLabel, SERIES } from '../../data/games.js'
+import { gameOf } from '../../data/games.js'
 import { castFor } from '../../data/cast.js'
+import { LANGS, lang, setLang, loadLang, localize, gameName, ui } from '../../utils/lang.js'
 // #ifdef H5
 import { vibrateLight } from '../../utils/xhs.js'
 // #endif
@@ -82,7 +89,8 @@ const ready = ref(false) // 本地存档读完之后才知道这一轮算不算�
 const counting = ref(false) // 这一轮是不是今天的第一次答题
 const runDate = todayKey() // 跨零点答题时仍按开始那天记账
 let earned = 0
-const reaction = ref('')
+// 答完后的那句反应：记下是哪一类的第几句，切换语言时同一句话跟着换
+const react = ref(null) // { kind: 'ok' | 'ng' | 'evil' | 'silly', n: 随机数 }
 const bgSrc = ref('')
 let startAt = 0
 let qStartAt = 0
@@ -92,16 +100,28 @@ let leaving = false
 const BLANK_TAP_DELAY = 400
 
 const { okLines: OK_LINES, ngLines: NG_LINES, evilLines: EVIL_LINES, sillyLines: SILLY_LINES } = BRAND
-const pickLine = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
-const cur = computed(() => list.value[idx.value])
+// 当前题目，按所选语言显示（选项顺序、正确答案位置不随语言变化）
+const cur = computed(() => localize(list.value[idx.value], lang.value))
+const reaction = computed(() => {
+  if (!react.value) return ''
+  const { kind, n } = react.value
+  let lines
+  if (lang.value === 'zh') {
+    lines = { ok: OK_LINES, ng: NG_LINES, evil: EVIL_LINES, silly: SILLY_LINES }[kind]
+    // 练习轮不发卢比，不说“获得 1 卢比”
+    if (kind === 'ok' && !counting.value) lines = OK_LINES.filter((l) => l.indexOf(BRAND.coin) < 0)
+  } else {
+    lines = ui(kind === 'ok' && !counting.value ? 'okPlain' : kind)
+  }
+  return lines[Math.floor(n * lines.length)]
+})
 // 题目上方标出作品；答完后正确选项上站一个该作品的角色
 const gameTag = computed(() => {
   const g = cur.value && gameOf(cur.value.game)
   if (!g) return null
-  const series = g.id === SERIES
   return {
-    name: series ? '系列常识' : gameLabel(g.id),
+    name: gameName(g.id, lang.value),
     color: g.color,
     cast: castFor(g.id, cur.value.id),
   }
@@ -117,6 +137,7 @@ onLoad((opts) => {
     counting.value = canEarn(runDate)
     ready.value = true
     bgSrc.value = quizBgSrc()
+    loadLang()
   })
 })
 
@@ -137,8 +158,7 @@ function choose(i) {
   if (counting.value && answers.length === 1 && !beginDailyRun(runDate)) counting.value = false
   // 答题记录：只记当天第一次答题，每答一题存一次（中途退出也留得住）
   if (counting.value) recordAnswer(runDate, list.value.length, cur.value, i)
-  const okLines = counting.value ? OK_LINES : OK_LINES.filter((l) => l.indexOf(BRAND.coin) < 0)
-  reaction.value = pickLine(ok ? okLines : vibe === 'evil' ? EVIL_LINES : vibe === 'silly' ? SILLY_LINES : NG_LINES)
+  react.value = { kind: ok ? 'ok' : vibe === 'evil' ? 'evil' : vibe === 'silly' ? 'silly' : 'ng', n: Math.random() }
   if (ok && counting.value) {
     addRupee(runDate)
     earned++
@@ -224,6 +244,9 @@ function optClass(i) {
 .topline { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; }
 .count { font-size: 24rpx; color: #d9b45a; }
 .practice { opacity: 0.6; }
+.langs { display: flex; margin-left: auto; margin-right: 16rpx; border-radius: 30rpx; background: #183a2f; overflow: hidden; flex-shrink: 0; }
+.lang { min-width: 56rpx; padding: 8rpx 12rpx; text-align: center; font-size: 22rpx; color: #d9b45a; opacity: 0.55; }
+.lang.on { background: #d9b45a; color: #10261f; opacity: 1; font-weight: 700; }
 .rupees { position: relative; display: flex; align-items: center; padding: 6rpx 20rpx 6rpx 12rpx; border-radius: 30rpx; background: #183a2f; font-size: 26rpx; font-weight: 700; }
 .rupee { width: 34rpx; height: 34rpx; margin-right: 8rpx; }
 .gain { position: absolute; right: -10rpx; top: -30rpx; color: #7fe39a; font-size: 26rpx; animation: gain 0.7s ease-out forwards; }
