@@ -45,7 +45,11 @@
     </view>
 
     <!-- 题目里常说“本作”，所以答题前就标出作品 -->
-    <view v-if="gameTag" class="q-game" :style="{ color: gameTag.color }"><text>{{ gameTag.name }}</text></view>
+    <!-- 做成一枚标签：作品代表色只用在圆点和描边上，文字用浅色，暗色的代表色也看得清 -->
+    <view v-if="gameTag" class="q-game" :style="{ borderColor: gameTag.color }">
+      <view class="q-game-dot" :style="{ background: gameTag.color }" />
+      <text class="q-game-name">{{ gameTag.name }}</text>
+    </view>
     <text class="question">{{ cur.q }}</text>
 
     <view class="options">
@@ -305,8 +309,10 @@ function optClass(i) {
 .rupee { width: 34rpx; height: 34rpx; margin-right: 8rpx; }
 .gain { position: absolute; right: -10rpx; top: -30rpx; color: #7fe39a; font-size: 26rpx; animation: gain 0.7s ease-out forwards; }
 @keyframes gain { from { transform: translateY(10rpx); opacity: 1; } to { transform: translateY(-24rpx); opacity: 0; } }
-.q-game { margin-top: 32rpx; font-size: 24rpx; font-weight: 700; letter-spacing: 2rpx; }
-.q-game + .question { margin-top: 8rpx; }
+.q-game { display: inline-flex; align-items: center; max-width: 100%; box-sizing: border-box; margin-top: 32rpx; padding: 10rpx 26rpx 10rpx 20rpx; border-radius: 36rpx; background: rgba(24, 58, 47, 0.92); border: 3rpx solid #2f5a4a; }
+.q-game-dot { width: 18rpx; height: 18rpx; border-radius: 50%; margin-right: 14rpx; flex-shrink: 0; }
+.q-game-name { font-size: 30rpx; font-weight: 700; line-height: 1.35; letter-spacing: 2rpx; color: #f3ead2; }
+.q-game + .question { margin-top: 20rpx; }
 .question { display: block; font-size: 40rpx; font-weight: 600; line-height: 1.5; margin: 32rpx 0 48rpx; }
 .options { display: flex; flex-direction: column; }
 .opt { position: relative; margin-bottom: 24rpx; display: flex; align-items: center; padding: 28rpx 32rpx; border-radius: 36rpx; background: #183a2f; border: 3rpx solid #24493c; box-shadow: 0 6rpx 0 #0b1c16; transition: transform 0.1s; }
