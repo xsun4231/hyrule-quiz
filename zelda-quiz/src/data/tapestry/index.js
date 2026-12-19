@@ -6,6 +6,7 @@
 // 还没登记的作品在知识库里显示为「挂毯制作中」。开发进度见 GitHub 上标了「知识库」的 Issue。
 
 import { ITEMS as OOT } from './oot.js'
+import { ITEMS as WW } from './ww.js'
 
 // name：'<作品id>'（全部点亮的完整图）或 '<作品id>_base'（一开始的空白底图）
 export function tapestrySrc(name) {
@@ -20,6 +21,7 @@ export function tapestrySrc(name) {
 // w / h：图片原始像素，页面按这个比例排版
 export const TAPESTRIES = {
   oot: { w: 1080, h: 2470, items: OOT },
+  ww: { w: 573, h: 1394, items: WW },
 }
 
 export function tapestryOf(gameId) {
