@@ -14,6 +14,8 @@
 		// #ifndef H5-DOUYIN
 		, { "path": "pages/rank/rank", "style": { "navigationBarTitleText": "卢比排行榜", "enablePullDownRefresh": true } }
 		, { "path": "pages/shop/shop", "style": { "navigationBarTitleText": "卢比兑换所" } }
+		, { "path": "pages/kb/kb", "style": { "navigationBarTitleText": "海拉鲁知识库" } }
+		, { "path": "pages/kb/tapestry", "style": { "navigationBarTitleText": "知识库挂毯" } }
 		// #endif
 	],
 	"globalStyle": {

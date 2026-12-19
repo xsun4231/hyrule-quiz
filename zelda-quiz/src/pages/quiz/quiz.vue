@@ -20,7 +20,7 @@
       />
     </view>
     <view class="topline">
-      <text class="count">{{ ui('count')(idx + 1, list.length) }}<text v-if="ready && !counting" class="practice">{{ ui('practice').replace('{coin}', BRAND.coin) }}</text></text>
+      <text class="count">{{ ui('count')(idx + 1, list.length) }}<text v-if="ready && !counting" class="practice">{{ practiceNote }}</text></text>
       <!-- #ifndef H5-DOUYIN -->
       <!-- 语言切换：题干、选项、解析换成日文 / 英文（用的是日版、美版里的官方名称）。
            一个按钮显示当前语言：点一下换下一种，长按弹出菜单直接选 -->
@@ -70,6 +70,14 @@
         <image class="fairy" :src="BRAND.guideIcon" />
         <text class="fb-title" :class="picked === cur.answer ? 'ok' : 'ng'">{{ reaction }}</text>
       </view>
+      <!-- #ifndef H5-DOUYIN -->
+      <!-- 知识库：这一题点亮了挂毯上的新图块 -->
+      <view v-if="lit" class="lit" @tap.stop="openLit">
+        <image class="lit-icon" src="/static/icons/sparkle.svg" />
+        <text class="lit-text">点亮了{{ litGame }}挂毯：{{ lit.item.title }}</text>
+        <text class="lit-go">查看 ›</text>
+      </view>
+      <!-- #endif -->
       <button class="btn next" @tap.stop="next">{{ isLast ? ui('result') : ui('next') }}</button>
       <text class="tap-hint">{{ ui('tapHint') }}</text>
     </view>
@@ -81,7 +89,8 @@
 import { ref, computed } from 'vue'
 import { BRAND } from '../../brand/index.js'
 import { onLoad, onUnload } from '@dcloudio/uni-app'
-import { buildDailyQuiz, saveResult, todayKey } from '../../utils/quiz.js'
+import { buildDailyQuiz, saveResult, todayKey, isGameMode } from '../../utils/quiz.js'
+import { markKnown } from '../../utils/known.js'
 import { storeReady } from '../../utils/store.js'
 import { quizBgSrc } from '../../utils/quizbg.js'
 import { wallet, canEarn, beginDailyRun, addRupee, recordFinish, syncWallet } from '../../utils/wallet.js'
@@ -106,6 +115,7 @@ const ready = ref(false) // 本地存档读完之后才知道这一轮算不算�
 const counting = ref(false) // 这一轮是不是今天的第一次答题
 const runDate = todayKey() // 跨零点答题时仍按开始那天记账
 let earned = 0
+const lit = ref(null) // 这一题新点亮的挂毯图块 { game, item }
 // 语言按钮：点按换下一种，长按出菜单。长按自己计时（各容器的 longpress 事件不一定可靠）；
 // 长按松手时还会补发一次点击，用时间挡掉
 const langMenu = ref(false)
@@ -182,11 +192,14 @@ const isLast = computed(() => idx.value === list.value.length - 1)
 
 onLoad((opts) => {
   mode.value = opts.mode || 'mix'
-  list.value = buildDailyQuiz(mode.value)
   startAt = Date.now()
   qStartAt = startAt
+  // 挑战本作要先读完答对记录才知道哪些题没答对过，所以等存档读完再出题
+  if (!isGameMode(mode.value)) list.value = buildDailyQuiz(mode.value)
   storeReady().then(() => {
-    counting.value = canEarn(runDate)
+    if (isGameMode(mode.value)) list.value = buildDailyQuiz(mode.value)
+    // 挑战本作是练习，不算卢比
+    counting.value = canEarn(runDate) && !isGameMode(mode.value)
     ready.value = true
     bgSrc.value = quizBgSrc()
     loadLang()
@@ -211,6 +224,8 @@ function choose(i) {
   if (counting.value && answers.length === 1 && !beginDailyRun(runDate)) counting.value = false
   // 答题记录：只记当天第一次答题，每答一题存一次（中途退出也留得住）
   if (counting.value) recordAnswer(runDate, list.value.length, cur.value, i)
+  // 知识库：答对就记下来，点亮了挂毯上的新图块时在反馈里提示
+  lit.value = ok && ready.value ? markKnown(cur.value.id)[0] || null : null
   react.value = { kind: ok ? 'ok' : vibe === 'evil' ? 'evil' : vibe === 'silly' ? 'silly' : 'ng', n: Math.random() }
   if (ok && counting.value) {
     addRupee(runDate)
@@ -224,6 +239,16 @@ function choose(i) {
   // #ifndef H5
   uni.vibrateShort && uni.vibrateShort({ fail() {} })
   // #endif
+}
+
+const practiceNote = computed(() => {
+  const g = isGameMode(mode.value) && gameOf(mode.value.slice(5))
+  return g ? ` · 练习 · 挑战${gameName(g.id)}` : ui('practice').replace('{coin}', BRAND.coin)
+})
+const litGame = computed(() => (lit.value ? gameName(lit.value.game, 'zh') : ''))
+function openLit() {
+  if (!lit.value) return
+  uni.navigateTo({ url: `/pages/kb/tapestry?game=${lit.value.game}&focus=${lit.value.item.id}` })
 }
 
 function tapBlank() {
@@ -340,4 +365,8 @@ function optClass(i) {
 .opt-explain { display: block; margin: -8rpx 8rpx 28rpx; padding-left: 24rpx; border-left: 4rpx solid #6fcf8f; font-size: 26rpx; opacity: 0.8; line-height: 1.6; animation: rise 0.3s ease-out; }
 .next { margin-top: 40rpx; width: 100%; }
 .tap-hint { margin-top: 16rpx; text-align: center; font-size: 22rpx; opacity: 0.45; }
+.lit { display: flex; align-items: center; margin-top: 20rpx; padding: 16rpx 22rpx; border-radius: 20rpx; background: rgba(217, 180, 90, 0.16); border: 2rpx solid #d9b45a; }
+.lit-icon { width: 32rpx; height: 32rpx; flex-shrink: 0; margin-right: 10rpx; }
+.lit-text { flex: 1; min-width: 0; font-size: 24rpx; color: #f2d27a; }
+.lit-go { margin-left: 12rpx; font-size: 24rpx; color: #d9b45a; }
 </style>
