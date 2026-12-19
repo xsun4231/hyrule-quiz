@@ -29,7 +29,7 @@ export const CHARACTERS = {
 // @admin-data CARD_THEMES —— 由数据管理子系统（npm run admin）读写，手改请保持一项一行
 export const CARD_THEMES = {
   parchment: { game: 'series', note: '冒险手札：通用的羊皮纸冒险日志' },
-  sheikah: { game: 'botw', also: ['totk'], note: '希卡之石：希卡石板 / 希卡科技的蓝色光纹' },
+  sheikah: { game: 'botw', also: ['totk'], note: '希卡之石 / 希卡科技的蓝色光纹' },
   forest: { game: 'oot', note: '森之金：迷失森林与森林神殿的绿金配色' },
 }
 // @admin-data-end CARD_THEMES
@@ -66,11 +66,10 @@ export const QUESTION_SETS = {
 // 每次打开小程序都会把这里的全部封面打乱顺序轮播（见 pages/index/index.vue），这里的顺序不影响播放。
 // 新增图片时在这里登记，`npm run catalog` 会检查文件和登记是否一致。
 // label 可选：轮播时显示的说明文字，不写就用作品名。
+// 已下架的封面（key 不要再用，2026-12-13 下架）：links（历代林克拼贴，Nintendo Today 的兑换图）、
+// botw（林克站在岩石上远眺海拉鲁）、oot_tree（少年林克仰望德库树）、totk（林克在空岛边缘）。
+// 下架的封面兑换所不再显示，玩家当初花的卢比会自动退回（见 utils/wallet.js 的 refresh）。
 export const COVERS = {
-  botw: { game: 'botw', note: '林克站在岩石上远眺海拉鲁' },
-  oot_tree: { game: 'oot', note: '少年林克仰望德库树' },
-  links: { game: 'series', label: '历代林克', note: '历代林克拼贴' },
-  totk: { game: 'totk', note: '林克在空岛边缘' },
   oot: { game: 'oot', note: '少年林克与纳维走在森林小径' },
   ss: { game: 'ss', note: '林克骑着洛夫特飞鸟' },
   // 以下 20 张取自任天堂日本官网「塞尔达传说 历代作品」图库，每部作品一张
@@ -88,7 +87,7 @@ export const COVERS = {
   tp: { game: 'tp', note: '被黄昏侵蚀的林克' },
   ph: { game: 'ph', note: '林克与船长乘船出海' },
   st: { game: 'st', note: '林克驾驶灵魂列车，塞尔达坐在车顶' },
-  ss_poster: { game: 'ss', note: '林克高举天空之剑，身旁是法伊与吉拉希姆' },
+  ss_poster: { game: 'ss', note: '林克高举天空之剑，身旁是法伊与基拉希姆' },
   albw: { game: 'albw', note: '森林光柱中的大师之剑与壁画林克' },
   tfh: { game: 'tfh', note: '三位林克在图腾雕像前' },
   botw_poster: { game: 'botw', note: '林克在山崖上眺望朝阳' },

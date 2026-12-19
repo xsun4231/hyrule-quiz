@@ -9,6 +9,7 @@ export const BRAND = {
   coin: '卢比',
   coinIcon: '/static/icons/rupee.svg',
   guideIcon: '/static/icons/fairy.svg',
+  guideCall: 'Hey! Listen!', // 点击妖精时的气泡文字
   sub: '答完生成今日成绩单',
   disclaimer: '粉丝自制知识问答，与任天堂官方无关',
   cardDisclaimer: '粉丝自制问答 · 与任天堂官方无关',

@@ -39,10 +39,10 @@ export const ITEMS = [
   { id: 'p_shield', title: '', fact: '', x: 16.2, y: 60.53, w: 14.81, h: 6.07, unlock: [] },
   { id: 'p_rs1', title: '', fact: '', x: 70.83, y: 60.53, w: 11.57, h: 6.07, unlock: [] },
   { id: 'p_rs2', title: '', fact: '', x: 81.94, y: 60.53, w: 12.5, h: 6.07, unlock: [] },
-  { id: 'epona', title: '艾波娜', fact: '小时候的艾波娜还是小马，驮不动人，所以只有成年林克能骑她。', x: 5.56, y: 67.0, w: 21.3, h: 7.69, unlock: ['oot29'] },
+  { id: 'epona', title: '伊波娜', fact: '小时候的伊波娜还是小马，驮不动人，所以只有成年林克能骑她。', x: 5.56, y: 67.0, w: 21.3, h: 7.69, unlock: ['oot29'] },
   { id: 'p_red', title: '', fact: '', x: 26.39, y: 66.8, w: 46.76, h: 7.89, unlock: [] },
   { id: 'sun', title: '太阳之歌', fact: '吹奏太阳之歌，白天和黑夜就会互换。', x: 72.69, y: 66.8, w: 21.76, h: 7.89, unlock: ['oot12'] },
   { id: 'ganon', title: '魔王加农', fact: '最终决战中加农多夫化身为野兽形态的魔王加农。被贤者封印时，他撂下狠话：封印解开时要消灭他们的子孙。', x: 5.56, y: 74.7, w: 88.89, h: 14.98, unlock: ['oot11', 'oot24', 'c47'] },
-  { id: 'ending', title: '片尾', fact: '林克归还大师之剑、纳维飞走后，远处响起钟楼的钟声，被认为在暗示下一部《姆吉拉的假面》。', x: 4.63, y: 90.08, w: 90.74, h: 7.49, unlock: ['oot35'] },
+  { id: 'ending', title: '片尾', fact: '林克归还大师之剑、纳维飞走后，时之神殿里响起了一阵钟声。', x: 4.63, y: 90.08, w: 90.74, h: 7.49, unlock: ['oot35'] },
 ]
 // @data-end TAPESTRY_OOT
