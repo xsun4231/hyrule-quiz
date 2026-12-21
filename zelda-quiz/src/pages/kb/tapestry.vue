@@ -19,7 +19,7 @@
         :style="it.cellStyle"
         @tap="openItem(it)"
       >
-        <image class="cell-img" :src="it.lit ? t.src : t.base" mode="scaleToFill" :style="it.imgStyle" />
+        <image v-if="!it.start" class="cell-img" :src="it.lit ? t.src : t.base" mode="scaleToFill" :style="it.imgStyle" />
         <text v-if="!it.lit" class="q-mark">?</text>
         <view v-if="focusId === it.id" class="ring" />
       </view>
@@ -56,8 +56,9 @@ const items = ref([])
 const focusId = ref('')
 const card = ref(null)
 
-// 开局就有的几块已经画在底图上，不用再盖一层
-const cells = computed(() => items.value.filter((it) => !it.start))
+// 开局就有的几块已经画在底图上，不用再盖一层图，但也要能点开看说明。
+// 开局的块放在前面，叠在下层：和别的块重叠时，点重叠处打开的是后面那块
+const cells = computed(() => items.value.filter((it) => it.start).concat(items.value.filter((it) => !it.start)))
 const lit = computed(() => items.value.filter((it) => it.lit).length)
 const ratio = computed(() => (t.value ? `${(t.value.h / t.value.w) * 100}%` : '0'))
 
