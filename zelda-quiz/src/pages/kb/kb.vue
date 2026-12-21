@@ -29,13 +29,16 @@
         <view class="line" />
       </view>
       <view class="card" :class="{ soon: !r.t }" @tap="open(r)">
-        <view v-if="r.t" class="thumb">
-          <image class="thumb-img" :src="r.t.src" mode="aspectFill" lazy-load />
+        <view v-if="r.cover" class="thumb">
+          <image class="thumb-img" :src="r.cover" mode="aspectFill" lazy-load />
         </view>
         <view v-else class="thumb plain" :style="{ background: r.color }"><text>{{ r.zh.slice(0, 1) }}</text></view>
         <view class="card-body">
           <text class="card-name">《{{ r.zh }}》</text>
-          <text class="card-meta">{{ r.platform }}</text>
+          <text class="card-meta">{{ r.year }} 年发售 · {{ r.platform }}</text>
+          <text v-if="r.story" class="card-story">{{ r.story }}</text>
+          <text v-if="r.score" class="card-stat">{{ r.score }}</text>
+          <text v-if="r.sales" class="card-stat">{{ r.sales }}</text>
           <view v-if="r.t" class="prog">
             <view class="bar small"><view class="bar-fill" :style="{ width: pct(r.lit, r.total) }" /></view>
             <text class="prog-num">{{ r.lit }} / {{ r.total }}</text>
@@ -54,6 +57,9 @@ import { ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { GAMES } from '../../data/games.js'
 import { tapestryOf } from '../../data/tapestry/index.js'
+import { COVERS } from '../../data/assets.js'
+import { coverSrc } from '../../data/prizes.js'
+import { infoOf, scoreText, salesText } from '../../data/gameinfo.js'
 import { litCount } from '../../utils/known.js'
 import { storeReady } from '../../utils/store.js'
 
@@ -62,13 +68,26 @@ const litTotal = ref(0)
 const itemTotal = ref(0)
 const openCount = ref(0)
 
+// 年表缩略图用作品封面（兑换所里的那批）。同一部有好几张时优先用 <id>_poster（海报/包装图），
+// 两部共用一张的（不可思议的果实）按 also 找
+function coverOf(id) {
+  if (COVERS[`${id}_poster`]) return coverSrc(`${id}_poster`)
+  if (COVERS[id]) return coverSrc(id)
+  const k = Object.keys(COVERS).find((key) => COVERS[key].game === id || (COVERS[key].also || []).includes(id))
+  return k ? coverSrc(k) : ''
+}
+
 function refresh() {
   let lit = 0
   let all = 0
   let open = 0
   rows.value = GAMES.map((g) => {
     const t = tapestryOf(g.id)
-    const r = { id: g.id, zh: g.zh, year: g.year, platform: g.platform, color: g.color, t, lit: 0, total: 0 }
+    const info = infoOf(g.id)
+    const r = {
+      id: g.id, zh: g.zh, year: g.year, platform: g.platform, color: g.color, t, lit: 0, total: 0,
+      cover: coverOf(g.id), story: info ? info.story : '', score: scoreText(info), sales: salesText(info),
+    }
     if (t) {
       r.lit = litCount(t.items)
       r.total = t.items.length
@@ -135,10 +154,12 @@ function goHome() {
 .thumb.plain { border: none; display: flex; align-items: center; justify-content: center; font-size: 44rpx; font-weight: 700; opacity: 0.55; }
 .card-body { flex: 1; min-width: 0; margin-left: 22rpx; display: flex; flex-direction: column; }
 .card-name { font-size: 30rpx; font-weight: 700; }
-.card-meta { margin-top: 6rpx; font-size: 22rpx; color: #9fb8ad; }
-.prog { margin-top: auto; display: flex; align-items: center; }
+.card-meta { margin-top: 6rpx; font-size: 22rpx; color: #d9b45a; }
+.card-story { margin-top: 10rpx; font-size: 24rpx; line-height: 1.6; color: #dfeae5; }
+.card-stat { margin-top: 6rpx; font-size: 22rpx; color: #9fb8ad; }
+.prog { margin-top: 14rpx; display: flex; align-items: center; }
 .prog-num { margin-left: 14rpx; font-size: 22rpx; color: #d9b45a; }
-.soon-tag { margin-top: auto; font-size: 22rpx; color: #9fb8ad; }
+.soon-tag { margin-top: 14rpx; font-size: 22rpx; color: #9fb8ad; }
 .soon .card-name { opacity: 0.7; }
 .foot { margin-top: 24rpx; font-size: 22rpx; opacity: 0.5; text-align: center; }
 </style>
