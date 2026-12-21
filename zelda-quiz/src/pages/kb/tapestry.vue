@@ -6,7 +6,7 @@
       <text class="title">《{{ game.zh }}》</text>
       <text class="count">已点亮 {{ lit }} / {{ t.items.length }}</text>
     </view>
-    <text class="tip">答对一道相关的题，挂毯就补上一块。点已经补上的图块可以放大看</text>
+    <text class="tip">每日答题时答对相关的题，挂毯就补上一块。点图块可以查看详情</text>
 
     <!-- 底图是游戏开局时的空白挂毯；每一块按顺序盖上去：点亮的取完整图，没点亮的取底图（免得被旁边点亮的块盖住） -->
     <view class="tapestry" :style="{ paddingTop: ratio }">
@@ -25,9 +25,6 @@
       </view>
     </view>
 
-    <view class="cta" @tap="play"><text>挑战《{{ game.zh }}》10 题</text></view>
-    <text class="cta-note">只出本作的题，还没答对过的优先</text>
-
     <!-- 知识卡 -->
     <view v-if="card" class="mask" @tap="card = null">
       <view class="sheet" @tap.stop>
@@ -36,14 +33,9 @@
         </view>
         <text class="card-title">{{ card.lit ? card.title : '？？？' }}</text>
         <text v-if="card.lit" class="card-fact">{{ card.fact }}</text>
-        <text v-else-if="!card.qs.length" class="card-fact dim">这一块的题目还在准备中，敬请期待。</text>
-        <view v-else class="card-lock">
-          <text class="lock-lead">答对下面任意一道题就能点亮：</text>
-          <text v-for="q in card.qs" :key="q.id" class="lock-q">· {{ q.q }}</text>
-        </view>
+        <text v-else class="card-fact dim">还没有解锁。你还没遇到这一块对应的题，答题时遇到并答对就会点亮。</text>
         <view class="sheet-btns">
-          <view v-if="!card.lit && card.qs.length" class="btn gold" @tap="play"><text>去答题</text></view>
-          <view class="btn" @tap="card = null"><text>{{ card.lit ? '好的' : '以后再说' }}</text></view>
+          <view class="btn" @tap="card = null"><text>好的</text></view>
         </view>
       </view>
     </view>
@@ -54,7 +46,6 @@
 import { ref, computed } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { gameOf } from '../../data/games.js'
-import { QUESTIONS } from '../../data/questions.js'
 import { tapestryOf } from '../../data/tapestry/index.js'
 import { isLit } from '../../utils/known.js'
 import { storeReady } from '../../utils/store.js'
@@ -69,9 +60,6 @@ const card = ref(null)
 const cells = computed(() => items.value.filter((it) => !it.start))
 const lit = computed(() => items.value.filter((it) => it.lit).length)
 const ratio = computed(() => (t.value ? `${(t.value.h / t.value.w) * 100}%` : '0'))
-
-const Q_BY_ID = {}
-QUESTIONS.forEach((q) => { Q_BY_ID[q.id] = q })
 
 onLoad((opts) => {
   t.value = tapestryOf(opts.game)
@@ -115,13 +103,7 @@ function cropStyles(it) {
 }
 
 function openItem(it) {
-  const qs = it.unlock.map((id) => Q_BY_ID[id]).filter(Boolean)
-  card.value = Object.assign({}, it, { qs }, it.lit ? cropStyles(it) : {})
-}
-
-function play() {
-  card.value = null
-  uni.navigateTo({ url: `/pages/quiz/quiz?mode=game:${t.value.game}` })
+  card.value = Object.assign({}, it, it.lit ? cropStyles(it) : {})
 }
 
 function back() {
@@ -148,9 +130,6 @@ function back() {
 .ring { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border-radius: 10rpx; border: 4rpx solid #f2d27a; box-shadow: 0 0 24rpx rgba(242, 210, 122, 0.9); animation: pulse 1.4s ease-in-out 3; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 8rpx rgba(242, 210, 122, 0.5); } 50% { box-shadow: 0 0 36rpx rgba(242, 210, 122, 1); } }
 
-.cta { margin-top: 36rpx; height: 92rpx; border-radius: 46rpx; background: #d9b45a; color: #10261f; font-size: 30rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.cta-note { margin-top: 12rpx; font-size: 22rpx; opacity: 0.55; text-align: center; }
-
 .mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 10; background: rgba(0, 0, 0, 0.6); display: flex; align-items: flex-end; }
 .sheet { width: 100%; box-sizing: border-box; padding: 36rpx 40rpx calc(40rpx + env(safe-area-inset-bottom)); border-radius: 32rpx 32rpx 0 0; background: #183a2f; border-top: 2rpx solid #d9b45a; display: flex; flex-direction: column; align-items: center; }
 .crop { position: relative; overflow: hidden; border-radius: 16rpx; border: 2rpx solid #d9b45a; margin-bottom: 24rpx; }
@@ -158,11 +137,6 @@ function back() {
 .card-title { font-size: 34rpx; font-weight: 700; color: #f2d27a; }
 .card-fact { margin-top: 16rpx; font-size: 28rpx; line-height: 1.7; align-self: stretch; }
 .card-fact.dim { color: #9fb8ad; text-align: center; }
-.card-lock { margin-top: 16rpx; align-self: stretch; display: flex; flex-direction: column; }
-.lock-lead { font-size: 24rpx; color: #9fb8ad; margin-bottom: 8rpx; }
-.lock-q { font-size: 26rpx; line-height: 1.7; }
 .sheet-btns { margin-top: 32rpx; align-self: stretch; display: flex; }
 .btn { flex: 1; height: 84rpx; border-radius: 42rpx; border: 2rpx solid #3a5c50; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #dfeae5; }
-.btn + .btn { margin-left: 20rpx; }
-.btn.gold { background: #d9b45a; border-color: #d9b45a; color: #10261f; font-weight: 700; }
 </style>
