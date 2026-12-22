@@ -27,20 +27,24 @@
         <!-- #ifndef H5-DOUYIN -->
         <view class="rank-link" @tap="openRank">
           <image class="rank-link-icon" src="/static/icons/rupee.svg" />
-          <text>排行榜 ›</text>
+          <text>排行榜</text>
         </view>
         <view class="rank-link" @tap="openShop">
           <image class="rank-link-icon" src="/static/icons/sparkle.svg" />
-          <text>兑换 ›</text>
+          <text>兑换</text>
+        </view>
+        <view class="rank-link" @tap="openPuzzle">
+          <image class="rank-link-icon" src="/static/icons/triforce.svg" />
+          <text>拼图</text>
         </view>
         <view class="rank-link" @tap="openKb">
           <image class="rank-link-icon" src="/static/icons/book.svg" />
-          <text>知识库 ›</text>
+          <text>知识库</text>
         </view>
         <!-- #endif -->
         <view class="rank-link" @tap="openHistory">
           <image class="rank-link-icon" src="/static/icons/heart.svg" />
-          <text>记录 ›</text>
+          <text>记录</text>
         </view>
       </view>
       <!-- 漂浮的向导：点一下会弹跳、冒出一句话并叫一声 -->
@@ -205,6 +209,7 @@ function go(url) {
 // #ifndef H5-DOUYIN
 const openRank = () => go('/pages/rank/rank')
 const openShop = () => go('/pages/shop/shop')
+const openPuzzle = () => go('/pages/puzzle/puzzle')
 const openKb = () => go('/pages/kb/kb')
 // #endif
 const openHistory = () => go('/pages/history/history')
@@ -242,8 +247,8 @@ function start() {
 .hero { position: relative; z-index: 1; display: flex; flex-direction: column; text-align: center; align-items: center; }
 .title, .sub, .eyebrow { text-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.7); }
 .top-links { position: absolute; left: 0; top: -64rpx; display: flex; }
-.rank-link + .rank-link { margin-left: 12rpx; }
-.rank-link { display: flex; align-items: center; padding: 8rpx 20rpx 8rpx 12rpx; border-radius: 30rpx; background: rgba(16, 38, 31, 0.75); border: 2rpx solid rgba(217, 180, 90, 0.7); font-size: 24rpx; color: #f2d27a; }
+.rank-link + .rank-link { margin-left: 10rpx; }
+.rank-link { display: flex; align-items: center; padding: 8rpx 18rpx 8rpx 12rpx; border-radius: 30rpx; background: rgba(16, 38, 31, 0.75); border: 2rpx solid rgba(217, 180, 90, 0.7); font-size: 24rpx; color: #f2d27a; white-space: nowrap; flex-shrink: 0; }
 .rank-link-icon { width: 30rpx; height: 30rpx; margin-right: 6rpx; }
 .fairy-fly { position: absolute; z-index: 2; right: 0; top: -30rpx; width: 96rpx; height: 96rpx; animation: fly 3.2s ease-in-out infinite; }
 .fairy-img { display: block; width: 96rpx; height: 96rpx; }

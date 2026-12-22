@@ -80,3 +80,23 @@ export function playClip(name, base64) {
 export function stopClip() {
   if (current) { try { current.stop() } catch (e) {} current = null }
 }
+
+// 很短的一声「嗒」：拼图里碎片滑动时用
+export function playTick(volume = 0.12) {
+  try {
+    const c = ready()
+    if (!c) return
+    const t = c.currentTime
+    const osc = c.createOscillator()
+    const gain = c.createGain()
+    osc.type = 'triangle'
+    osc.frequency.setValueAtTime(520, t)
+    osc.frequency.exponentialRampToValueAtTime(260, t + 0.06)
+    gain.gain.setValueAtTime(volume, t)
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08)
+    osc.connect(gain)
+    gain.connect(c.destination)
+    osc.start(t)
+    osc.stop(t + 0.1)
+  } catch (e) {}
+}
