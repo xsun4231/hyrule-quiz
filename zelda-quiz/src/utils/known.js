@@ -5,7 +5,12 @@
 // 第一次用到时，从答题记录里把以前答对过的题补进来，老玩家打开知识库不会是一片空白。
 
 import { getItem, setItem } from './store.js'
+// #ifdef KB
 import { itemsForQuestion } from '../data/tapestry/index.js'
+// #endif
+// #ifndef KB
+const itemsForQuestion = () => []
+// #endif
 
 const KEY = 'zq_known'
 const HISTORY_KEY = 'zq_history'

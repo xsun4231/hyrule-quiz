@@ -33,6 +33,9 @@ if (!fs.existsSync(path.join(SRC, 'index.html'))) {
 }
 fs.rmSync(OUT_DIR, { recursive: true, force: true })
 fs.cpSync(SRC, OUT_DIR, { recursive: true })
+if (!fs.readFileSync(path.join(OUT_DIR, 'assets/app.js'), 'utf8').includes('pages/kb/kb')) {
+  for (const p of ['static/tapestry', 'static/icons/book.svg']) fs.rmSync(path.join(OUT_DIR, p), { recursive: true, force: true })
+}
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
