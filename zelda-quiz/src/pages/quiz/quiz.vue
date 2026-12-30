@@ -76,7 +76,7 @@
         <image class="fairy" :src="BRAND.guideIcon" />
         <text class="fb-title" :class="picked === cur.answer ? 'ok' : 'ng'">{{ reaction }}</text>
       </view>
-      <!-- #ifndef H5-DOUYIN -->
+      <!-- #ifdef KB -->
       <!-- 知识库：这一题点亮了挂毯上的新图块 -->
       <view v-if="lit" class="lit" @tap.stop="openLit">
         <image class="lit-icon" src="/static/icons/sparkle.svg" />
@@ -272,11 +272,13 @@ const practiceNote = computed(() => {
   const g = isGameMode(mode.value) && gameOf(mode.value.slice(5))
   return g ? ` · 练习 · 挑战${gameName(g.id)}` : ui('practice').replace('{coin}', BRAND.coin)
 })
+// #ifdef KB
 const litGame = computed(() => (lit.value ? gameName(lit.value.game, 'zh') : ''))
 function openLit() {
   if (!lit.value) return
   uni.navigateTo({ url: `/pages/kb/tapestry?game=${lit.value.game}&focus=${lit.value.item.id}` })
 }
+// #endif
 
 function tapBlank() {
   if (picked.value === null) return
