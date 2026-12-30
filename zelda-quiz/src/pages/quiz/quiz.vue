@@ -46,9 +46,15 @@
 
     <!-- 题目里常说“本作”，所以答题前就标出作品 -->
     <!-- 做成一枚标签：作品代表色只用在圆点和描边上，文字用浅色，暗色的代表色也看得清 -->
-    <view v-if="gameTag" class="q-game" :style="{ borderColor: gameTag.color }">
-      <view class="q-game-dot" :style="{ background: gameTag.color }" />
-      <text class="q-game-name">{{ gameTag.name }}</text>
+    <view class="q-head">
+      <view v-if="gameTag" class="q-game" :style="{ borderColor: gameTag.color }">
+        <view class="q-game-dot" :style="{ background: gameTag.color }" />
+        <text class="q-game-name">{{ gameTag.name }}</text>
+      </view>
+      <view class="timer" :class="{ stopped: picked !== null }">
+        <image class="timer-icon" src="/static/icons/clock.svg" />
+        <text class="timer-num">{{ ui('seconds')(formatSeconds(elapsed)) }}</text>
+      </view>
     </view>
     <text class="question">{{ cur.q }}</text>
 
@@ -89,7 +95,7 @@
 import { ref, computed } from 'vue'
 import { BRAND } from '../../brand/index.js'
 import { onLoad, onUnload } from '@dcloudio/uni-app'
-import { buildDailyQuiz, saveResult, todayKey, isGameMode } from '../../utils/quiz.js'
+import { buildDailyQuiz, saveResult, todayKey, isGameMode, formatSeconds } from '../../utils/quiz.js'
 import { markKnown } from '../../utils/known.js'
 import { storeReady } from '../../utils/store.js'
 import { quizBgSrc } from '../../utils/quizbg.js'
@@ -156,6 +162,18 @@ const react = ref(null) // { kind: 'ok' | 'ng' | 'evil' | 'silly', n: 随机数 
 const bgSrc = ref('')
 let startAt = 0
 let qStartAt = 0
+const elapsed = ref(0)
+let tickTimer = null
+function stopTimer() {
+  clearInterval(tickTimer)
+  tickTimer = null
+}
+function startTimer(at) {
+  stopTimer()
+  qStartAt = at
+  elapsed.value = 0
+  tickTimer = setInterval(() => { elapsed.value = Date.now() - qStartAt }, 100)
+}
 let answeredAt = 0
 let leaving = false
 // 刚答完的那一下点击不算“继续”，免得手快连点把反馈直接跳过
@@ -193,11 +211,17 @@ const isLast = computed(() => idx.value === list.value.length - 1)
 onLoad((opts) => {
   mode.value = opts.mode || 'mix'
   startAt = Date.now()
-  qStartAt = startAt
   // 挑战本作要先读完答对记录才知道哪些题没答对过，所以等存档读完再出题
-  if (!isGameMode(mode.value)) list.value = buildDailyQuiz(mode.value)
+  if (!isGameMode(mode.value)) {
+    list.value = buildDailyQuiz(mode.value)
+    startTimer(startAt)
+  }
   storeReady().then(() => {
-    if (isGameMode(mode.value)) list.value = buildDailyQuiz(mode.value)
+    if (isGameMode(mode.value)) {
+      list.value = buildDailyQuiz(mode.value)
+      startAt = Date.now()
+      startTimer(startAt)
+    }
     // 挑战本作是练习，不算卢比
     counting.value = canEarn(runDate) && !isGameMode(mode.value)
     ready.value = true
@@ -209,6 +233,7 @@ onLoad((opts) => {
 // 中途退出也把已得的卢比同步上云
 onUnload(() => {
   clearTimeout(langTimer)
+  stopTimer()
   if (counting.value && answers.length && !leaving) syncWallet()
 })
 
@@ -216,10 +241,12 @@ function choose(i) {
   if (picked.value !== null) return
   picked.value = i
   answeredAt = Date.now()
+  stopTimer()
+  elapsed.value = answeredAt - qStartAt
   const ok = i === cur.value.answer
   const vibe = cur.value.vibes[i] || ''
   marks.value.push(ok)
-  answers.push({ ok, ms: Date.now() - qStartAt, vibe, game: cur.value.game })
+  answers.push({ ok, ms: elapsed.value, vibe, game: cur.value.game })
   // 今天的第一次答题从答第一题开始算；另一处刚领过就转为练习
   if (counting.value && answers.length === 1 && !beginDailyRun(runDate)) counting.value = false
   // 答题记录：只记当天第一次答题，每答一题存一次（中途退出也留得住）
@@ -262,7 +289,7 @@ function next() {
   if (!isLast.value) {
     idx.value++
     picked.value = null
-    qStartAt = Date.now()
+    startTimer(Date.now())
     return
   }
   leaving = true
@@ -334,10 +361,15 @@ function optClass(i) {
 .rupee { width: 34rpx; height: 34rpx; margin-right: 8rpx; }
 .gain { position: absolute; right: -10rpx; top: -30rpx; color: #7fe39a; font-size: 26rpx; animation: gain 0.7s ease-out forwards; }
 @keyframes gain { from { transform: translateY(10rpx); opacity: 1; } to { transform: translateY(-24rpx); opacity: 0; } }
-.q-game { display: inline-flex; align-items: center; max-width: 100%; box-sizing: border-box; margin-top: 32rpx; padding: 10rpx 26rpx 10rpx 20rpx; border-radius: 36rpx; background: rgba(24, 58, 47, 0.92); border: 3rpx solid #2f5a4a; }
+.q-head { display: flex; align-items: center; justify-content: space-between; margin-top: 32rpx; }
+.timer { display: flex; align-items: center; flex-shrink: 0; margin-left: auto; padding: 10rpx 0 10rpx 20rpx; color: #d9b45a; }
+.timer.stopped { color: #f3ead2; }
+.timer-icon { width: 30rpx; height: 30rpx; margin-right: 10rpx; }
+.timer-num { font-size: 30rpx; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.q-game { display: inline-flex; align-items: center; min-width: 0; box-sizing: border-box; padding: 10rpx 26rpx 10rpx 20rpx; border-radius: 36rpx; background: rgba(24, 58, 47, 0.92); border: 3rpx solid #2f5a4a; }
 .q-game-dot { width: 18rpx; height: 18rpx; border-radius: 50%; margin-right: 14rpx; flex-shrink: 0; }
-.q-game-name { font-size: 30rpx; font-weight: 700; line-height: 1.35; letter-spacing: 2rpx; color: #f3ead2; }
-.q-game + .question { margin-top: 20rpx; }
+.q-game-name { font-size: 30rpx; font-weight: 700; line-height: 1.35; color: #f3ead2; }
+.q-head + .question { margin-top: 20rpx; }
 .question { display: block; font-size: 40rpx; font-weight: 600; line-height: 1.5; margin: 32rpx 0 48rpx; }
 .options { display: flex; flex-direction: column; }
 .opt { position: relative; margin-bottom: 24rpx; display: flex; align-items: center; padding: 28rpx 32rpx; border-radius: 36rpx; background: #183a2f; border: 3rpx solid #24493c; box-shadow: 0 6rpx 0 #0b1c16; transition: transform 0.1s; }

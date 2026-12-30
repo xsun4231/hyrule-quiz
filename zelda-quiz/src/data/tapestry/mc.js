@@ -17,6 +17,6 @@ export const ITEMS = [
   { id: 'sage', title: '埃泽罗的真实身份', fact: '帽子埃泽罗，原本是被瓦提变成帽子的小人族贤者。', x: 11, y: 60, w: 19, h: 9, unlock: ['mc04'] },
   { id: 'elements', title: '四种元素', fact: '集齐大地、火、水、风四种元素，就能把破碎的皮克利之剑重铸成能把人一分为四的四支剑。', x: 32, y: 59.5, w: 33, h: 15, unlock: ['mc09'] },
   { id: 'cap', title: '魔法帽的愿望', fact: '打倒瓦提后，塞尔达公主戴上魔法帽许愿，让海拉鲁恢复了原状。', x: 69, y: 63, w: 23, h: 10, unlock: ['mc10'] },
-  { id: 'vaati', title: '魔人瓦提', fact: '瓦提吸走光之力量化身魔人，林克用四支剑在海拉鲁城打倒了他。', x: 9, y: 77, w: 84, h: 16, unlock: [] },
+  { id: 'vaati', title: '魔人瓦提', fact: '瓦提吸走光之力量化身魔人，林克用四支剑在海拉鲁城打倒了他。', x: 9, y: 77, w: 84, h: 16, unlock: ['mc13'] },
 ]
 // @data-end TAPESTRY_MC

@@ -67,6 +67,7 @@ const UI = {
   zh: {
     count: (n, total) => `第 ${n} / ${total} 题`,
     practice: ' · 练习（今日{coin}已领）',
+    seconds: (t) => `${t} 秒`,
     next: '下一题',
     result: '查看成绩单',
     tapHint: '点击空白处也可以继续',
@@ -75,6 +76,7 @@ const UI = {
   ja: {
     count: (n, total) => `第 ${n} 問 / ${total}`,
     practice: ' · 練習（今日のルピーは受取済み）',
+    seconds: (t) => `${t} 秒`,
     next: '次の問題',
     result: '結果を見る',
     tapHint: '空いているところをタップしても進めます',
@@ -88,6 +90,7 @@ const UI = {
   en: {
     count: (n, total) => `Question ${n} / ${total}`,
     practice: ' · Practice (today’s Rupees claimed)',
+    seconds: (t) => `${t} s`,
     next: 'Next',
     result: 'See results',
     tapHint: 'Tap any blank area to continue',

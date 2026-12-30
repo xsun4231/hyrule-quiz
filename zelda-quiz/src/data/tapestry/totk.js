@@ -16,9 +16,9 @@ export const ITEMS = [
   { id: 'zelda', title: '此为何处', fact: '跌进深坑的塞尔达，被一道光送到了遥远的过去。', x: 42, y: 40, w: 17, h: 15.5, unlock: ['totk12'] },
   { id: 'geoglyph', title: '地上画与龙之泪', fact: '在地下与那具干尸对峙时，大师之剑被瘴气侵蚀后碎裂了。', x: 66, y: 41, w: 27, h: 13, unlock: ['totk10'] },
   { id: 'fuse', title: '余料建造', fact: '余料建造能把素材或物品接到武器、盾和箭上，比如把魔物的角接在剑上，攻击力就高了。', x: 11, y: 59.5, w: 13, h: 12, unlock: ['totk17'] },
-  { id: 'mummy', title: '苏醒的干尸', fact: '地下深处，一只发光的右手压着一具干尸。封印松动，干尸醒了过来。', x: 25, y: 59.5, w: 50, h: 11, unlock: [], start: true },
+  { id: 'mummy', title: '苏醒的干尸', fact: '地下深处，一只发光的右手压着一具干尸。封印松动，干尸醒了过来。', x: 25, y: 59.5, w: 50, h: 11, unlock: ['totk21'], start: true },
   { id: 'root', title: '地底的根', fact: '和地表相比，本作新增了天空群岛和地底两大区域。在地底点亮巨大的树根能照亮周围一大片，路上还可以扔出会发光的花种子照明。', x: 75, y: 60, w: 15, h: 11, unlock: ['totk04', 'totk19', 'totk20'] },
   { id: 'mural', title: '地底的壁画', fact: '地底壁画让塞尔达想起王族起源的神话：王族最早来自海利亚人和从天而降的神（左纳乌族）的结合。', x: 35, y: 71, w: 30, h: 8.5, unlock: ['totk09'], start: true },
-  { id: 'final', title: '魔王与黑龙', fact: '决战到最后，魔王加农多夫也吞下秘石，化作一条黑龙。', x: 9, y: 79, w: 85, h: 16, unlock: [] },
+  { id: 'final', title: '魔王与黑龙', fact: '决战到最后，魔王加农多夫也吞下秘石，化作一条黑龙。', x: 9, y: 79, w: 85, h: 16, unlock: ['totk22'] },
 ]
 // @data-end TAPESTRY_TOTK

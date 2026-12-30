@@ -18,6 +18,6 @@ export const ITEMS = [
   { id: 'cole', title: '宰相柯尔', fact: '宰相柯尔想复活的魔王，是马拉德斯。', x: 13, y: 52, w: 17, h: 13, unlock: ['st08'] },
   { id: 'byrne', title: '巴恩', fact: '柯尔的助手巴恩求魔王赐他力量，魔王却嫌他曾侍奉过精灵，一下把他打晕了。', x: 71, y: 52, w: 19, h: 13, unlock: ['st12'] },
   { id: 'bow', title: '光之弓', fact: '光之弓能把灵魂从身体里分离出来，而魔王马拉德斯正占据着塞尔达的身体。', x: 30, y: 70.5, w: 42, h: 9.5, unlock: ['st11'] },
-  { id: 'final', title: '两个人的决战', fact: '塞尔达夺回身体后，和林克一起握住剑，合力给了魔王最后一击。', x: 9, y: 80.5, w: 84, h: 13, unlock: [] },
+  { id: 'final', title: '两个人的决战', fact: '塞尔达夺回身体后，和林克一起握住剑，合力给了魔王最后一击。', x: 9, y: 80.5, w: 84, h: 13, unlock: ['st15'] },
 ]
 // @data-end TAPESTRY_ST

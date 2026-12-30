@@ -30,7 +30,7 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =
   return e.isDirectory() ? walk(p) : [p]
 })
 const rel = (p) => path.relative(OUT, p).split(path.sep).join('/')
-const KEEP = new Set(['leaf', 'heart', 'heart-broken', 'heart-cur', 'heart-empty', 'sparkle'].map((n) => `static/icons/${n}.svg`))
+const KEEP = new Set(['leaf', 'heart', 'heart-broken', 'heart-cur', 'heart-empty', 'sparkle', 'clock'].map((n) => `static/icons/${n}.svg`))
 for (const f of walk(OUT)) if (rel(f).startsWith('static/') && !KEEP.has(rel(f))) fs.rmSync(f)
 const prune = (dir) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) if (e.isDirectory()) prune(path.join(dir, e.name))

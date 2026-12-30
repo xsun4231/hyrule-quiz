@@ -16,6 +16,6 @@ export const ITEMS = [
   { id: 'ralph', title: '拉尔夫的决心', fact: '奈尔的护卫拉尔夫明知安比是自己的祖先、她死了自己也会消失，还是冲去要刺杀被附身的女王。', x: 68, y: 33.5, w: 25, h: 13, unlock: ['ooa07'] },
   { id: 'essence', title: '时之精华', fact: '要打倒维兰，需要收集散落在不同时代的时之精华。', x: 9, y: 53.5, w: 26, h: 18, unlock: ['ooa09'] },
   { id: 'tower', title: '黑之塔', fact: '附身安比女王后，维兰逼百姓日夜赶工建造黑之塔。', x: 31, y: 53.5, w: 37, h: 16, unlock: ['ooa11'] },
-  { id: 'veran', title: '黑之塔顶的维兰', fact: '林克登上黑之塔，把维兰从安比女王身上赶了出来，打倒了她。', x: 9, y: 75.5, w: 84, h: 17, unlock: [] },
+  { id: 'veran', title: '黑之塔顶的维兰', fact: '林克登上黑之塔，把维兰从安比女王身上赶了出来，打倒了她。', x: 9, y: 75.5, w: 84, h: 17, unlock: ['ooa12'] },
 ]
 // @data-end TAPESTRY_OOA
