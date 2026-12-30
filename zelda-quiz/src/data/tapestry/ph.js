@@ -9,7 +9,7 @@
 // @data TAPESTRY_PH —— 手改请保持一项一行
 export const ITEMS = [
   { id: 'ghost', title: '幽灵船', fact: '《风之杖》的故事之后，泰特拉登上传说中的幽灵船，就此消失。', x: 34, y: 7, w: 37, h: 15.5, unlock: ['ph05', 'ph01'], start: true },
-  { id: 'ciela', title: '沙滩上的西艾拉', fact: '被冲上小岛的林克，是被一只失去记忆的妖精西艾拉叫醒的，从此她一路陪着林克。', x: 7, y: 17.5, w: 35, h: 11, unlock: [], start: true },
+  { id: 'ciela', title: '沙滩上的西艾拉', fact: '被冲上小岛的林克，是被一只失去记忆的妖精西艾拉叫醒的，从此她一路陪着林克。', x: 7, y: 17.5, w: 35, h: 11, unlock: ['ph15'], start: true },
   { id: 'linebeck', title: '林贝克船长', fact: '载着林克出海的，是胆小又贪财的林贝克船长。', x: 65, y: 15.5, w: 27, h: 13, unlock: ['ph04'] },
   { id: 'temple', title: '海王神殿与沙漏', fact: '名字里的那个沙漏，能让林克在海王神殿里限时行动。回到海盗船上，大家都说才过了十分钟，但林克手里还拿着空沙漏。', x: 33, y: 31.5, w: 34, h: 19.5, unlock: ['ph03', 'ph12'] },
   { id: 'chart', title: '画出来的航线', fact: '本作主要用触控笔操作，开船出海时，航线要用触控笔在海图上画出来。', x: 7, y: 40, w: 25, h: 11, unlock: ['ph02', 'ph14'] },

@@ -45,6 +45,7 @@ export const ICONS = {
   leaf: { game: 'botw', also: ['ww', 'totk'], note: '克洛格的叶子' },
   fairy: { game: 'oot', also: ['series'], note: '妖精，致敬纳维' },
   sparkle: { game: 'series', note: '通用闪光' },
+  clock: { game: 'series', note: '答题计时' },
   triforce: { game: 'series', note: '三角力量纹章（首页开始按钮）' },
   book: { game: 'series', note: '摊开的书（知识库入口）' },
 }

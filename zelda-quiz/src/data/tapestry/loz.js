@@ -14,7 +14,7 @@ export const ITEMS = [
   { id: 'triforce', title: '九座迷宫与智慧的三角力量', fact: '地上世界里藏着 9 座地下迷宫：8 座各藏一块智慧的三角力量碎片，第 9 座是加农的老巢。', x: 28, y: 32, w: 38, h: 21, unlock: ['loz02', 'loz13'] },
   { id: 'beam', title: '满血剑光', fact: '生命值全满时挥剑，剑会射出一道光束，这个设定后来在系列里沿用了很多次。', x: 7, y: 42, w: 21, h: 13, unlock: ['loz14'] },
   { id: 'deathmt', title: '死亡山', fact: '魔王加农盘踞在死亡山。', x: 68, y: 42, w: 24, h: 13, unlock: ['loz08'] },
-  { id: 'arrow', title: '银之箭', fact: '藏在最后一座迷宫深处的银之箭，是给加农最后一击必须用的武器。', x: 33, y: 60, w: 31, h: 10, unlock: [] },
+  { id: 'arrow', title: '银之箭', fact: '藏在最后一座迷宫深处的银之箭，是给加农最后一击必须用的武器。', x: 33, y: 60, w: 31, h: 10, unlock: ['loz16'] },
   { id: 'ganon', title: '野猪魔王加农', fact: '初代的最终头目加农，是一头长着獠牙的野猪魔王。打倒他之后，林克救出了塞尔达公主。', x: 8, y: 76.5, w: 85, h: 16, unlock: ['loz06'] },
 ]
 // @data-end TAPESTRY_LOZ

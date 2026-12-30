@@ -93,6 +93,10 @@ export function loadResult() {
   return getItem(LAST_KEY)
 }
 
+export function formatSeconds(ms) {
+  return (Math.floor(ms / 100) / 10).toFixed(1)
+}
+
 export function formatTime(ms) {
   const s = Math.round(ms / 1000)
   return s >= 60 ? `${Math.floor(s / 60)}分${s % 60}秒` : `${s}秒`

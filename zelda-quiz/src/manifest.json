@@ -2,8 +2,8 @@
     "name" : "海拉鲁知识检定",
     "appid" : "",
     "description" : "塞尔达粉丝每日 10 问",
-    "versionName" : "1.1.0",
-    "versionCode" : "110",
+    "versionName" : "1.3.0",
+    "versionCode" : "130",
     "transformPx" : false,
     /* 5+App特有相关 */
     "app-plus" : {
